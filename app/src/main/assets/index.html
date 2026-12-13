@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#08130f">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>迷乱宝典 · 出装指南</title>
+  <link rel="icon" href="art/mark.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="locale.js"></script>
+  <script defer src="balance.js"></script>
+  <script defer src="history.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="atlas.js"></script>
+</head>
+<body>
+  <header class="mast"><div class="mast-inner">
+    <div class="wordmark"><img src="art/mark.png" alt=""><strong>迷乱宝典</strong><span>出装指南</span></div>
+    <div class="mast-actions"><button class="atlas-open" id="atlas-open">图鉴</button>
+    <button class="version" id="about" aria-label="更新日志与实战数据">更新日志</button>
+    <button id="language" disabled>EN</button></div>
+  </div></header>
+  <main id="main"><p role="status">正在打开离线图鉴…</p></main>
+  <div id="dock"></div>
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div class="sr-only" id="announce" aria-live="polite"></div>
+</body>
+</html>

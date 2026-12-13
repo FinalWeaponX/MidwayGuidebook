@@ -1,0 +1,101 @@
+{
+  "dark_seer": {
+    "url": "https://statsdota.com/en/events/balagan-bezumiya/dark-seer",
+    "gear": [
+      "item_ultimate_scepter",
+      "item_shivas_guard",
+      "item_ristuls_devotion",
+      "item_guardian_greaves"
+    ]
+  },
+  "hoodwink": {
+    "url": "https://statsdota.com/en/events/balagan-bezumiya/hoodwink",
+    "gear": [
+      "item_mjollnir",
+      "item_greater_crit",
+      "item_hydras_breath",
+      "item_desolator"
+    ]
+  },
+  "kunkka": {
+    "url": "https://statsdota.com/en/events/balagan-bezumiya/kunkka",
+    "gear": [
+      "item_ultimate_scepter",
+      "item_greater_crit",
+      "item_octarine_core",
+      "item_berserkers_sabatons"
+    ]
+  },
+  "largo": {
+    "url": "https://statsdota.com/en/events/balagan-bezumiya/largo",
+    "gear": [
+      "item_ultimate_scepter",
+      "item_kaya_and_sange",
+      "item_guardian_greaves",
+      "item_ristuls_devotion"
+    ]
+  },
+  "legion_commander": {
+    "url": "https://statsdota.com/en/events/balagan-bezumiya/legion-commander",
+    "gear": [
+      "item_assault",
+      "item_berserkers_sabatons",
+      "item_greater_crit",
+      "item_ristuls_devotion"
+    ]
+  },
+  "lina": {
+    "url": "https://statsdota.com/en/events/balagan-bezumiya/lina",
+    "gear": [
+      "item_hydras_breath",
+      "item_mjollnir",
+      "item_greater_crit",
+      "item_lesser_crit"
+    ]
+  },
+  "marci": {
+    "url": "https://statsdota.com/en/events/balagan-bezumiya/marci",
+    "gear": [
+      "item_ultimate_scepter",
+      "item_greater_crit",
+      "item_satanic",
+      "item_berserkers_sabatons"
+    ]
+  },
+  "mirana": {
+    "url": "https://statsdota.com/en/events/balagan-bezumiya/mirana",
+    "gear": [
+      "item_ultimate_scepter",
+      "item_hydras_breath",
+      "item_mjollnir",
+      "item_greater_crit"
+    ]
+  },
+  "muerta": {
+    "url": "https://statsdota.com/en/events/balagan-bezumiya/muerta",
+    "gear": [
+      "item_mjollnir",
+      "item_hydras_breath",
+      "item_greater_crit",
+      "item_lesser_crit"
+    ]
+  },
+  "shredder": {
+    "url": "https://statsdota.com/en/events/balagan-bezumiya/timbersaw",
+    "gear": [
+      "item_kaya_and_sange",
+      "item_ultimate_scepter",
+      "item_guardian_greaves",
+      "item_shivas_guard"
+    ]
+  },
+  "venomancer": {
+    "url": "https://statsdota.com/en/events/balagan-bezumiya/venomancer",
+    "gear": [
+      "item_ultimate_scepter",
+      "item_octarine_core",
+      "item_aether_lens",
+      "item_guardian_greaves"
+    ]
+  }
+}

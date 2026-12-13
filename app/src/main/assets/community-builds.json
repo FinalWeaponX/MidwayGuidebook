@@ -1,0 +1,980 @@
+[
+  {
+    "id": "player-3fa12a3",
+    "hero": "keeper_of_the_light",
+    "title": "查克拉信标炮台",
+    "play": "先拿增加炮塔数量的词条。每放三次技能会在身边落下炮塔，查克拉魔法接其他技能，在首领将要停留的地方放出下一批。",
+    "relics": [
+      "item_dark_carnival_relic_deploy_turrets"
+    ],
+    "gear": [
+      "item_octarine_core"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_deploy_turrets_turrets",
+      "item_dark_carnival_affix_relic_deploy_turrets_damage",
+      "item_dark_carnival_affix_keeper_of_the_light_chakra_magic_AbilityCooldown"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/3fa12a3c34738e9ac37c6fd3bff3389a/"
+      ]
+    ]
+  },
+  {
+    "id": "player-c5024b3",
+    "hero": "crystal_maiden",
+    "title": "控场铺炮台",
+    "play": "靠短冷却技能反复触发信标。把冰封禁制留给走出炮火的目标，先加炮塔数量和持续时间，再补导弹伤害。",
+    "relics": [
+      "item_dark_carnival_relic_deploy_turrets"
+    ],
+    "gear": [
+      "item_octarine_core"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_deploy_turrets_turrets",
+      "item_dark_carnival_affix_relic_deploy_turrets_damage",
+      "item_dark_carnival_affix_crystal_maiden_frostbite_duration"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/c5024b378110b81090aa284855093cc5/"
+      ]
+    ]
+  },
+  {
+    "id": "player-f7d7a58",
+    "hero": "venomancer",
+    "title": "蛇棒与炮台守点",
+    "play": "先补信标炮塔数量，再叠瘟疫守卫攻击力和生命值。把蛇棒插在炮塔射程里，持续施法维持火力。",
+    "relics": [
+      "item_dark_carnival_relic_deploy_turrets"
+    ],
+    "gear": [
+      "item_spell_prism"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_deploy_turrets_turrets",
+      "item_dark_carnival_affix_venomancer_plague_ward_ward_base_damage",
+      "item_dark_carnival_affix_relic_deploy_turrets_damage"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/f7d7a582e1671e52bf919bdb2f7fd3be/"
+      ]
+    ]
+  },
+  {
+    "id": "player-e9a807a",
+    "hero": "shredder",
+    "title": "飞轮压场落炮塔",
+    "play": "让飞轮留在怪群里，用锯链调整位置继续施法。炮台跟着自己的落点生成，优先补导弹伤害、炮塔数量，再提高飞轮的持续伤害。",
+    "relics": [
+      "item_dark_carnival_relic_deploy_turrets"
+    ],
+    "gear": [
+      "item_octarine_core"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_deploy_turrets_damage",
+      "item_dark_carnival_affix_relic_deploy_turrets_turrets",
+      "item_dark_carnival_affix_shredder_chakram_damage"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/e9a807abe1fb7ef5bb4032150a9c765e/"
+      ]
+    ]
+  },
+  {
+    "id": "player-efeeba4",
+    "hero": "void_spirit",
+    "title": "三叉戟属性普攻",
+    "play": "三叉戟堆属性，把内在优势的属性转化叠起来。雷神之锤处理怪群，代达罗斯之殇补单体，太虚之径留一次充能脱身。首件纪念品可灵活选。",
+    "relics": [],
+    "gear": [
+      "item_trident",
+      "item_greater_crit",
+      "item_mjollnir"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_void_spirit_intrinsic_edge_dc_stat_bonus",
+      "item_dark_carnival_affix_void_spirit_astral_step_AbilityChargeRestoreTime_AbilityManaCost"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/efeeba43387e2b02a795e635e9b9b922/"
+      ]
+    ]
+  },
+  {
+    "id": "player-09def29",
+    "hero": "dark_seer",
+    "title": "镜像辉耀清线",
+    "play": "用袖珍镜随施法制造幻象，带辉耀让幻象覆盖不同的怪群。缩短复制之墙的冷却，再用智力提高普攻攻速。",
+    "relics": [
+      "item_dark_carnival_relic_pocket_mirror"
+    ],
+    "gear": [
+      "item_radiance"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_dark_seer_wall_of_replica_dc_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_dark_seer_aggrandize_int_to_damage"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/09def2933a376efabd257351234f7d1a/"
+      ]
+    ]
+  },
+  {
+    "id": "player-cf5c173",
+    "hero": "dark_seer",
+    "title": "镜像召唤物光环",
+    "play": "先延长镜像存场，再用冥灵书增添召唤物。把敌人吸到一起，让幻象与召唤物集中输出，后续装备可补强袭胸甲。",
+    "relics": [
+      "item_dark_carnival_relic_pocket_mirror"
+    ],
+    "gear": [
+      "item_demonicon"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_pocket_mirror_duration",
+      "item_dark_carnival_affix_dark_seer_vacuum_dc_level"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/cf5c173566d8e98a94ab520afc5a19a8/"
+      ]
+    ]
+  },
+  {
+    "id": "player-5c3b135",
+    "hero": "invoker",
+    "title": "刷新陨石接天火",
+    "play": "先拿额外陨石，让同一轮落下更多颗，再用幸运胫骨争取刷新。对停下的首领接阳炎冲击，火元素等级和天火伤害都是后续投入。",
+    "relics": [
+      "item_dark_carnival_relic_meteoric_lodestone",
+      "item_dark_carnival_relic_aggrons_lucky_tibia"
+    ],
+    "gear": [
+      "item_octarine_core"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_meteoric_lodestone_bonus_meteors",
+      "item_dark_carnival_affix_relic_aggrons_lucky_tibia_chance",
+      "item_dark_carnival_affix_invoker_sun_strike_dc_area_of_effect_damage"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/5c3b1355af155eeac004c42b61cf879a/"
+      ]
+    ]
+  },
+  {
+    "id": "player-7270027",
+    "hero": "mars",
+    "title": "双环竞技场续航",
+    "play": "先拿斗兽场，优先叠额外持续时间，3 级加 1 秒，4 级加 2 秒。再补竞技场冷却，神杖可减 10 秒。队长能穿墙，沿行进路线放圈蹭矛伤，让队友站内圈吃双重增益。",
+    "relics": [
+      "item_dark_carnival_relic_colosseum"
+    ],
+    "gear": [
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_colosseum_ring_count",
+      "item_dark_carnival_affix_mars_arena_of_blood_dc_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_mars_arena_of_blood_dc_arena_kill_buff"
+    ],
+    "sources": [
+      [
+        "玩家战报（更新前）",
+        "https://midwaymadness.org/zh/publications/7270027cdfb282d1a415ebfba8874e4e/"
+      ],
+      [
+        "玩家打法详解（更新前）",
+        "https://www.reddit.com/r/DotA2/comments/1yi82r6/scam_build_with_mars_midway_of_madness/"
+      ]
+    ]
+  },
+  {
+    "id": "player-a023771",
+    "hero": "legion_commander",
+    "title": "强攻群体灼烧",
+    "play": "强攻给贴着怪群的前排，让生命恢复转成附近敌人受到的灼烧。先拿薪火转化词条，再补强攻范围和持续时间，让队友持续带着火圈。",
+    "relics": [
+      "item_dark_carnival_relic_pyrebrand"
+    ],
+    "gear": [
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_pyrebrand_damage",
+      "item_dark_carnival_affix_legion_commander_press_the_attack_radius",
+      "item_dark_carnival_affix_legion_commander_press_the_attack_duration"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/a023771a3f82e9bc6dc0ceda78b9dc22/"
+      ]
+    ]
+  },
+  {
+    "id": "player-da09d45",
+    "hero": "gyrocopter",
+    "title": "高频飞弹带僚机",
+    "play": "每次召唤飞弹打击都会带出僚机。先加僚机数量，再用飞弹的打击次数和冷却提高出场频率；火箭弹幕的每秒导弹数能补单次扫射。",
+    "relics": [
+      "item_dark_carnival_relic_wingmans_badge"
+    ],
+    "gear": [
+      "item_octarine_core"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_wingmans_badge_count",
+      "item_dark_carnival_affix_gyrocopter_call_down_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_gyrocopter_call_down_total_strikes"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/da09d45827760ef29b00cd67023337c8/"
+      ]
+    ]
+  },
+  {
+    "id": "player-c634384",
+    "hero": "lina",
+    "title": "龙翼远程光击阵",
+    "play": "优先叠同时增加施法距离与光击阵威力的龙翼词条。沿怪群纵向释放龙破斩，每飞行 250 距离就会触发一次光击阵。补范围能覆盖散开的怪群，打首领时补光击阵伤害。",
+    "relics": [
+      "item_dark_carnival_relic_dancing_dragon"
+    ],
+    "gear": [
+      "item_timeless_relic"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_dancing_dragon_cast_range",
+      "item_dark_carnival_affix_lina_light_strike_array_aoe_stun_duration",
+      "item_dark_carnival_affix_lina_light_strike_array_damage"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/c634384f5449501d3134d2804a081cfc/"
+      ]
+    ]
+  },
+  {
+    "id": "player-953e496",
+    "hero": "hoodwink",
+    "title": "弹射爆栗普攻",
+    "play": "用普攻触发爆栗。先提高种子连发器触发概率，再加爆栗弹射次数；怪蛇之息和代达罗斯之殇都是这份战报的普攻出装。",
+    "relics": [
+      "item_dark_carnival_relic_seed_repeater"
+    ],
+    "gear": [
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_seed_repeater_chance",
+      "item_dark_carnival_affix_hoodwink_acorn_shot_bounce_count",
+      "item_dark_carnival_affix_hoodwink_acorn_shot_base_damage_pct"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/953e49641dd8ffc7b643cf99dcb7a5e3/"
+      ]
+    ]
+  },
+  {
+    "id": "player-01924f0",
+    "hero": "muerta",
+    "title": "侧翼机枪开大平射",
+    "play": "用侧翼机枪追加普攻，先加机枪数量，再补攻击间隔词条。越界期间持续打首领，延长越界能留出更多输出时间。",
+    "relics": [
+      "item_dark_carnival_relic_side_gunner"
+    ],
+    "gear": [
+      "item_mjollnir"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_side_gunner_gunners",
+      "item_dark_carnival_affix_relic_side_gunner_fire_rate",
+      "item_dark_carnival_affix_muerta_pierce_the_veil_duration"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/01924f04e85adb08030f17f3fab759b4/"
+      ]
+    ]
+  },
+  {
+    "id": "player-e1d7628",
+    "hero": "muerta",
+    "title": "巨钳引爆怪群",
+    "play": "先给敌人挂减益，再击杀已中毒的小怪触发范围爆炸。怪群密时补爆炸范围，堆属性时拿属性转伤；打单个目标用神枪在手补输出。",
+    "relics": [
+      "item_dark_carnival_relic_caustic_finale"
+    ],
+    "gear": [
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_caustic_finale_damage",
+      "item_dark_carnival_affix_relic_caustic_finale_radius",
+      "item_dark_carnival_affix_muerta_gunslinger_double_shot_chance"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/e1d76281c3266e2a6288d67ca8847403/"
+      ]
+    ]
+  },
+  {
+    "id": "player-e8d11d6",
+    "hero": "ursa",
+    "title": "怒意叠层打首领",
+    "play": "盯住同一目标连续攻击，先提高怒意的层数上限，再加每次攻击伤害。撒旦提供持续贴身输出的回复，暴击装补后续伤害。",
+    "relics": [],
+    "gear": [
+      "item_satanic"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_ursa_fury_swipes_dc_max_swipe_stack",
+      "item_dark_carnival_affix_ursa_fury_swipes_dc_damage_per_stack"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/e8d11d61404e9963c18f35aaf9aa899d/"
+      ]
+    ]
+  },
+  {
+    "id": "player-6d61ce4",
+    "hero": "troll_warlord",
+    "title": "神杖双形态飞斧",
+    "play": "近身怪群用近战飞斧，拉开后接远程飞斧。围绕神杖和飞斧冷却词条出装，下一步补飞斧伤害。",
+    "relics": [],
+    "gear": [
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_troll_warlord_whirling_axes_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_troll_warlord_whirling_axes_damage"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/6d61ce410cc41c5bb8cd9433a9281613/"
+      ]
+    ]
+  },
+  {
+    "id": "player-28f8900",
+    "hero": "snapfire",
+    "title": "霹雳铁手多目标连射",
+    "play": "先增加铁手同时命中的目标，再叠单轮攻击次数。装备保留普攻暴击，词条再补冷却，缩短两轮连射间的空档。",
+    "relics": [
+      "item_dark_carnival_relic_spread_shooter"
+    ],
+    "gear": [
+      "item_greater_crit"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_spread_shooter_extra_targets",
+      "item_dark_carnival_affix_snapfire_lil_shredder_buffed_attacks",
+      "item_dark_carnival_affix_snapfire_lil_shredder_AbilityCooldown_AbilityManaCost"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/28f89007ad67e19822158a2218092ba8/"
+      ]
+    ]
+  },
+  {
+    "id": "player-3d3a511",
+    "hero": "spirit_breaker",
+    "title": "威吓影子重击",
+    "play": "开启威吓后沿怪群行进路线留下影子，敌人靠近才触发重击。先提高影子重击威力，再延长威吓，打停在原地的首领时把影子留在它身边。",
+    "relics": [
+      "item_dark_carnival_relic_imperators_regalia"
+    ],
+    "gear": [
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_imperators_regalia_effectiveness",
+      "item_dark_carnival_affix_spirit_breaker_bulldoze_duration",
+      "item_dark_carnival_affix_spirit_breaker_greater_bash_damage"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/3d3a511cf145ff9e3e56e91a5db8fbe5/"
+      ]
+    ]
+  },
+  {
+    "id": "player-dcf6c7c",
+    "hero": "marci",
+    "title": "怒拳共享护盾",
+    "play": "贴近队友共享护盾，利用怒拳破的多段攻击打队长，给队伍补回护盾。先加连击次数和持续时间，等护盾与攻势衔接起来再补伤害。",
+    "relics": [
+      "item_dark_carnival_relic_royal_escort_sash"
+    ],
+    "gear": [
+      "item_satanic"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_marci_unleash_duration_charges_per_flurry",
+      "item_dark_carnival_affix_marci_unleash_AbilityCooldown_AbilityManaCost"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/dcf6c7c94b34db90618b2aaa80df400b/"
+      ]
+    ]
+  },
+  {
+    "id": "player-7818ab7",
+    "hero": "windrunner",
+    "title": "弩炮远射集火",
+    "play": "弩炮拉开输出距离，雷神之锤兼顾怪群。先延长集中火力的输出窗口，再补集中火力伤害词条，打首领时留意重新锁定目标。",
+    "relics": [],
+    "gear": [
+      "item_ballista",
+      "item_mjollnir"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_windrunner_focusfire_dc_AbilityDuration",
+      "item_dark_carnival_affix_windrunner_focusfire_dc_focusfire_damage_reduction"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/7818ab7090cb0b630770dd2bb70412d7/"
+      ]
+    ]
+  },
+  {
+    "id": "player-d738908",
+    "hero": "mirana",
+    "title": "雷锤跳射清群",
+    "play": "先做雷神之锤清怪，跳跃增强攻速并留一跳走位。装备基础属性词条优先放雷锤，需要单体暴击时再考虑代达罗斯之殇。",
+    "relics": [],
+    "gear": [
+      "item_mjollnir"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_mirana_leap_additional_charges",
+      "item_dark_carnival_affix_mirana_leap_speedbonus",
+      "item_dark_carnival_affix_item_stat_bonus"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/d738908d4c5a0ca177336091d0819692/"
+      ]
+    ]
+  },
+  {
+    "id": "player-78c01e0",
+    "hero": "axe",
+    "title": "长时间旋翼螺旋",
+    "play": "两秒内主动激活五次反击螺旋进入癫狂。先延长起飞时间，再补每转伤害和覆盖范围，希瓦的守护用来贴着怪群输出。",
+    "relics": [
+      "item_dark_carnival_relic_raging_rotor"
+    ],
+    "gear": [
+      "item_shivas_guard"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_raging_rotor_frenzy_duration",
+      "item_dark_carnival_affix_axe_counter_helix_dc_damage",
+      "item_dark_carnival_affix_axe_counter_helix_dc_radius"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/78c01e0cd51300c58bf29a2642a1ecd8/"
+      ]
+    ],
+    "example": {
+      "match": "9133303698",
+      "start": 1796928520,
+      "difficulty": 5
+    }
+  },
+  {
+    "id": "player-531ca99",
+    "hero": "dawnbreaker",
+    "title": "受击反击暴击",
+    "play": "受击触发星破天惊的挥击，熠熠生辉的强力攻击改为撞击。优先提高反击概率，再补暴击伤害，撒旦帮助贴身续航。",
+    "relics": [
+      "item_dark_carnival_relic_sunward_armor"
+    ],
+    "gear": [
+      "item_satanic"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_sunward_armor_counter_chance",
+      "item_dark_carnival_affix_dawnbreaker_luminosity_bonus_damage"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/531ca99888c866300d709ddedd34cb11/"
+      ]
+    ]
+  },
+  {
+    "id": "player-455af60",
+    "hero": "techies",
+    "title": "属性光球绕身",
+    "play": "用三叉戟堆属性，先提高环绕幽魂的数量，再叠属性转爆炸伤害。走位让幽魂穿过小怪，贴近队长触发爆炸。",
+    "relics": [
+      "item_dark_carnival_relic_wisp_spirits"
+    ],
+    "gear": [
+      "item_trident"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_wisp_spirits_count",
+      "item_dark_carnival_affix_relic_wisp_spirits_damage"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/455af60bc9fcec0500bd44657f271af2/"
+      ]
+    ]
+  },
+  {
+    "id": "player-a519c8d",
+    "hero": "techies",
+    "title": "地面线圈守点",
+    "play": "把活性电击放在首领脚下生成线圈。先找缩短电击间隔的专属词条，再补电击伤害与持续时间；风之杖系装备可用来保队友。",
+    "relics": [
+      "item_dark_carnival_relic_spare_coil"
+    ],
+    "gear": [
+      "item_octarine_core"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_spare_coil_attack_rate",
+      "item_dark_carnival_affix_techies_reactive_tazer_damage",
+      "item_dark_carnival_affix_techies_reactive_tazer_duration"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/a519c8dd7626648b781451202d076342/"
+      ]
+    ],
+    "example": {
+      "match": "9134179157",
+      "start": 1796967354,
+      "difficulty": 6
+    }
+  },
+  {
+    "id": "player-a2cdfba",
+    "hero": "techies",
+    "title": "集束粘弹轰炸",
+    "play": "先加集束雷管的额外炸弹数，再缩短粘性炸弹冷却、补技能等级。把炸弹落点集中在首领和下一批小怪的交界处。",
+    "relics": [
+      "item_dark_carnival_relic_cluster_charge"
+    ],
+    "gear": [
+      "item_octarine_core"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_cluster_charge_bombs",
+      "item_dark_carnival_affix_techies_sticky_bomb_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_techies_sticky_bomb_level"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/a2cdfba88bc46e91a016322701489105/"
+      ]
+    ],
+    "example": {
+      "match": "9132874239",
+      "start": 1796919066,
+      "difficulty": 5
+    }
+  },
+  {
+    "id": "player-d7fecf0",
+    "hero": "bex",
+    "title": "吞怪延时滚雪球",
+    "play": "神嚎之沌开启后沿怪群移动，让附近击杀同时续时和扩大作用范围。先拿鲸吞宝珠的击杀范围词条，再补大招持续时间与护盾。",
+    "relics": [
+      "item_dark_carnival_relic_engorgers_orb"
+    ],
+    "gear": [
+      "item_octarine_core"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_engorgers_orb_aoe_per_kill",
+      "item_dark_carnival_affix_bex_howling_mass_duration_barrier",
+      "item_dark_carnival_affix_bex_howling_mass_horror_release_threshold"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/d7fecf0fbcce79c5c3f3c27d24b69758/"
+      ]
+    ]
+  },
+  {
+    "id": "player-620451d",
+    "hero": "largo",
+    "title": "疾步铺雷",
+    "play": "开疾步生风沿敌人必经之路移动。先缩短生成地雷所需的移动距离，再补地雷伤害与减魔抗，来回经过首领附近重复布雷。",
+    "relics": [
+      "item_dark_carnival_relic_proximity_mine"
+    ],
+    "gear": [
+      "item_havoc_hammer"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_proximity_mine_frequency",
+      "item_dark_carnival_affix_relic_proximity_mine_damage",
+      "item_dark_carnival_affix_largo_double_time"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/620451d35e1ff584f29e88285da6efcd/"
+      ]
+    ]
+  },
+  {
+    "id": "player-0e3f523",
+    "hero": "kunkka",
+    "title": "奇心幽灵船",
+    "play": "靠自己和附近队友施法攒奇心，尽量用技能击杀队长拿永久层。幽灵船优先加舰船或齐射次数，把扩大的作用范围用在密集怪群。",
+    "relics": [
+      "item_dark_carnival_relic_curiosity"
+    ],
+    "gear": [
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_curiosity_gain",
+      "item_dark_carnival_affix_kunkka_ghostship_fleet_count",
+      "item_dark_carnival_affix_kunkka_ghostship_cannon_ball_damage_pct"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/0e3f5236594bd849696d2b7ef51c227a/"
+      ]
+    ]
+  },
+  {
+    "id": "player-357f7c5",
+    "hero": "oracle",
+    "title": "牵线青蛙群疗",
+    "play": "靠近队友保持连接，让自己的回复分给队友。持续施法召唤小青蛙，先增加连接人数和距离，再补青蛙的治疗。",
+    "relics": [
+      "item_dark_carnival_relic_tether",
+      "item_dark_carnival_relic_froglings"
+    ],
+    "gear": [
+      "item_octarine_core"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_tether_reach",
+      "item_dark_carnival_affix_relic_froglings_support",
+      "item_dark_carnival_affix_oracle_false_promise_dc_AbilityCooldown_AbilityManaCost"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/357f7c5ec7a169593b125267cc9b3f19/"
+      ]
+    ]
+  },
+  {
+    "id": "player-b73c9e0",
+    "hero": "arc_warden",
+    "title": "普攻发射闪光幽魂",
+    "play": "靠连续攻击发射闪光幽魂，先提专属幽魂伤害，再叠技能伤害。用代达罗斯之殇补上普通攻击本身的单体输出。幽魂经常够不到下一波怪时，补搜寻范围与攻击作用范围。",
+    "relics": [
+      "item_dark_carnival_relic_blastfire_wraith"
+    ],
+    "gear": [
+      "item_greater_crit"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_blastfire_wraith_num_attacks",
+      "item_dark_carnival_affix_arc_warden_spark_wraith_dc_spark_damage_base",
+      "item_dark_carnival_affix_arc_warden_spark_wraith_dc_damage_radius"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/b73c9e005bf162f7c2ab22a4b1a830f6/"
+      ]
+    ]
+  },
+  {
+    "id": "player-7a414bf",
+    "hero": "dazzle",
+    "title": "暗影波保人兼炮台",
+    "play": "暗影波跳多个队友时继续穿插其他技能，累计施法召出炮塔。先铺足炮塔，团队受压时补暗影波目标数，用卫士胫甲接治疗。",
+    "relics": [
+      "item_dark_carnival_relic_deploy_turrets"
+    ],
+    "gear": [
+      "item_guardian_greaves"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_deploy_turrets_turrets",
+      "item_dark_carnival_affix_dazzle_shadow_wave_max_targets",
+      "item_dark_carnival_affix_dazzle_shallow_grave_heal_amplify"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/7a414bf7654b8164fd6023dfc1f0e875/"
+      ]
+    ]
+  },
+  {
+    "id": "player-9b277e5",
+    "hero": "kez",
+    "title": "影隼切式连招",
+    "play": "围绕渡鸦之纱的标记切换武器，触发标记给冷却最长的技能及对应技能减冷却。先叠护符的减冷却词条，再补渡鸦之纱持续时间。",
+    "relics": [
+      "item_dark_carnival_relic_shadowhawks_charm"
+    ],
+    "gear": [
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_shadowhawks_charm_cooldown_reduction",
+      "item_dark_carnival_affix_kez_ravens_veil_duration_ms",
+      "item_dark_carnival_affix_kez_raptor_dance_radius"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/9b277e5a7b0aa55446625cd7c27c2378/"
+      ]
+    ]
+  },
+  {
+    "id": "player-997191a",
+    "hero": "sniper",
+    "title": "榴霰控场接暗杀",
+    "play": "用榴霰弹拖住怪群，尽量让暗杀收掉队长叠瞄准镜。先补瞄准镜的成长词条，再强化榴霰弹控制，空档用暴击普攻。",
+    "relics": [
+      "item_dark_carnival_relic_training_scope",
+      "item_dark_carnival_relic_flak_bombs"
+    ],
+    "gear": [
+      "item_greater_crit"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_training_scope_captain_agility_gain",
+      "item_dark_carnival_affix_relic_flak_bombs_damage_pct_stun_duration",
+      "item_dark_carnival_affix_sniper_assassinate_damage"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/997191ac01275c83a3404592654c9252/"
+      ]
+    ]
+  },
+  {
+    "id": "player-33f7463",
+    "hero": "legion_commander",
+    "title": "勇气反击支援",
+    "play": "围绕勇气之霎反击，优先叠石堂城护手的触发几率，再补反击伤害与吸血。实战装备以神杖搭配回音战刃。",
+    "relics": [
+      "item_dark_carnival_relic_stonehall_gauntlet"
+    ],
+    "gear": [
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_stonehall_gauntlet_chance",
+      "item_dark_carnival_affix_legion_commander_moment_of_courage_secondary_attack_damage",
+      "item_dark_carnival_affix_legion_commander_moment_of_courage_hp_leech_percent"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/33f74635dbe4ee616e7f2973c5f2b8de/"
+      ]
+    ],
+    "example": {
+      "match": "9135400679",
+      "start": 1797005620,
+      "difficulty": 6
+    }
+  },
+  {
+    "id": "player-c3e1e9c",
+    "hero": "hoodwink",
+    "title": "弩炮弹射爆栗",
+    "play": "用弩炮和暴击装打远程普攻，遇到怪群以弹射爆栗清线。优先增加弹射次数，再缩短爆栗出击的冷却。",
+    "relics": [],
+    "gear": [
+      "item_ballista",
+      "item_greater_crit"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_hoodwink_acorn_shot_bounce_count",
+      "item_dark_carnival_affix_hoodwink_acorn_shot_AbilityCooldown_AbilityManaCost"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/c3e1e9c2883a150c1bdc335358a16c8b/"
+      ]
+    ],
+    "example": {
+      "match": "9135607751",
+      "start": 1797010061,
+      "difficulty": 3
+    }
+  },
+  {
+    "id": "player-33876c0",
+    "hero": "keeper_of_the_light",
+    "title": "多人查克拉回转",
+    "play": "优先让查克拉魔法多影响队友。队友刚交过技能时给查克拉，接着提高它为队友减少的冷却时间，让整队更快打出下一轮技能。",
+    "relics": [
+      "item_dark_carnival_relic_prayer_beads"
+    ],
+    "gear": [
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_prayer_beads_additional_heroes",
+      "item_dark_carnival_affix_keeper_of_the_light_chakra_magic_cooldown_reduction",
+      "item_dark_carnival_affix_keeper_of_the_light_spirit_form_duration"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/33876c013a1a39fc15a8ec9380aa036a/"
+      ]
+    ]
+  },
+  {
+    "id": "player-ae0875d",
+    "hero": "crystal_maiden",
+    "title": "冰爆覆盖清场",
+    "play": "开极寒领域覆盖怪群，优先增加冰爆伤害与爆炸次数，再扩大范围。神杖配合范围控制，留冰封禁制处理跑出领域的敌人。",
+    "relics": [],
+    "gear": [
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_crystal_maiden_freezing_field_damage",
+      "item_dark_carnival_affix_crystal_maiden_freezing_field_radius_slows",
+      "item_dark_carnival_affix_crystal_maiden_freezing_field_AbilityCooldown_AbilityManaCost"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/ae0875d6393c45404d6fd68320d13b94/"
+      ]
+    ]
+  },
+  {
+    "id": "player-74ced8b",
+    "hero": "oracle",
+    "title": "虚妄之诺叠增伤",
+    "play": "把虚妄之诺给本关的主输出，效果结束时叠加持续到关底的增伤。手稿每层额外增幅已降低，用玲珑心缩短施法间隔，争取多叠几次。",
+    "relics": [
+      "item_dark_carnival_relic_false_prophets_manuscripts"
+    ],
+    "gear": [
+      "item_octarine_core"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_false_prophets_manuscripts_damage_amp",
+      "item_dark_carnival_affix_oracle_rain_of_destiny_dc_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_oracle_fortunes_end_dc_AbilityCooldown_AbilityManaCost"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/74ced8b51fe21495f18b11a17fcd71fc/"
+      ]
+    ]
+  },
+  {
+    "id": "player-5c84439",
+    "hero": "oracle",
+    "title": "敕令反伤接涤罪",
+    "play": "把命运敕令给承伤的前排，减免的伤害会反弹给 900 范围内的敌人。优先叠丝线反伤，拿到织焰火种再补涤罪之焰威力。",
+    "relics": [
+      "item_dark_carnival_relic_fatespinners_threads"
+    ],
+    "gear": [
+      "item_octarine_core"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_fatespinners_threads_reflect_damage_pct",
+      "item_dark_carnival_affix_relic_pyromancers_flint_efficacy_pct",
+      "item_dark_carnival_affix_oracle_false_promise_dc_duration"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/5c844390a614e7c9448ac79c5a7d1dbc/"
+      ]
+    ]
+  },
+  {
+    "id": "player-65d3072",
+    "hero": "kunkka",
+    "title": "舵轮洪流守落点",
+    "play": "把船撞在怪群或首领即将停留的位置，舵轮会在撞点反复产生洪流。先延长舵轮持续时间，再补幽灵船齐射次数与冷却。",
+    "relics": [
+      "item_dark_carnival_relic_captains_wheel"
+    ],
+    "gear": [
+      "item_octarine_core"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_captains_wheel_duration",
+      "item_dark_carnival_affix_kunkka_ghostship_cannon_ball_damage_pct",
+      "item_dark_carnival_affix_kunkka_ghostship_AbilityCooldown_AbilityManaCost"
+    ],
+    "sources": [
+      [
+        "玩家战报",
+        "https://midwaymadness.org/zh/publications/65d3072d16cddb9454d45ff9e9345d31/"
+      ]
+    ]
+  }
+]

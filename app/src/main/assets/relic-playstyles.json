@@ -1,0 +1,552 @@
+{
+  "item_dark_carnival_relic_bottomless_gullet": {
+    "title": "巨颚叠力量",
+    "play": "用动人之舐收尾，优先吃掉队长，把永久力量转为下一轮的护盾。"
+  },
+  "item_dark_carnival_relic_frogling_flippers": {
+    "title": "力量蛙震",
+    "play": "围绕力量出装，在怪群中施放蛙力千钧，把力量转为范围伤害。"
+  },
+  "item_dark_carnival_relic_stomping_metronome": {
+    "title": "踩拍蛙震",
+    "play": "开启两栖狂想曲后按节拍演奏，用连续触发的蛙力千钧清怪。"
+  },
+  "item_dark_carnival_relic_swan_song_score": {
+    "title": "绝唱连爆",
+    "play": "先用灵呱一闪处理聚集的小怪，让击杀后的溢出伤害波及附近目标。"
+  },
+  "item_dark_carnival_relic_bronze_legion_emblem": {
+    "title": "军团箭雨",
+    "play": "把压倒性优势放在敌人会停留的区域，让持续触发的攻击覆盖更多敌人。"
+  },
+  "item_dark_carnival_relic_commanders_warhorn": {
+    "title": "步兵围攻",
+    "play": "对重要目标使用格斗士集结，让步兵在竞技场内持续输出。"
+  },
+  "item_dark_carnival_relic_pyrebrand": {
+    "title": "回血灼烧",
+    "play": "开强攻后贴近怪群，用生命恢复支撑持续灼烧。"
+  },
+  "item_dark_carnival_relic_stonehall_gauntlet": {
+    "title": "勇气反击",
+    "play": "贴住目标持续普攻，靠攻击触发额外的勇气之霎反击。"
+  },
+  "item_dark_carnival_relic_barbed_plate": {
+    "title": "活甲飞轮",
+    "play": "先攒活性护甲，再贴近敌人，让环绕自身的小飞轮持续命中。"
+  },
+  "item_dark_carnival_relic_lifeline_chain": {
+    "title": "锯链救援",
+    "play": "向身处压力下的队友施放伐木锯链，让链路经过敌群并把护甲带给队友。"
+  },
+  "item_dark_carnival_relic_warped_saw": {
+    "title": "双飞轮",
+    "play": "把独立的弧形飞轮和原有飞轮都穿过敌群，去程与返程尽量覆盖同一路线。"
+  },
+  "item_dark_carnival_relic_whirlwind_rig": {
+    "title": "锯链双旋风",
+    "play": "从怪群一侧钩向另一侧，把钩中和到达两次死亡旋风都打进怪群。"
+  },
+  "item_dark_carnival_relic_aviators_radio": {
+    "title": "导弹引导轰炸",
+    "play": "用追踪导弹命中密集目标，把随后的召唤飞弹落在同一片区域。"
+  },
+  "item_dark_carnival_relic_napalm_array": {
+    "title": "高射火路",
+    "play": "开启高射火炮前先对准长队列，让头几轮齐射铺出的火路覆盖敌人的移动路线。"
+  },
+  "item_dark_carnival_relic_rocket_rig": {
+    "title": "火箭炮台",
+    "play": "在敌人停留的位置放置弹幕炮塔。队友能贴住目标时，也可让他携带弹幕移动输出。"
+  },
+  "item_dark_carnival_relic_wingmans_badge": {
+    "title": "法系僚机",
+    "play": "围绕召唤飞弹的每轮轰炸叠僚机数量，让更多飞机同时用火箭弹幕扫过目标。单条强化到 3 级，每轮由 2 架变 3 架，4 级变 4 架。"
+  },
+  "item_dark_carnival_relic_miasma_fang": {
+    "title": "毒雾传染",
+    "play": "先给快死的小怪挂瘴气，让它在怪群中阵亡，把剧毒新星向外扩散。"
+  },
+  "item_dark_carnival_relic_nesting_urn": {
+    "title": "合并蛇棒",
+    "play": "先铺瘟疫守卫，再往中间插一根把蛇棒合并。先加叠巢瓮的总生命与攻击，再叠瘟疫守卫攻击力和生命值，把蛇棒放到能持续打中首领的位置。"
+  },
+  "item_dark_carnival_relic_serpent_locket": {
+    "title": "蛇吻驱散",
+    "play": "让蛇吻保护即将吃到负面效果的队友，靠连续强驱散保住输出窗口。"
+  },
+  "item_dark_carnival_relic_spiteblood_gland": {
+    "title": "恶性瘟疫减伤",
+    "play": "把恶性瘟疫挂在持续威胁自己的敌人身上，再留在它的攻击范围内输出。"
+  },
+  "item_dark_carnival_relic_drum_magazine": {
+    "title": "瞄准叠攻速",
+    "play": "开瞄准后尽量连续攻击同一波敌人，在增益结束前打出更多次叠层。"
+  },
+  "item_dark_carnival_relic_flak_bombs": {
+    "title": "榴霰弹连爆",
+    "play": "把榴霰弹铺在小怪密集处，优先击杀圈内残血怪，让爆炸连带眩晕周围目标。"
+  },
+  "item_dark_carnival_relic_sawed_off_barrel": {
+    "title": "锥形爆头",
+    "play": "主动施放爆头前调整站位，让尽可能多的敌人落在前方锥形区域。"
+  },
+  "item_dark_carnival_relic_training_scope": {
+    "title": "暗杀成长",
+    "play": "把暗杀留给能收掉的队长，站到同一直线上，让穿透也打到后排。"
+  },
+  "item_dark_carnival_relic_deadeye_flintlocks": {
+    "title": "双枪跳弹",
+    "play": "先点神枪在手和弹无虚发，再靠攻速增加触发次数。触发时，被命中的目标会射出弹无虚发，基础伤害为原技能的 25%。"
+  },
+  "item_dark_carnival_relic_restless_round": {
+    "title": "亡魂回旋",
+    "play": "用弹无虚发命中敌群中央，让留下的亡魂绕过更多目标并施加沉默。"
+  },
+  "item_dark_carnival_relic_revenant_charm": {
+    "title": "追击亡魂",
+    "play": "在怪群旁施放唤魂，让能移动的亡魂持续追击目标并施加沉默和减速。"
+  },
+  "item_dark_carnival_relic_veilwalkers_shroud": {
+    "title": "越界续时",
+    "play": "开越界后优先收掉残血目标，用击杀续时，再把输出转向精英。"
+  },
+  "item_dark_carnival_relic_damathryx_belt": {
+    "title": "奔腾跑动治疗",
+    "play": "给需要恢复的移动单位套奔腾，维持走位，按行进距离触发治疗。"
+  },
+  "item_dark_carnival_relic_ishkafels_kaleidoscope": {
+    "title": "地面离子外壳",
+    "play": "把离子外壳直接放在敌人会停留的位置，用地面外壳控住通路。"
+  },
+  "item_dark_carnival_relic_pocket_mirror": {
+    "title": "施法造幻象",
+    "play": "持续施放可用技能，在身边反复造出复制之墙幻象。"
+  },
+  "item_dark_carnival_relic_quantum_knuckles": {
+    "title": "真空分裂拳",
+    "play": "先用真空拉起密集怪群叠智力，趁增益持续用普攻分裂清场。"
+  },
+  "item_dark_carnival_relic_brightest_core": {
+    "title": "光击阵火球",
+    "play": "让光击阵落下时攻击距离内有目标，调整站位让射出的火球穿过敌群。"
+  },
+  "item_dark_carnival_relic_dancing_dragon": {
+    "title": "龙翼连环光击阵",
+    "play": "沿怪群纵向放龙破斩，每飞行 250 距离就落一次光击阵。龙翼自带 100 施法距离，叠一条 3 级强化后共加 350，4 级共加 600。沿途光击阵的半径和伤害从原技能的 50% 提高到 75% 和 100%。需要位移时开启多样施法骑龙。"
+  },
+  "item_dark_carnival_relic_smoldering_soul": {
+    "title": "炽魂普攻灼烧",
+    "play": "先用技能叠炽魂，再持续普攻，让每次攻击按炽魂层数给目标挂慢热。"
+  },
+  "item_dark_carnival_relic_splintered_bolt": {
+    "title": "神灭斩连击",
+    "play": "面朝高血量目标释放神灭斩。打单体时利用额外光束可以重复命中同一目标的机制。"
+  },
+  "item_dark_carnival_relic_bandits_net": {
+    "title": "树网地雷",
+    "play": "把野地奇袭的落点选在敌人会停留的位置，围绕生成的树反复触发地雷。"
+  },
+  "item_dark_carnival_relic_conifer_caltrops": {
+    "title": "跑动种树",
+    "play": "开密林奔走后沿怪群移动，靠行进距离连续种树、发射爆栗出击。"
+  },
+  "item_dark_carnival_relic_seed_repeater": {
+    "title": "普攻连发爆栗",
+    "play": "维持普攻频率，让额外触发的爆栗出击在密集目标间弹跳。"
+  },
+  "item_dark_carnival_relic_squirrel_scope": {
+    "title": "狙击法强成长",
+    "play": "留一箭穿心收掉队长，把刷新和永久法术加成留给下一波。"
+  },
+  "item_dark_carnival_relic_berserkers_kit": {
+    "title": "飞斧控制",
+    "play": "按需要的控制效果选择远近形态，主动用飞斧挂上狂战士之怒的效果。"
+  },
+  "item_dark_carnival_relic_hypnotic_salts": {
+    "title": "战斗专注续时",
+    "play": "开战斗专注后先确保击杀，把延长的持续时间用来继续输出。"
+  },
+  "item_dark_carnival_relic_rage_band": {
+    "title": "切目标保层",
+    "play": "先叠热血战魂，目标倒下或需要转火时，利用保留的层数继续输出。"
+  },
+  "item_dark_carnival_relic_trick_hatchets": {
+    "title": "切形态飞斧",
+    "play": "在远近形态间切换，每次切换后立刻接一次普攻，触发对应飞斧。"
+  },
+  "item_dark_carnival_relic_bloody_stew": {
+    "title": "战斗饥渴群疗",
+    "play": "维持战斗饥渴，让需要治疗的友军靠近获得治疗与吸血的单位。"
+  },
+  "item_dark_carnival_relic_executioners_whetstone": {
+    "title": "淘汰之刃蓄力",
+    "play": "先用淘汰之刃收小兵，为靠近队长或首领的下一次斩击蓄伤害。"
+  },
+  "item_dark_carnival_relic_raging_rotor": {
+    "title": "主动反击螺旋",
+    "play": "连续激活反击螺旋进入癫狂，再贴近敌人，让自动旋转持续命中。"
+  },
+  "item_dark_carnival_relic_red_mist_war_drum": {
+    "title": "持续嘲讽",
+    "play": "开狂战士之吼后迎向新敌人，用新嘲讽延长持续时间并叠护甲。"
+  },
+  "item_dark_carnival_relic_captains_wheel": {
+    "title": "船轮洪流",
+    "play": "把幽灵船落点放在队长脚下，让洪流每 0.25 秒在落点周围爆发。优先叠船轮持续时间，单条 3 级延长到 4 秒，4 级延长到 5 秒。"
+  },
+  "item_dark_carnival_relic_claddish_cutlass": {
+    "title": "充能水刀",
+    "play": "把潮汐使者的分裂对准怪群，用命中数量叠移速与攻击力，再用下一刀续上。"
+  },
+  "item_dark_carnival_relic_sea_legs": {
+    "title": "标记跑洪流",
+    "play": "给自己挂 X 标记后穿过怪群移动，按路程在脚下连续触发洪流。"
+  },
+  "item_dark_carnival_relic_tiny_boat": {
+    "title": "洪流召小船",
+    "play": "预判敌人停留的位置施放洪流，让小型幽灵船沿途命中，并在喷发时撞击。"
+  },
+  "item_dark_carnival_relic_moonlit_fletching": {
+    "title": "月神箭成长",
+    "play": "用月神之箭收掉队长或首领，把永久加成叠进后续每一箭。"
+  },
+  "item_dark_carnival_relic_moonstrider_saddle": {
+    "title": "跳跃团辅",
+    "play": "用跳跃穿过危险地带，在队友附近落地，把跳跃加成和保护分给他们。"
+  },
+  "item_dark_carnival_relic_starcallers_sight": {
+    "title": "引导流星雨",
+    "play": "把群星风暴对准密集区域，在安全站位维持引导，让流星持续落下。"
+  },
+  "item_dark_carnival_relic_sunburst_quiver": {
+    "title": "日耀箭袋",
+    "play": "在全队准备普攻输出时开太阳金辉，把箭袋附伤覆盖队友的攻击窗口。"
+  },
+  "item_dark_carnival_relic_porters_gauntlets": {
+    "title": "群体过肩摔",
+    "play": "先抓住扎堆的目标，再把整组敌人投到队友伤害集中的落点。"
+  },
+  "item_dark_carnival_relic_royal_escort_sash": {
+    "title": "共享护盾",
+    "play": "保持队友在护卫术光环内，让全队共享护盾，并通过攻击队长补盾。"
+  },
+  "item_dark_carnival_relic_springstep_boots": {
+    "title": "回身踢连拳",
+    "play": "学出怒拳破后用回身踢落地接连击，已开怒拳破时利用落地延长输出时间。"
+  },
+  "item_dark_carnival_relic_tempest_wraps": {
+    "title": "连拳回转",
+    "play": "让怒拳破脉冲尽量命中多个目标，利用缩短的技能冷却串起下一轮连招。"
+  },
+  "item_dark_carnival_relic_arctic_coat": {
+    "title": "移动极寒领域",
+    "play": "从安全位置施放极寒领域，右键指挥领域跟随怪群移动。"
+  },
+  "item_dark_carnival_relic_chilling_cane": {
+    "title": "耗蓝增伤",
+    "play": "有足够魔法时开启手杖增伤，把高耗蓝窗口留给能连续命中的技能。"
+  },
+  "item_dark_carnival_relic_frosty_locket": {
+    "title": "全图冰盾",
+    "play": "把冰霜新星落在队友与敌人重叠的位置，让伤害同时转成友方护盾。"
+  },
+  "item_dark_carnival_relic_miniature_igloo": {
+    "title": "冰封反击治疗",
+    "play": "把冰封禁制施放给正在被围攻的友军，让治疗和反击冰封同时生效。"
+  },
+  "item_dark_carnival_relic_adepts_talon": {
+    "title": "招架吸血",
+    "play": "先用翔影之钗招架来袭伤害，再攻击带有招架标记的目标回血。"
+  },
+  "item_dark_carnival_relic_kraws_old_faithful": {
+    "title": "钩爪镜像",
+    "play": "选择能穿过敌群的制敌爪钩路径，让沿途镜像的猛禽之舞覆盖多个目标。"
+  },
+  "item_dark_carnival_relic_resonant_uchigatana": {
+    "title": "回音重斩",
+    "play": "把敌人置于自己前后两侧，让回音重斩和向后的回音都有目标。"
+  },
+  "item_dark_carnival_relic_shadowhawks_charm": {
+    "title": "渡鸦标记回转",
+    "play": "触发标记来缩短冷却并再次隐身，配合技能切换衔接下一轮。"
+  },
+  "item_dark_carnival_relic_bombastic_ordnance": {
+    "title": "踏雷击退",
+    "play": "预先布雷再走近引爆，调整朝向，利用爆炸位移和击退改变站位。"
+  },
+  "item_dark_carnival_relic_cluster_charge": {
+    "title": "分裂粘弹",
+    "play": "把粘性炸弹扔进聚集的敌人，让首轮爆炸后分出的炸弹继续覆盖怪群。"
+  },
+  "item_dark_carnival_relic_medic_spring": {
+    "title": "搭载救援",
+    "play": "用爆破起飞搭载队友，选择能带队友脱险或治疗的落点。"
+  },
+  "item_dark_carnival_relic_spare_coil": {
+    "title": "地面电塔",
+    "play": "把活性电击放到怪物经过的地面，让特斯拉线圈持续电击附近目标。"
+  },
+  "item_dark_carnival_relic_aether_echoes": {
+    "title": "残阴夹击",
+    "play": "用太虚之径或异化越过敌群，让起点和终点留下的残阴都能命中。"
+  },
+  "item_dark_carnival_relic_dimensional_blade": {
+    "title": "太虚分裂斩",
+    "play": "施放太虚之径后立刻对着怪群普攻，把带标记的分裂攻击打完。"
+  },
+  "item_dark_carnival_relic_reverberating_gloves": {
+    "title": "护盾攻速",
+    "play": "先开共鸣脉冲获得护盾，再在护盾持续期间用高攻速输出。"
+  },
+  "item_dark_carnival_relic_rift_aid_kit": {
+    "title": "异化救援",
+    "play": "在受压队友附近开异化，选好安全出口，把队友带出危险区域。"
+  },
+  "item_dark_carnival_relic_autocannon": {
+    "title": "绝吻自动炮",
+    "play": "开蜥蜴绝吻时让近处也有敌人，利用自动电光石火补近身伤害。"
+  },
+  "item_dark_carnival_relic_dragon_shells": {
+    "title": "击退灼烧",
+    "play": "用电光石火把敌人击退并灼烧，利用充能控制下一波怪的位置。"
+  },
+  "item_dark_carnival_relic_spread_shooter": {
+    "title": "铁手多目标",
+    "play": "在多个敌人同时进入射程时开霹雳铁手，让额外射击都有目标。"
+  },
+  "item_dark_carnival_relic_sugarsnaps": {
+    "title": "饼干治疗",
+    "play": "用龙炎饼干帮队友落地回血，并利用随后的移速加成脱险。"
+  },
+  "item_dark_carnival_relic_emberfall_gauntlets": {
+    "title": "灵动火球",
+    "play": "给持续普攻的单位上灵动迅捷，把火球弹道对准成列的敌人。"
+  },
+  "item_dark_carnival_relic_frostbound_compass": {
+    "title": "冷却冰锥",
+    "play": "把急速冷却给怪群中易击杀的单位，靠飞出的冰锥和死亡后弹跳扩散效果。"
+  },
+  "item_dark_carnival_relic_meteoric_lodestone": {
+    "title": "多重陨石",
+    "play": "预判敌群行进路径，集中投下额外陨石覆盖同一片战场。"
+  },
+  "item_dark_carnival_relic_resounding_gong": {
+    "title": "声波群体混乱",
+    "play": "进入敌群中央释放超震声波，让向四周发出的声波同时造成混乱。"
+  },
+  "item_dark_carnival_relic_solar_mirror": {
+    "title": "双点阳炎冲击",
+    "play": "把两处阳炎冲击的位置都纳入规划，利用命中后的传送重排敌群。"
+  },
+  "item_dark_carnival_relic_attunement_core": {
+    "title": "长时风暴双雄",
+    "play": "调谐核心自带 6 秒额外持续时间。开战就叫出分身，利用它多打一轮技能，分身结束前衔接磁场。"
+  },
+  "item_dark_carnival_relic_blastfire_wraith": {
+    "title": "普攻发射幽魂",
+    "play": "持续普攻触发闪光幽魂，选靠近其他敌人的目标让幽魂及时命中。"
+  },
+  "item_dark_carnival_relic_double_bubble": {
+    "title": "磁场强化普攻",
+    "play": "把两个磁场叠在主输出脚下，单个磁场已提供 50 攻击力和 50 攻击距离。优先叠双层气泡的攻击伤害与距离。"
+  },
+  "item_dark_carnival_relic_flux_repulsor": {
+    "title": "乱流推撞",
+    "play": "把乱流目标推向怪群，击退区伤害已提高到 2 倍。专属词条 2 级就开始增加伤害系数和击退范围。"
+  },
+  "item_dark_carnival_relic_dezun_charm": {
+    "title": "暗影波护盾",
+    "play": "先攒编织层数，再用暗影波治疗友军，将层数转成物理护盾。"
+  },
+  "item_dark_carnival_relic_gravediggers_cloak": {
+    "title": "薄葬击杀回血",
+    "play": "把薄葬给即将收掉小怪的队友，用连续击杀恢复生命。"
+  },
+  "item_dark_carnival_relic_hexbloom_orchid": {
+    "title": "剧毒之触妖术",
+    "play": "给聚集目标施加剧毒之触后连续攻击，让妖术有更多触发机会。"
+  },
+  "item_dark_carnival_relic_nothl_sigil": {
+    "title": "灵魂攻速回血",
+    "play": "用灵魂持续攻击，把输出转回身体的治疗，注意身体所在位置。"
+  },
+  "item_dark_carnival_relic_boomstick": {
+    "title": "迅矛终点爆炸",
+    "play": "选择能让矛末端落在怪群里的角度，让终点爆炸命中更多目标。"
+  },
+  "item_dark_carnival_relic_colosseum": {
+    "title": "双环竞技场",
+    "play": "两道环墙能围住普通敌人。队长可穿墙且不会被击退，沿它的行进路线放圈，让矛伤命中。队友站内圈吃两道墙的增益。优先延长持续时间，再补竞技场冷却。"
+  },
+  "item_dark_carnival_relic_legion_standard": {
+    "title": "护盾士兵阵",
+    "play": "开启护身甲盾后按敌人方向切换士兵阵形，让士兵持续攻击。"
+  },
+  "item_dark_carnival_relic_total_rebuke": {
+    "title": "闪烁双向谴戒",
+    "play": "用神之谴戒闪到怪群中间，让前后两侧的打击都能命中。"
+  },
+  "item_dark_carnival_relic_false_prophets_manuscripts": {
+    "title": "虚妄成长",
+    "play": "虚妄之诺优先给主输出。结束后仍可叠本关增伤，但手稿的单条 4 级增幅降到 10%，先保证能再次施法。"
+  },
+  "item_dark_carnival_relic_fatespinners_threads": {
+    "title": "命运敕令反伤",
+    "play": "在前排吃到爆发前施放命运敕令。反伤范围已扩大到 900，让前排靠近密集敌人，优先补反弹伤害。"
+  },
+  "item_dark_carnival_relic_pyromancers_flint": {
+    "title": "连施涤罪之焰",
+    "play": "连续使用其他技能，触发额外的涤罪之焰。火种基础威力已达 90%，优先叠威力，再补施法频率。"
+  },
+  "item_dark_carnival_relic_wheel_of_fortune": {
+    "title": "气运暴击",
+    "play": "把气运之末打进怪群，35% 的暴击几率作用于这次命中的所有目标。先叠暴击伤害，前期多用缩短了冷却的气运之末。"
+  },
+  "item_dark_carnival_relic_celestial_saddle": {
+    "title": "冲击波缚敌",
+    "play": "让冲击波穿过尽可能多的敌人，利用附加的炎阳之缚继续集火。"
+  },
+  "item_dark_carnival_relic_prayer_beads": {
+    "title": "多人查克拉",
+    "play": "在队友集中时施放查克拉魔法，让额外目标也获得效果。"
+  },
+  "item_dark_carnival_relic_sanctified_shroud": {
+    "title": "致盲群盾",
+    "play": "把致盲之光落在受压队友身边，利用其落空几率转化出的全伤害护盾。"
+  },
+  "item_dark_carnival_relic_wizards_staff": {
+    "title": "施法叠法强范围",
+    "play": "连续施法叠伤害与范围加成，在多层同时生效时打出主要伤害技能。"
+  },
+  "item_dark_carnival_relic_bear_scouts_sash": {
+    "title": "熊崽叠怒意",
+    "play": "主动施放怒意狂击召出熊崽，在目标身边持续攻击并叠加怒意。"
+  },
+  "item_dark_carnival_relic_dirty_claws": {
+    "title": "震撼叠怒意",
+    "play": "把震撼大地打进怪群，用范围技能叠怒意狂击并从伤害中吸血。"
+  },
+  "item_dark_carnival_relic_rampage_paws": {
+    "title": "激怒连续震地",
+    "play": "开激怒后贴住重要目标，让自动触发的震撼大地持续命中。神杖按技能等级缩短冷却，未叠其他冷却强化时各级约为 30 秒。"
+  },
+  "item_dark_carnival_relic_sharp_shredders": {
+    "title": "击杀续超强力量",
+    "play": "在超强力量生效时留一个能收掉的小怪，用击杀刷新持续时间和补攻击次数。"
+  },
+  "item_dark_carnival_relic_behemoths_sinew": {
+    "title": "强力击成长",
+    "play": "强力击标记菁英、队长或首领后，在 3 秒内集火击杀，积累永久伤害。先叠每次击杀提升伤害，再补强力击冷却。"
+  },
+  "item_dark_carnival_relic_bladed_fletchettes": {
+    "title": "闪避反击",
+    "play": "用风行迎接密集攻击，把自己和持有风行效果的队友的闪避转成反击箭。"
+  },
+  "item_dark_carnival_relic_scattering_prism": {
+    "title": "旋风多目标速射",
+    "play": "把集中火力对自己施放，在多个敌人都进入攻击范围时开启旋风。"
+  },
+  "item_dark_carnival_relic_sunbreeze_twine": {
+    "title": "束缚增益",
+    "play": "用束缚击尽量连到多个目标，利用 8 秒增伤窗口集中输出。先叠持续时间，优先瞄准能连到其他单位的敌人。"
+  },
+  "item_dark_carnival_relic_frenzied_whistle": {
+    "title": "连环冲刺",
+    "play": "保持足够魔法并让敌人分布在不同位置，暗影冲刺到达后会自动寻找下一目标。"
+  },
+  "item_dark_carnival_relic_heavy_dice": {
+    "title": "连锁重击",
+    "play": "围绕巨力重击触发几率出装，让一次重击有机会对同一个目标连续触发。"
+  },
+  "item_dark_carnival_relic_imperators_regalia": {
+    "title": "移动残像",
+    "play": "开威吓后穿过敌群，以行进距离布下克隆体，让敌人经过时触发。"
+  },
+  "item_dark_carnival_relic_planeshifting_gauntlets": {
+    "title": "虚无普攻",
+    "play": "用幽冥一击进场，利用随后的虚无状态和攻速继续攻击。"
+  },
+  "item_dark_carnival_relic_gleaming_hammer": {
+    "title": "留锤治疗",
+    "play": "把上界重锤留在敌我交战处，利用锤上的天光现世光环持续伤敌和治疗。"
+  },
+  "item_dark_carnival_relic_pulsar_explosion": {
+    "title": "天光散锤",
+    "play": "用天光现世降到怪群中心，让散射的上界重锤和返程火径覆盖敌人。"
+  },
+  "item_dark_carnival_relic_solar_battery": {
+    "title": "主动熠熠生辉",
+    "play": "开启熠熠生辉后持续普攻，在攻速窗口里让每一下都打出强力攻击。"
+  },
+  "item_dark_carnival_relic_sunward_armor": {
+    "title": "承伤反击",
+    "play": "正面接住攻击，用受击触发的挥击和熠熠生辉触发的撞击反打。"
+  },
+  "item_dark_carnival_relic_bloated_bilesac": {
+    "title": "魔物死亡爆炸",
+    "play": "让寰宇魔物在怪群中交战，利用阵亡爆炸补伤害与减速。"
+  },
+  "item_dark_carnival_relic_curse_whistle": {
+    "title": "尖啸治疗吸血",
+    "play": "让尖啸同时扫过队友与敌人，给队友回血并提供吸血窗口。"
+  },
+  "item_dark_carnival_relic_engorgers_orb": {
+    "title": "击杀扩大领域",
+    "play": "开神嚎之沌后清掉身边的小怪，用击杀扩大范围并延长持续时间。"
+  },
+  "item_dark_carnival_relic_fertile_wraps": {
+    "title": "邪异之握孵魔物",
+    "play": "先学寰宇魔物，再用邪异之握覆盖将死的敌人，靠击杀不断补召唤物。"
+  },
+  "item_dark_carnival_relic_deploy_turrets": {
+    "title": "信标炮塔",
+    "heroes": [
+      "gyrocopter"
+    ],
+    "play": "围绕连续施法落下炮塔。把落点布在敌人停留的地方，让炮塔有时间连续发射导弹。"
+  },
+  "item_dark_carnival_relic_unicycle": {
+    "title": "独轮车冲撞",
+    "heroes": [
+      "dark_seer",
+      "snapfire"
+    ],
+    "play": "骑上独轮车，反复穿过敌群造成魔法伤害。转向时保持通路，并利用骑行期间仍可施法的特点。"
+  },
+  "item_dark_carnival_relic_nishai_totem": {
+    "title": "图腾连震",
+    "heroes": [
+      "shredder"
+    ],
+    "play": "贴近怪群施放技能，靠图腾眩晕起手。优先收掉小怪，让被击飞的单位穿过后排。"
+  },
+  "item_dark_carnival_relic_wisp_spirits": {
+    "title": "光球环绕",
+    "heroes": [
+      "techies"
+    ],
+    "play": "带着光球穿过普通怪，接近队长时让光球爆炸。先看幽魂数量和爆炸伤害词条。"
+  },
+  "item_dark_carnival_relic_blade_dance": {
+    "title": "武士刀迅风斩",
+    "heroes": [
+      "troll_warlord"
+    ],
+    "play": "用普攻触发迅风斩，利用斩击期间必定暴击的窗口贴住目标。"
+  },
+  "item_dark_carnival_relic_trample_hooves": {
+    "title": "移动践踏",
+    "heroes": [
+      "legion_commander"
+    ],
+    "play": "沿怪群移动，按行进距离触发践踏。提高攻击力能直接提高践踏伤害。"
+  },
+  "item_dark_carnival_relic_aggrons_lucky_tibia": {
+    "title": "信使刷新",
+    "heroes": [
+      "marci"
+    ],
+    "play": "围绕特快专递连续施法，利用胫骨的刷新概率缩短两次信使出击之间的间隔。"
+  }
+}

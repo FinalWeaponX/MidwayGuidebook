@@ -1,0 +1,108 @@
+package cn.midway.pocket;
+
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.WindowInsets;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import android.widget.Toast;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+
+public final class MainActivity extends Activity {
+    private static final String HOST = "appassets.androidplatform.net";
+    private WebView web;
+
+    @Override public void onCreate(Bundle state) {
+        super.onCreate(state);
+        int background = Color.rgb(8, 19, 15);
+        getWindow().setStatusBarColor(background);
+        getWindow().setNavigationBarColor(background);
+        web = new WebView(this);
+        web.setBackgroundColor(background);
+        FrameLayout frame = new FrameLayout(this);
+        frame.setBackgroundColor(background);
+        frame.addView(web);
+        frame.setOnApplyWindowInsetsListener((view, insets) -> {
+            if (Build.VERSION.SDK_INT >= 35) {
+                android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars()
+                    | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            }
+            return insets;
+        });
+        web.getSettings().setJavaScriptEnabled(true);
+        web.getSettings().setDomStorageEnabled(true);
+        web.getSettings().setAllowFileAccess(false);
+        web.getSettings().setAllowContentAccess(false);
+        web.getSettings().setBuiltInZoomControls(true);
+        web.getSettings().setDisplayZoomControls(false);
+        web.getSettings().setTextZoom(Math.round(getResources().getConfiguration().fontScale * 100));
+        WebView.setWebContentsDebuggingEnabled(
+            (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0);
+        web.setWebViewClient(new WebViewClient() {
+            @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                Uri uri = request.getUrl();
+                String host = uri.getHost();
+                String path = uri.getPath();
+                // Language changes reload only the packaged entry page.
+                if (request.isForMainFrame() && "https".equals(uri.getScheme())
+                        && HOST.equals(uri.getAuthority()) && "/index.html".equals(path)) {
+                    return false;
+                }
+                boolean source = "github.com".equals(host) && path != null
+                        && (path.startsWith("/SteamTracking/GameTracking-Dota2/commit/")
+                            || path.startsWith("/madonchik123/dc-build-brain/"));
+                if (request.isForMainFrame() && request.hasGesture() && "https".equals(uri.getScheme())
+                        && ("midwaymadness.org".equals(host) || "statsdota.com".equals(host)
+                            || "www.reddit.com".equals(host) || "www.dota2.com".equals(host) || source)) {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, uri));
+                    } catch (ActivityNotFoundException ignored) {
+                        Toast.makeText(MainActivity.this, R.string.browser_needed, Toast.LENGTH_SHORT).show();
+                    }
+                }
+                return true;
+            }
+            @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                Uri uri = request.getUrl();
+                String path = uri.getPath();
+                if ("https".equals(uri.getScheme()) && HOST.equals(uri.getHost()) && path != null
+                    && path.startsWith("/") && !path.contains("..")) {
+                    try {
+                        return new WebResourceResponse(mimeType(path), null, getAssets().open(path.substring(1)));
+                    } catch (IOException ignored) { }
+                }
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found",
+                    null, new ByteArrayInputStream(new byte[0]));
+            }
+        });
+        setContentView(frame);
+        web.loadUrl("https://" + HOST + "/index.html");
+    }
+
+    private static String mimeType(String path) {
+        if (path.endsWith(".html")) return "text/html";
+        if (path.endsWith(".css")) return "text/css";
+        if (path.endsWith(".js")) return "application/javascript";
+        if (path.endsWith(".json")) return "application/json";
+        if (path.endsWith(".webp")) return "image/webp";
+        if (path.endsWith(".png")) return "image/png";
+        return "text/plain";
+    }
+
+    @Override public void onBackPressed() {
+        web.evaluateJavascript("window.appBack ? window.appBack() : false", handled -> {
+            if (!"true".equals(handled)) super.onBackPressed();
+        });
+    }
+}
