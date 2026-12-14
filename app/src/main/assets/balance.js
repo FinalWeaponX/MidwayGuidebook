@@ -46,15 +46,18 @@ const shopChange = {
     item_vermillion_robe:tr("贝格至友的古董池新增此物。辉耀移出该英雄的常规物品池。","Added to the antique pool for Bex & Bogg. Radiance left their regular pool."),
     item_princes_knife:tr("巨魔战将、熊战士、剧毒术士的古董池新增此物。猎鹰战刃移出这三位英雄的常规物品池。","Added to the antique pools for Troll Warlord, Ursa and Venomancer. Falcon Blade left their regular pools.")
 };
+const flintlocksTooltip7030 = tr("当时的英文说明改为神枪在手触发时，被命中的目标射出弹无虚发，造成原技能 25% 的伤害。该版本未发现对应数值变动，无法据此确认跳弹限制已移除。","The revised English tooltip said each Gunslinger target fired a Dead Shot for 25% of its normal damage. Build 7030 had no corresponding value change. This did not confirm that ricochet limits were removed.");
 const recentChanges = {
     ursa: [tr("神杖激怒改按百分比缩短冷却。","Scepter now reduces Enrage cooldown by a percentage."),tr("神杖将冷却固定为 30 秒的算法改为按等级缩短约 33.33%／25%／14.29%。基础冷却仍为 45／40／35 秒，不计其他强化时，神杖后各级仍约 30 秒。","Scepter now cuts cooldown by roughly 33.33%/25%/14.29% instead of setting it to 30 seconds. Base cooldown remains 45/40/35 seconds. With Scepter alone it is still about 30 seconds at all levels.")],
-    muerta: [tr("神射手燧发枪的跳弹说明有调整。","Deadeye Flintlocks has a revised ricochet tooltip."),tr("英文说明改为神枪在手触发时，被命中的目标射出弹无虚发，造成原技能 25% 的伤害。未发现对应数值变动，不能据此断定跳弹限制已移除。","The English text now says that when Gunslinger triggers, targets hit fire a Dead Shot dealing 25% of its normal damage. No matching value change was found. This does not confirm that ricochet limits were removed.")]
+    muerta: [tr("神射手燧发枪的伤害倍率从 25% 提高到 50%。","Deadeye Flintlocks damage increased from 25% to 50%."),
+        tr("神枪在手触发时，每个被命中的目标都会射出弹无虚发。伤害从原技能的 25% 提高到 50%。冷却仍为 4 秒，弹跳威力强化在 3 级和 4 级仍分别提供 10% 和 15%。","When Gunslinger procs, each target hit fires a Dead Shot. Its damage increased from 25% to 50% of Dead Shot’s normal damage. The cooldown is still 4 seconds. Bounce Strength still grants 10% at level 3 and 15% at level 4.")]
 };
 function heroPatch(hero) {
     const newer=recentChanges[hero];
     const note=newer ? [newer[0],newer[1],...(heroChanges[hero]||[]).map(x=>tr("12 月 12 日 · ","Dec 12 · ")+x)] : heroChanges[hero];
     if (!note) return "";
-    const intro=`<b>${(isEnglish ? `Dec ${newer?13:12} update` : `12 月 ${newer?13:12} 日更新`)}</b> ${esc(note[0])}`;
+    const day=hero==="muerta"?14:newer?13:12;
+    const intro=`<b>${tr(`12 月 ${day} 日更新`,`Dec ${day} update`)}</b> ${esc(note[0])}`;
     return note.length>1
         ? `<details class="patch-note"><summary>${intro}</summary>${paragraphs(note.slice(1))}</details>`
         : `<p class="patch-note">${intro}</p>`;

@@ -61,10 +61,13 @@ public final class MainActivity extends Activity {
                 }
                 boolean source = "github.com".equals(host) && path != null
                         && (path.startsWith("/SteamTracking/GameTracking-Dota2/commit/")
-                            || path.startsWith("/madonchik123/dc-build-brain/"));
+                            || path.startsWith("/madonchik123/dc-build-brain/")
+                            || path.equals("/ValveSoftware/Dota2-Gameplay/issues/38282"));
+                boolean report = "finargot.ru".equals(host)
+                        && "/blog/valve-pofiksili-abuzy-s-dagonami-i-invokerom-v-balagane-bezumiya-11308".equals(path);
                 if (request.isForMainFrame() && request.hasGesture() && "https".equals(uri.getScheme())
                         && ("midwaymadness.org".equals(host) || "statsdota.com".equals(host)
-                            || "www.reddit.com".equals(host) || "www.dota2.com".equals(host) || source)) {
+                            || "www.reddit.com".equals(host) || "www.dota2.com".equals(host) || source || report)) {
                     try {
                         startActivity(new Intent(Intent.ACTION_VIEW, uri));
                     } catch (ActivityNotFoundException ignored) {

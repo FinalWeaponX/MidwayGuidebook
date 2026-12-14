@@ -1,0 +1,83 @@
+[
+  {
+    "id": "replay-deadeye_flintlocks",
+    "branch": false,
+    "relics": [
+      "item_dark_carnival_relic_deadeye_flintlocks"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_deadeye_flintlocks_bounce_strength",
+      "item_dark_carnival_affix_muerta_gunslinger_double_shot_chance",
+      "item_dark_carnival_affix_muerta_gunslinger_bonus_damage"
+    ]
+  },
+  {
+    "id": "replay-restless_round",
+    "branch": false,
+    "relics": [
+      "item_dark_carnival_relic_restless_round"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_restless_round_duration",
+      "item_dark_carnival_affix_muerta_dead_shot_radius",
+      "item_dark_carnival_affix_muerta_dead_shot_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-revenant_charm",
+    "branch": false,
+    "relics": [
+      "item_dark_carnival_relic_revenant_charm"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_spell_prism"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_revenant_charm_base_attack_time",
+      "item_dark_carnival_affix_muerta_the_calling_damage",
+      "item_dark_carnival_affix_muerta_the_calling_AbilityCooldown_AbilityManaCost"
+    ],
+    "historical": true
+  },
+  {
+    "id": "replay-veilwalkers_shroud",
+    "branch": false,
+    "relics": [
+      "item_dark_carnival_relic_veilwalkers_shroud"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_mjollnir"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_veilwalkers_shroud_extension",
+      "item_dark_carnival_affix_muerta_pierce_the_veil_base_damage_percent",
+      "item_dark_carnival_affix_muerta_pierce_the_veil_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-gatling_core",
+    "branch": false,
+    "relics": [
+      "item_dark_carnival_relic_gatling_core"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_gatling_core_stacks",
+      "item_dark_carnival_affix_relic_gatling_core_attack_speed",
+      "item_dark_carnival_affix_muerta_gunslinger_bonus_damage"
+    ]
+  }
+]

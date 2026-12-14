@@ -1996,7 +1996,7 @@
   ],
   "item_dark_carnival_relic_deadeye_flintlocks": [
    "Deadeye Flintlocks",
-   "When Gunslinger procs, hit targets fire off a Dead Shot with 25% of Dead Shot's damage."
+   "When Gunslinger procs, each target hit fires a Dead Shot that deals 50% of the ability’s normal damage."
   ],
   "item_dark_carnival_relic_death_ward": [
    "Voodoo Staff",
@@ -13555,7 +13555,7 @@
   ],
   "双枪跳弹": [
    "Gunslinger ricochets",
-   "Learn Gunslinger and Dead Shot, then build attack speed for more triggers. When Gunslinger procs, targets hit fire a Dead Shot dealing 25% of its normal damage."
+   "Learn Gunslinger and Dead Shot first. Each target hit by a Gunslinger proc fires a Dead Shot for 50% of its normal damage. Prioritize Bounce Strength, which starts working at level 3, then raise Gunslinger’s proc chance."
   ],
   "亡魂回旋": [
    "Orbiting revenants",
@@ -14304,6 +14304,10 @@
   "落地震晕接锤": [
    "Landing stun into Starbreaker",
    "Land Solar Guardian near the front line and follow with Starbreaker to trigger the totem’s close-range control in the pack."
+  ],
+  "尖啸连锁分伤": [
+   "Shriek and Hellchains",
+   "Debuff a group with Shriek of Shuggoth to link enemies with Ultimyr Hellchains. Focus the enemy with the most health to spread damage to the others."
   ]
  },
  "groups": {

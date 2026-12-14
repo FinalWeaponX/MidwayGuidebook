@@ -10,11 +10,16 @@ from time import sleep
 import requests
 from collections import Counter
 from player_builds import PlayerBuilds
+from replay_screen import Screening, START
+try:
+    from orjson import loads as read_row
+except ImportError:
+    read_row = json.loads
 from replay_dates import SINCE, resolve_starts, BALANCE_START, SECOND_START, LIVE_START
 
 ASSETS = Path(__file__).resolve().parents[1] / "app/src/main/assets"
 PROJECT = "madonchik123/dc-build-brain"
-SNAPSHOT = "fdfdc42d38e26f446ae88871064acde7c35a9a12"
+SNAPSHOT = "d4cde927ed7d6f0140f46ed262c53c305389a99a"
 IDS_REV = "7f8cdabbcc272f13d8dd0ec505c29e906d0b9455"
 RAW = f"https://raw.githubusercontent.com/{PROJECT}"
 RELEASE = f"https://api.github.com/repos/{PROJECT}/releases/tags/dc-brain-rows"
@@ -36,7 +41,7 @@ def prepare(cache):
     index = json.loads(fetch(f"{RAW}/{SNAPSHOT}/game/index.json"))
     rows = [a for a in json.loads(fetch(RELEASE))["assets"]
             if a["name"].endswith(".jsonl.gz") and a["created_at"] <= index["generated"]]
-    if len(rows) != 310:
+    if len(rows) != 351:
         raise ValueError("Incomplete replay release for the pinned snapshot")
 
     def shard(a):
@@ -54,6 +59,8 @@ def prepare(cache):
         paths = sorted(pool.map(shard, rows))
     ids = json.loads(fetch(f"{RAW}/{IDS_REV}/data/item_ids.json"))
     starts, undated = resolve_starts(cache, rows)
+    if undated:
+        raise ValueError(f"Missing {undated} match start times")
     return index, paths, ids, starts, undated
 
 
@@ -102,11 +109,14 @@ def save(path, data):
 
 
 def build(index, paths, ids, starts, undated):
+    from refresh_muerta import templates
+    checks = Screening()
     catalog = json.loads((ASSETS / "catalog.json").read_bytes())
     profiles = {h["id"]: {} for h in catalog["heroes"]}
     relic_names = [s["id"] for s in catalog["souvenirs"]]
     augment_names = [a["id"] for a in catalog["items"]]
     relic_ids = {name: i for i, name in enumerate(relic_names)}
+    muerta_exclusive = {r["id"] for r in catalog["souvenirs"] if r.get("hero") == "muerta"}
     augment_ids = {name.lower(): i for i, name in enumerate(augment_names)}
     assert len(augment_ids) == len(augment_names)
     scroll_ids = {int(k): augment_ids[v.lower()] for k, v in ids.items() if v.lower() in augment_ids}
@@ -115,6 +125,7 @@ def build(index, paths, ids, starts, undated):
     playstyles = json.loads((ASSETS / "relic-playstyles.json").read_bytes())
     community = json.loads((ASSETS / "community-builds.json").read_bytes())
     builds = PlayerBuilds(catalog, glossary, augment_ids, relic_ids, atlas, playstyles, community)
+    builds.replay_builds.templates = list(templates())
     seen, valid, matched = set(), 0, 0
     equipment_seen = set()
     tier_counts = Counter()
@@ -123,11 +134,13 @@ def build(index, paths, ids, starts, undated):
     relic_heroes = {}
     relic_openings = Counter()
     relic_terms = {}
-    for path in paths:
+    for number, path in enumerate(paths):
+        if number % 50 == 0:
+            print(f"Processing {number}/{len(paths)} shards", flush=True)
         with gzip.open(path) as rows:
             for line in rows:
-                row = json.loads(line)
-                match = row["match_id"]
+                row = read_row(line)
+                match = str(row["match_id"])
                 if match in seen:
                     continue
                 seen.add(match)
@@ -135,6 +148,8 @@ def build(index, paths, ids, starts, undated):
                 if str(diff) not in index["difficulties"] or winner not in (2, 3):
                     continue
                 players = row.get("players") or []
+                if starts.get(match, 0) >= LIVE_START and checks.omit(row, starts[match]):
+                    continue
                 # The equipment encyclopedia also covers items absent from this date window.
                 for player in players:
                     for item in (player.get("final") or {}).get("items") or []:
@@ -152,7 +167,7 @@ def build(index, paths, ids, starts, undated):
                     counts = Counter(p.get("hero") for p in players)
                     for player in players:
                         hero = (player.get("hero") or "").removeprefix("npc_dota_hero_")
-                        if hero in profiles and counts[player["hero"]] == 1:
+                        if hero != "muerta" and hero in profiles and counts[player["hero"]] == 1:
                             pick = first_pick(player, relic_ids)
                             builds.record(hero, diff, winner == 2, player, pick[0] if pick else None,
                                           str(match), start_epoch)
@@ -168,13 +183,16 @@ def build(index, paths, ids, starts, undated):
                     hero = (player.get("hero") or "").removeprefix("npc_dota_hero_")
                     if hero not in profiles:
                         continue
+                    older_muerta = hero == "muerta" and start_epoch < START
                     pick = first_pick(player, relic_ids)
+                    if older_muerta and pick and relic_names[pick[0]] in muerta_exclusive:
+                        pick = None
                     if pick:
                         holdings.add((relic_names[pick[0]], hero))
                     for held in (player.get("final") or {}).get("relics") or []:
-                        if held.get("relic") in relic_ids:
+                        if held.get("relic") in relic_ids and not (older_muerta and held["relic"] in muerta_exclusive):
                             holdings.add((held["relic"], hero))
-                    if hero_counts[player["hero"]] == 1:
+                    if not older_muerta and hero_counts[player["hero"]] == 1:
                         builds.record(hero, row["difficulty"], winner == 2, player, pick[0] if pick else None,
                                       str(match), starts[str(match)])
                     if pick is None:
@@ -193,6 +211,8 @@ def build(index, paths, ids, starts, undated):
                 for relic, term in purchases:
                     relic_terms.setdefault(relic, Counter())[term] += 1
                 for (hero, relic), terms in cohorts.items():
+                    if hero == "muerta" and start_epoch < START:
+                        continue
                     cohort = profiles[hero].setdefault(diff, {}).setdefault(relic, {})
                     tally(cohort.setdefault("opening", [0, 0]), winner == 2)
                     for scope, term in sorted(terms):
@@ -203,14 +223,19 @@ def build(index, paths, ids, starts, undated):
     target = ASSETS / "profiles"
     target.mkdir(exist_ok=True)
     guides = builds.summarize()
+    meta = checks.metadata(index["generated"])
+    if checks.checked != valid + checks.excluded.total():
+        raise ValueError("Mismatched screening totals")
+    if guides["muerta"]["all"]["games"] != meta["heroUpdates"]["muerta"]["games"]:
+        raise ValueError("Mismatched Muerta cohort")
     for hero, profile in profiles.items():
         profile["builds"] = guides.get(hero, {})
         save(target / f"{hero}.json", profile)
-    save(ASSETS / "replays.json", dict(snapshot=index["generated"], sourceMatches=index["matches"],
+    save(ASSETS / "replays.json", dict(**meta, snapshot=index["generated"], sourceMatches=index["matches"],
          validMatches=valid, matchedMatches=matched, since=SINCE, undatedMatches=undated,
          windowCounts=windows, windowMatches=sum(v.total() for v in windows.values()),
          balanceStart=BALANCE_START, secondStart=SECOND_START, liveStart=LIVE_START,
-         firstStart=min(s for s in starts.values() if s>=LIVE_START), lastStart=max(starts.values()), tiers=[1,2,3,4,5],
+         firstStart=min(s for s in starts.values() if s>=LIVE_START), lastStart=checks.last, tiers=[1,2,3,4,5],
          tierCounts=dict(sorted(tier_counts.items())), rawTierCounts=dict(sorted(raw_counts.items())),
          relicHeroes={k:dict(sorted(v.items(),key=lambda pair:(-pair[1],pair[0]))) for k,v in sorted(relic_heroes.items())},
          relicPurchases={relic_names[i]:dict(openings=n,terms=sorted(relic_terms.get(i,{}).items(),
@@ -221,4 +246,5 @@ def build(index, paths, ids, starts, undated):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cache", type=Path)
-    build(*prepare(parser.parse_args().cache))
+    cache = parser.parse_args().cache
+    build(*prepare(cache))

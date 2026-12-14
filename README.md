@@ -14,18 +14,24 @@ An offline Android companion for **Dota 2 · Midway of Madness**. Pick a hero to
 
 ## Use it during a run
 
-1. Install **MidwayGuidebook-1.11.0.apk** from [Releases](https://github.com/FinalWeaponX/MidwayGuidebook/releases). Requires Android 8.0 or later and a current Android System WebView.
+1. Install an APK from [Releases](https://github.com/FinalWeaponX/MidwayGuidebook/releases) or build version **1.12.1** from this source. Requires Android 8.0 or later and a current Android System WebView.
 2. Find your hero by English or Chinese name. Each hero remembers its difficulty. The default groups difficulties 5 and higher.
 3. Jump to a player build. For example, Lina’s **Long-range Dragon Wings** starts with the augment that raises both cast range and Light Strike Array potency. Tap an icon to check its effect, ranks, components or cost.
 4. Open **First picks and augment comparison** to compare opening clear rates and sample sizes. Pick the souvenir you actually got, then compare the augments offered during that part of the run.
 
-**Atlas** covers 219 items, 186 souvenirs, 847 augments and 8 upgrade paths. **Updates** includes 70 entries across 17 game builds from December 3–13, 2026. The APK works offline. External source links open in your browser. Language and picks stay on the device.
+**Atlas** covers 219 items, 186 souvenirs, 847 augments and 8 upgrade paths. **Updates** includes 73 entries across 18 game builds from December 3–14, 2026. The APK works offline. External source links open in your browser. Language and picks stay on the device.
 
 ## Reading the numbers
 
-The December 13 snapshot contains 105,708 deduplicated runs starting on or after December 11, 2026 (UTC+8). The current recommendation window starts at the public build 7030 change on December 13 at 07:19:59. It contains 10,817 runs, including 5,703 on difficulty 5+. Public change times approximate patch boundaries.
+**Build 7031 · Muerta.** The December 14 update doubles Deadeye Flintlocks’ Dead Shot damage from 25% to 50%. The cooldown stays at four seconds. Reports about fixes to Invoker’s stats and Dagon resale gold are labeled as community reports. Only Muerta’s builds, opening picks, augments and four exclusive souvenir pages use the new data.
 
-**179 builds across 31 heroes** have qualifying observations on difficulty 5+. Of those, 174 have a clear and 142 have fewer than 30 runs. Counts can overlap. An observed build requires one player to finish with the listed core gear, required souvenirs and an active priority augment. These rates favor players who reached later rounds. Use the opening rankings to compare first picks.
+The December 14 snapshot at 22:47:51 (UTC+8) includes 1,559 games since build 7031, including 953 at difficulty 5+. Muerta appears in 227 games, including 131 at difficulty 5+. Four of her builds have complete records at that difficulty. Each has fewer than 30 observations.
+
+Muerta uses matches starting from December 14 at 15:02:06 (UTC+8). We screened round and final records for 82,114 runs since 7030 and checked [74 original demos](tools/replay-audit-7031.json). Five runs reached 100,000 gold or net worth. We set aside 599 runs with repeated switches of Invoker’s orb-boosting equipment pending verification. Summaries omit health and mana caps and can miss events within a round. See [the screening rules](tools/replay_screen.py). Run `python tools/import_replays.py <cache>` to repeat the import and `python tools/test_muerta.py` for offline checks.
+
+**Other 30 heroes and shared souvenirs · Since 7030.** The December 14 snapshot contains 180,253 qualifying runs starting on or after December 11, 2026 (UTC+8). The 7030 window starts on December 13 at 07:19:59. It includes 81,510 runs, of which 44,427 are difficulty 5+. These counts already include the 7031 runs. Public client changes approximate patch boundaries.
+
+The latest snapshot has **181 builds across 31 heroes** with qualifying observations on difficulty 5+. Of those, 180 have a clear and 26 have fewer than 30 runs. Counts can overlap. An observed build requires one player to finish with the listed core gear, required souvenirs and an active priority augment. These rates favor players who reached later rounds. Use the opening rankings to compare first picks.
 
 The app shows raw clear rates and flags samples of 1–29. Opening picks with at least 30 runs come first, ordered by the lower bound of the 95% Wilson interval. A common purchase order requires at least five runs with known order, coverage of at least half the build sample and 65% agreement. Earlier windows provide context. See the [full methodology in Chinese](README.zh-CN.md#实战统计).
 

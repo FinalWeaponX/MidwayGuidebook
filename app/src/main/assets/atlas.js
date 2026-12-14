@@ -134,6 +134,7 @@ function augmentDetail(item) {
         detailSection(tr("适用纪念品","Applies to"),target?entryChip("relic",target):"");
 }
 function relicDetail(item) {
+    const build = replays.heroUpdates?.[item.hero]?.build ?? 7030;
     const extra=atlas.souvenirs[item.id];
     const terms=extra.augmentIds.map(id=>itemsById.get(id).item);
     const named=ids=>ids.map(id=>heroes.get(id).name).join(tr("、",", "));
@@ -155,10 +156,10 @@ function relicDetail(item) {
     return detailSection(tr("纪念品效果","Souvenir effects"),paragraphs([extra.description || item.effect,extra.cooldown!=null?`${(isEnglish ? `Cooldown · ${extra.cooldown} s` : `冷却时间 · ${extra.cooldown} 秒`)}`:""]))+
       (item.id.endsWith("_colosseum") ? detailSection(tr("12 月 12 日更新","Dec 12 update"),paragraphs(heroChanges.mars.slice(1))) : "")+
       (item.id.endsWith("_aggrons_lucky_tibia") ? detailSection(tr("12 月 12 日更新","Dec 12 update"),paragraphs([refreshChange])) : "")+
-      (item.id.endsWith("_deadeye_flintlocks") ? detailSection(tr("12 月 13 日说明更正","Dec 13 tooltip revision"),paragraphs([recentChanges.muerta[1]])) : "")+
+      (item.id.endsWith("_deadeye_flintlocks") ? detailSection(tr("12 月 14 日更新 · 7031","Dec 14 update · 7031"),paragraphs([recentChanges.muerta[1]])) : "")+
       detailSection(tr("哪些英雄能拿","Eligible heroes"),groups)+
       detailSection(tr("专属强化词条","Exclusive augments"),terms.length?`<div class="related-items">${terms.map(a=>entryChip("augment",a,a.effect)).join("")}</div>`:paragraphs([tr("当前图鉴未收录这件纪念品的专属强化。","No exclusive augments listed for this souvenir.")]))+
-      detailSection(tr("实战中拿过的英雄","Observed holders"),`<p class="entry-note">${tr("12 月 13 日 7030 更新后，全部难度。按首件实拿或结算持有计数，同一英雄每局只计一次。","All difficulties since the Dec 13 update to 7030. Counts an opening pick or a copy held at the end, once per hero per run.")}</p>`+observed)+
+      detailSection(tr("实战中拿过的英雄","Observed holders"),`<p class="entry-note">${tr(`${build} 更新后，全部难度。按首件实拿或结算持有计数，同一英雄每局只计一次。`,`All difficulties since ${build}. Counts an opening pick or a copy held at the end, once per hero per run.`)}</p>`+observed)+
       detailSection(tr("拿作首件后常买的强化","Common augments after this opener"),bought ? `<p class="entry-note">${(isEnglish ? `Ranked by purchases after this opening pick in ${quantity(purchases.openings,"runs")}.` : `按拿到首件后买入该词条的局数排列，合计 ${purchases.openings} 局首件样本。`)}</p>${bought}` :
         paragraphs([tr("当前录像还没有可核实的后续买入记录。","No verified purchases after this pick yet.")]));
 }

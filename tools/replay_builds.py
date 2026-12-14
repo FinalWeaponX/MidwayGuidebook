@@ -105,6 +105,7 @@ class ReplayBuilds:
         self.term_ids = {t["id"]: i for i, t in enumerate(self.terms)}
         self.playstyles = playstyles
         self.community = community
+        self.templates = ()
         self.terms_by_relic = {
             i: [self.term_ids[k] for k in atlas["souvenirs"][r["id"]]["augmentIds"]]
             for i, r in enumerate(self.souvenirs)
@@ -228,7 +229,8 @@ class ReplayBuilds:
             previous = [r for r in runs if SECOND_START <= r.start < LIVE_START]
             # Older pairings can supply a search template. Newer eligible pairs
             # supersede them. Only current runs provide order, example and stats.
-            candidates = {p["id"]:dict(p, historical=True) for p in self.discover(hero, runs, existing)}
+            candidates = {p["id"]:dict(p, historical=True) for p in self.templates if p["hero"] == hero}
+            candidates.update({p["id"]:dict(p, historical=True) for p in self.discover(hero, runs, existing)})
             candidates.update({p["id"]:p for p in self.discover(hero, live, existing)})
             plans = list(candidates.values())
             for scope in ("all",1,2,3,4,5):

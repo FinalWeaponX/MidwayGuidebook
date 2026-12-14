@@ -2,11 +2,21 @@
 
 // Local calendar days are UTC+8. Each revision opens its own public diff.
 const eventHistory = [
+    {build: 7031, day: 14, sha: "2af36a014f495112bab67369f5230f57bb971aac",
+     title: tr("神射手燧发枪加强与两项社区修复反馈","Deadeye Flintlocks buff and two community-reported fixes"), notes: [
+        [tr("强化","Augments"), tr("琼英碧灵 · 神射手燧发枪","Muerta · Deadeye Flintlocks"), recentChanges.muerta[1], "奶绿 Muerta Deadeye Flintlocks"],
+        [tr("修复","Fixes"), tr("祈求者 · 属性异常","Invoker · Stat stacking"),
+         tr("社区反馈已修复。此前祈求者的生命和魔法上限可能异常叠加。尚未见 Valve 公告确认。","Players report that Invoker’s maximum health and mana no longer stack abnormally. Valve has yet to confirm the fix."), "卡尔 Invoker BUG",
+         "https://github.com/ValveSoftware/Dota2-Gameplay/issues/38282#issuecomment-7694302014"],
+        [tr("修复","Fixes"), tr("达贡之神力 · 金币异常","Dagon · Excess gold"),
+         tr("社区反馈已修复。此前出售升级后的达贡之神力可能获得异常金币。尚未见 Valve 公告确认。","The community reports a fix for excessive gold from selling upgraded Dagons. Valve has yet to confirm the fix."), "大根 红杖 刷钱 Dagon BUG",
+         "https://finargot.ru/blog/valve-pofiksili-abuzy-s-dagonami-i-invokerom-v-balagane-bezumiya-11308"],
+    ]},
     {build: 7030, day: 13, sha: "0e84057648b457117a73390f7bc6299cc03e7eb2",
      title: tr("激怒冷却与尖牙怪狂暴","Enrage cooldown and Toothy Toothums’ rage"), notes: [
         [tr("英雄","Heroes"), tr("熊战士 · 激怒","Ursa · Enrage"), recentChanges.ursa[1]],
         [tr("关卡","Encounters"), tr("尖牙怪 Mk2 · 狂暴","Toothy Toothums Mk2 · Rage"), tr("噬魂鬼机关的狂暴伤害阈值从最大生命的 35% 降至 30%。停止受击 1 秒后，怒气初始衰减从每秒 1% 提高到 4%，上限仍为每秒 10%。","The Lifestealer automaton’s damage threshold fell from 35% to 30% of max health. After 1 second without a hit, the initial rage drain rose from 1% to 4% per second. The cap remains 10% per second.")],
-        [tr("说明","Tooltips"), tr("琼英碧灵 · 神射手燧发枪","Muerta · Deadeye Flintlocks"), recentChanges.muerta[1]],
+        [tr("说明","Tooltips"), tr("琼英碧灵 · 神射手燧发枪","Muerta · Deadeye Flintlocks"), flintlocksTooltip7030, "奶绿 Muerta Deadeye Flintlocks"],
     ]},
     {build: 7029, day: 12, sha: "36a7355f7275e2cde0d4a96a35a610b21ade9af8",
      title: tr("蛇棒加强，幸运胫骨刷新削弱","Stronger wards and fewer Lucky Tibia refreshes"), notes: [
@@ -147,7 +157,7 @@ function showHistory(info) {
         </div>
         <p id="history-count" role="status"></p>
         <div id="event-list"></div>
-        <p class="history-caption">${(isEnglish ? `Dates use Malaysia time. These notes cover public announcements and verifiable client changes. Server-only changes may be missing. Source links require internet access.` : `日期按马来西亚时间显示。收录活动公告和公开客户端中可核实的玩法改动，未公开的服务器调整可能缺失。查看原文需要联网。`)}</p>
+        <p class="history-caption">${(isEnglish ? `Dates use Malaysia time. Community reports are labeled separately from announcements and client changes. Server-only changes may be missing. Source links require internet access.` : `日期按马来西亚时间显示。社区反馈与公告、客户端改动分开标注，未公开的服务器调整可能缺失。查看原文需要联网。`)}</p>
       </section>
       <section id="record-info" hidden>${info}</section>`);
     const tabs=modal.querySelectorAll(".history-nav button");
@@ -172,7 +182,7 @@ function showHistory(info) {
             const subject=normalize(title);
             const keywords=words.filter(w=>!subject.includes(w) || notes.some(row=>normalize(row.join(" ")).includes(w)));
             const rows=notes.filter(([type,label,description,alias])=>{
-                if (kind.value && type!==kind.value) return false;
+                if (kind.value && type!==(kind.value==="强化"?tr("强化","Augments"):kind.value)) return false;
                 const body=normalize([date,"12/"+day,build,type,label,description,alias].join(" "));
                 return keywords.every(w=>/^7[0-9]{3}$/.test(w) ? String(build)===w : body.includes(w));
             });
@@ -180,8 +190,9 @@ function showHistory(info) {
             patches++;
             count+=rows.length;
             const reference=officialUpdates[build];
-            const entries=rows.map(([type,label,description])=>`<article>
+            const entries=rows.map(([type,label,description,,report])=>`<article>
                 <h3><small>${esc(type)}</small>${esc(label)}</h3><p>${esc(description)}</p>
+                ${report?sourceLink(tr("社区反馈","Community report"),report):""}
             </article>`).join("");
             const full=rows.length===notes.length;
             return `<details class="event" data-build="${build}" ${patches===1||words[0]?"open":""}>
@@ -191,7 +202,7 @@ function showHistory(info) {
                 ${entries}
                 <div class="source-links">
                   ${reference?sourceLink(tr("官方公告","Official post"),reference):""}
-                  ${sourceLink(tr("客户端记录","Client changes"),"https://github.com/SteamTracking/GameTracking-Dota2/commit/"+sha)}
+                  ${rows.some(row=>!row[4])?sourceLink(tr("客户端记录","Client changes"),"https://github.com/SteamTracking/GameTracking-Dota2/commit/"+sha):""}
                 </div>
             </details>`;
         }).join("");

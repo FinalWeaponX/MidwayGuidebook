@@ -11,7 +11,7 @@ import vpk
 import requests
 
 
-BUILD = 7030
+BUILD = 7031
 POOL_SOURCE = ("https://raw.githubusercontent.com/SteamTracking/GameTracking-Dota2/"
                "36a7355f7275e2cde0d4a96a35a610b21ade9af8/game/dota/pak01_dir/scripts/"
                "dark_carnival_game_mode_item_pool.vdata")
@@ -160,7 +160,7 @@ def apply_game_rules(data):
             description = description.replace("下次攻击", "下%cleave_attacks%次攻击")
         elif key.endswith("_deadeye_flintlocks"):
             # The 7030 English tooltip supersedes the older Chinese text.
-            description = "神枪在手触发时，被命中的目标会射出弹无虚发，造成该技能 %bounce_strength_pct%%% 的伤害。"
+            description = "神枪在手触发时，每个被命中的目标都会射出弹无虚发，造成该技能原伤害的 %bounce_strength_pct%%%。"
         elif key.endswith("_solar_battery"):
             description = "熠熠生辉可主动施放，消耗%mana_cost%魔法，冷却%cooldown%秒。接下来%duration%秒增加%attack_speed%攻击速度，每次攻击都触发熠熠生辉的强力攻击。"
         values = {k.lower(): scalar(v) for k, v in {**relics[key], **relics[key]["AbilityValues"]}.items()}
