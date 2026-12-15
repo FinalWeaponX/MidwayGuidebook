@@ -5,9 +5,19 @@ android {
     compileSdk 35
     defaultConfig {
         applicationId 'cn.midway.pocket'
-        minSdk 26
+        minSdk 21
         targetSdk 35
-        versionCode 17
-        versionName '1.13.0'
+        versionCode 18
+        versionName '1.14.0'
     }
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/compat'))
 }
+
+def compatibilityAssets = tasks.register('compatibilityAssets', Exec) {
+    workingDir rootDir
+    inputs.files(fileTree('src/main/assets') { include '*.js', '*.css', '*.html' },
+                 rootProject.files('tools/prepare-web.cjs','tools/webview-compat.js','package.json'))
+    outputs.dir(layout.buildDirectory.dir('generated/compat'))
+    commandLine 'node', 'tools/prepare-web.cjs'
+}
+tasks.named('preBuild').configure { dependsOn compatibilityAssets }

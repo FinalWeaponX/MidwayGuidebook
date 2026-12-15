@@ -4,6 +4,8 @@ MidwayGuidebook is an independent community reference for Dota 2. 迷乱宝典�
 
 | Source · 来源 | Use · 用途 |
 | --- | --- |
+| Valve Dota 2 build 7034 · [item pools](tools/gear_pools.py) | Hero equipment and antiques, shared limited offers and per-hero upgrades. 英雄装备、古董、共享特价和英雄特价升级关系直接从 Valve 客户端提取。 |
+| [Babel Standalone](https://github.com/babel/babel) · [core-js](https://github.com/zloirock/core-js) | MIT. Offline compatibility bundle for older WebViews. 旧版 WebView 兼容脚本，许可原文随兼容脚本打包。 |
 | [JOA0O / midway-of-madness](https://github.com/JOA0O/midway-of-madness/tree/8a0ce79e47979c0fe7380b0f20a42727cd334e12) · [1.1.0](https://github.com/JOA0O/midway-of-madness/releases/tag/1.1.0) | Catalog, recipes and artwork references, including hero portraits. 基础图鉴、配方、英雄立绘与图标来源。 [Upstream MIT notice](app/src/main/assets/LICENSE-upstream.txt) |
 | [DC Build Brain](https://github.com/madonchik123/dc-build-brain/releases/tag/dc-brain-rows) · [Row cutoff](tools/replay-snapshot.json) · [Base index](https://github.com/madonchik123/dc-build-brain/blob/1c3efa4e8071d77a4ccf718f88bc8e805b6f39b7/game/index.json) | Public replay observations used to calculate aggregate statistics and select run examples. 公开录像统计与对局样例。 |
 | [OpenDota](https://www.opendota.com/) · [dotaconstants](https://github.com/odota/dotaconstants/blob/f39638469a9ef3fef03222ba9dda32153924ca05/build/items.json) | Match start times and item prices. 对局开局时间与装备价格。 |

@@ -320,3 +320,31 @@ html:lang(en) .version { padding-inline:4px }
   .wordmark { min-height:40px }
   .mast-actions { margin-left:auto }
 }
+
+/* Hero and item views share the same pool colors and tap targets. */
+.pool-link { display:flex; width:100%; align-items:center; text-align:left; padding:9px 12px; margin:-3px 0 15px; min-height:48px; border:1px solid #53644a; border-radius:7px; background:#182c21 }
+.pool-link b { color:var(--wheat); font-size:.94rem; flex:none }
+.pool-link span { flex:1; text-align:right; font-size:.8rem; margin:0 10px; color:var(--muted) }
+.pool-link i { font:1.55rem/1 sans-serif; color:var(--wheat) }
+.pool-tabs { display:flex; margin:7px -3px 2px }
+.pool-tabs button { flex:1; padding:3px }
+.pool-tabs .filter span { padding:6px 1px; line-height:1.35 }
+.pool-tabs [data-poolkind=limited][aria-pressed=true] span { background:#3e3120; border-color:#91774b; color:#f1d39c }
+.pool-head { width:58px; height:42px; object-fit:cover; border-radius:5px }
+.pool-note { color:var(--muted); font-size:.8rem; margin:6px 0 }
+.pool-items .entry-chip { padding:6px 0; border-bottom:1px solid var(--line); border-radius:0 }
+.pool-upgrade { display:flex; align-items:center; color:var(--wheat) }
+.pool-upgrade .entry-chip { flex:1; min-width:0; color:var(--ink) }
+.pool-portraits { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:9px 6px; margin:5px 0 12px }
+.pool-portraits button { display:block; min-height:46px; font-size:.72rem; line-height:1.3; overflow-wrap:anywhere; align-self:start }
+.pool-portraits img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:4px; margin-bottom:4px }
+.pool-caption { margin:10px 0 5px }
+.pool-caption,.pool-fold summary { font-size:.84rem; font-weight:500; color:var(--muted) }
+.pool-fold { margin-top:-6px; border-bottom:1px solid var(--line) }
+.pool-fold summary { min-height:44px; padding:11px 0; color:var(--wheat) }
+
+html:lang(en) .pool-portraits { grid-template-columns:repeat(4,minmax(0,1fr)) }
+@media (max-width:360px) {
+  .pool-tabs .filter { font-size:.76rem }
+  .pool-link span { font-size:.74rem }
+}

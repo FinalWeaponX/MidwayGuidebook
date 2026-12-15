@@ -17,6 +17,8 @@ import android.widget.FrameLayout;
 import android.widget.Toast;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public final class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
@@ -49,13 +51,22 @@ public final class MainActivity extends Activity {
         web.getSettings().setTextZoom(Math.round(getResources().getConfiguration().fontScale * 100));
         WebView.setWebContentsDebuggingEnabled(
             (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0);
+        Matcher chrome = Pattern.compile("Chrome/([0-9]+)").matcher(web.getSettings().getUserAgentString());
+        final boolean legacy = !chrome.find() || Integer.parseInt(chrome.group(1)) < 86;
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                Uri uri = request.getUrl();
+                return navigate(request.getUrl(), request.isForMainFrame(), request.hasGesture());
+            }
+            @Override public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                // Android 5 and 6 provide no gesture metadata. Allow only the local page.
+                return navigate(Uri.parse(url), true, view.getHitTestResult().getType()
+                        == WebView.HitTestResult.SRC_ANCHOR_TYPE);
+            }
+            private boolean navigate(Uri uri, boolean mainFrame, boolean gesture) {
                 String host = uri.getHost();
                 String path = uri.getPath();
                 // Language changes reload only the packaged entry page.
-                if (request.isForMainFrame() && "https".equals(uri.getScheme())
+                if (mainFrame && "https".equals(uri.getScheme())
                         && HOST.equals(uri.getAuthority()) && "/index.html".equals(path)) {
                     return false;
                 }
@@ -65,7 +76,7 @@ public final class MainActivity extends Activity {
                             || path.equals("/ValveSoftware/Dota2-Gameplay/issues/38282"));
                 boolean report = "finargot.ru".equals(host)
                         && "/blog/valve-pofiksili-abuzy-s-dagonami-i-invokerom-v-balagane-bezumiya-11308".equals(path);
-                if (request.isForMainFrame() && request.hasGesture() && "https".equals(uri.getScheme())
+                if (mainFrame && gesture && "https".equals(uri.getScheme())
                         && ("midwaymadness.org".equals(host) || "statsdota.com".equals(host)
                             || "www.reddit.com".equals(host) || "www.dota2.com".equals(host) || source || report)) {
                     try {
@@ -82,7 +93,10 @@ public final class MainActivity extends Activity {
                 if ("https".equals(uri.getScheme()) && HOST.equals(uri.getHost()) && path != null
                     && path.startsWith("/") && !path.contains("..")) {
                     try {
-                        return new WebResourceResponse(mimeType(path), null, getAssets().open(path.substring(1)));
+                        if (legacy && "/index.html".equals(path)) path = "/compat.html";
+                        String type = mimeType(path);
+                        return new WebResourceResponse(type, type.startsWith("image/") ? null : "UTF-8",
+                                getAssets().open(path.substring(1)));
                     } catch (IOException ignored) { }
                 }
                 return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found",

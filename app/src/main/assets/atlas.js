@@ -12,6 +12,95 @@ const channelNames = {shop:tr("商店","Shop"),limited:tr("限时特惠","Limite
 let atlas, bookOrigin, atlasTab="gear", atlasGroup="", atlasQuery="";
 let detailTrail = [];
 
+// Pool membership comes exclusively from Valve's packaged tables.
+const gearTabs = {items:tr("常规","Regular"),antiques:tr("古董","Antiques"),limited:tr("特价","Specials")};
+const gearLabels = {items:tr("常规池","Regular pool"),antiques:tr("古董池","Antique pool"),limited:tr("共享特价池","Shared specials")};
+let gearPools;
+const gearIndex = new Map();
+function indexGearPools() {
+    gearIndex.clear();
+    for (const item of Object.values(atlas.gear)) {
+        const row={items:[],antiques:[],limited:gearPools.limited.includes(item.id)};
+        for (const hero of catalog.heroes) {
+            for (const kind of ["items","antiques"]) {
+                if (gearPools.heroes[hero.id][kind].includes(item.id)) row[kind].push(hero);
+            }
+        }
+        const names=[...row.items,...row.antiques].map(h=>[h.name,h.en,h.zh,heroAliases[h.id]].join(" "));
+        row.search=[...names,row.limited?"特价 特惠 限时 special limited offer":"",row.items.length?"常规 regular":""].join(" ");
+        gearIndex.set(item.id,row);
+    }
+}
+function gearPrice(item) {
+    if (item.channel==="drop") return tr("活动特殊物品","Event only");
+    const price=tr(`${item.cost} 金`,`${item.cost} gold`);
+    const row=gearIndex.get(item.id);
+    if (!row.limited) return price;
+    return price+(row.items.length ? tr(" · 常规 / 特价"," · Regular / special") : tr(" · 特价池"," · Special offer"));
+}
+function guideGear(id,hint) {
+    const row=gearIndex.get(id);
+    const special=row.limited && !gearPools.heroes[currentHero.id].items.includes(id);
+    return entryChip("gear",atlas.gear[id],special ? tr("特价池 · ","Special offer · ")+hint : hint);
+}
+function poolLink(hero) {
+    const {items,antiques}=gearPools.heroes[hero.id];
+    const totals=tr(`常规 ${items.length} · 古董 ${antiques.length} · 特价 ${gearPools.limited.length}`,
+        `${items.length} regular · ${antiques.length} antiques · ${gearPools.limited.length} specials`);
+    return `<button class="pool-link" data-detail="pool:${esc(hero.id)}"><b>${tr("装备池","Item pools")}</b><span>${totals}</span><i aria-hidden="true">›</i></button>`;
+}
+function poolDetail(hero,kind) {
+    const pools={...gearPools.heroes[hero.id],limited:gearPools.limited};
+    const tabs=Object.keys(gearTabs).map(k=>filterButton("poolkind",k,gearTabs[k]+" "+pools[k].length,k===kind)).join("");
+    const special=kind==="limited";
+    const note=special ? tr("全英雄共享的限时特价候选。下方单列该英雄的特价升级。","Shared limited-time offers for all heroes. Hero-specific upgrades are listed separately.") :
+        kind==="items" ? tr("该英雄的常规装备。合成配件不单独计入。","This hero’s regular items. Recipe components are not counted separately.") :
+        tr("该英雄的古董候选，独立于常规装备。","Antiques available to this hero, listed separately from regular items.");
+    const cards=pools[kind].map(id=>atlas.gear[id]).sort((a,b)=>a.cost-b.cost).map(item=>
+        entryChip("gear",item,tr(`${item.cost} 金`,`${item.cost} gold`))).join("");
+    const upgrades=special ? Object.entries(gearPools.upgrades).filter(([,map])=>map[hero.id]).map(([id,map])=>
+        `<div class="pool-upgrade">${entryChip("gear",atlas.gear[id])}<span>→</span>${entryChip("gear",atlas.gear[map[hero.id]])}</div>`).join("") : "";
+    return `<div class="pool-tabs" role="group" aria-label="${tr("装备来源","Item sources")}">${tabs}</div>
+        <p class="pool-note">${special&&!upgrades?tr("全英雄共享的限时特价候选。本英雄没有单独配置的特价升级。","All heroes share these offers. No special upgrade is listed for this hero."):note}</p>
+        ${detailSection(tr("本英雄的特价升级","Special upgrades for this hero"),upgrades)}
+        ${detailSection(gearLabels[kind],`<div class="recipe-grid pool-items">${cards}</div>`)}
+        <p class="pool-note">${tr("来源 · Dota 2 客户端","Source · Dota 2 client")} ${gearPools.build}</p>`;
+}
+function poolPortraits(list,kind) {
+    return `<div class="pool-portraits" data-origin="${kind}">${list.map(h=>
+        `<button data-detail="pool:${esc(h.id)}" data-origin="${kind}"><img alt="" src="art/${esc(h.id)}.webp"><span>${esc(h.name)}</span></button>`).join("")}</div>`;
+}
+function gearHeroes(item) {
+    const row=gearIndex.get(item.id);
+    let html="";
+    for (const kind of ["items","antiques","limited"]) {
+        const list=kind==="limited" ? (row.limited ? catalog.heroes : []) : row[kind];
+        if (!list.length) continue;
+        const label=gearLabels[kind]+" · "+(kind==="limited"?tr("全英雄","All heroes")+" ":"")+list.length;
+        const count=isEnglish ? 4 : 5;
+        html+=`<h4 class="pool-caption">${esc(label)}</h4>`;
+        if (list.length<=count*2) html+=poolPortraits(list,kind);
+        else {
+            html+=poolPortraits(list.slice(0,count),kind);
+            const more=list.length-count;
+            html+=`<details class="pool-more pool-fold" data-expand="${kind}"><summary>${tr(`其余 ${more} 位英雄`,`${more} more heroes`)}</summary>
+                ${poolPortraits(list.slice(count),kind)}</details>`;
+        }
+    }
+    if (!html) html=`<p class="entry-note">${tr("官方装备池未列出可直接刷到这件装备的英雄。","The client lists no heroes with this item as a direct roll.")}</p>`;
+    const links=[];
+    for (const [base,byHero] of Object.entries(gearPools.upgrades)) {
+        for (const result of new Set(Object.values(byHero))) {
+            if (item.id!==base && item.id!==result) continue;
+            const list=catalog.heroes.filter(h=>byHero[h.id]===result);
+            const other=item.id===base ? result : base;
+            const hint=item.id===base ? tr("特价升级为","Upgrades to") : tr("特价升级自","Upgrades from");
+            links.push(entryChip("gear",atlas.gear[other],hint)+poolPortraits(list,"limited"));
+        }
+    }
+    return detailSection(tr("可刷到的英雄","Eligible heroes"),html)+detailSection(tr("特价升级对应英雄","Hero-specific offer upgrades"),links.join(""));
+}
+
 function atlasEntries(type) {
     if (type==="gear") return Object.values(atlas.gear);
     if (type==="augment") return catalog.items;
@@ -19,6 +108,7 @@ function atlasEntries(type) {
     return atlas.exchange.map(b=>({...b,group:tr("交易所分支","Upgrade paths"),effect:b.summary}));
 }
 function lookup(type,id) {
+    if (type==="pool") return heroes.get(id);
     if (type==="gear") return atlas.gear[id];
     if (type==="augment") return itemsById.get(id)?.item;
     if (type==="relic") return souvenirsById.get(id)?.item;
@@ -56,14 +146,14 @@ function paintBook() {
     const type=atlasTab;
     const list=atlasEntries(type).filter(item=>(!atlasGroup || entryGroup(type,item)===atlasGroup) &&
         matches(atlasQuery,item.name,item.en,item.search,item.effect,item.summary,item.ability,
-            heroes.get(item.hero)?.name,heroes.get(item.hero)?.zh,type==="relic" ? relicSearchText(item) : "",item.group,(item.effects||[]).join(" "),(item.stats||[]).join(" "),(item.aliases||[]).join(" ")));
+            heroes.get(item.hero)?.name,heroes.get(item.hero)?.zh,type==="relic" ? relicSearchText(item) : type==="gear" ? gearIndex.get(item.id).search : "",item.group,(item.effects||[]).join(" "),(item.stats||[]).join(" "),(item.aliases||[]).join(" ")));
     $("#book-count").textContent=`${(isEnglish ? `${quantity(list.length,"entries")}` : `${list.length} 项`)}`;
     const sections = groupOrder[type].map(g=>{
         const entries=list.filter(item=>entryGroup(type,item)===g);
         if (!entries.length) return "";
         if (type==="gear") entries.sort((a,b)=>a.cost-b.cost || a.name.localeCompare(b.name,"zh-CN"));
         const heading=(!atlasGroup && type!=="exchange") ? `<h2 class="book-heading">${esc(g)} <small>${entries.length}</small></h2>` : "";
-        return heading+entries.map(item=>entryChip(type,item,type==="gear" ? (item.channel==="drop"?tr("活动特殊物品","Event only"):`${(isEnglish ? `${item.cost} gold` : `${item.cost} 金`)}`) :
+        return heading+entries.map(item=>entryChip(type,item,type==="gear" ? gearPrice(item) :
             type==="exchange" ? tr("8 步强化","8 upgrades") : heroHint(item,g))).join("");
     });
     $("#book-grid").innerHTML=sections.join("") || tr("<p class=\"empty\">没有匹配的条目。<button class=\"text-action\" data-action=\"clear-book\">清除筛选</button></p>","<p class=\"empty\">No results.<button class=\"text-action\" data-action=\"clear-book\">Clear filters</button></p>");
@@ -96,6 +186,10 @@ function detailSection(label,html) {
 function paragraphs(lines) { return lines.filter(Boolean).map(s=>`<p>${esc(s)}</p>`).join(""); }
 function recipeBody(item) {
     if (item.channel==="drop") return tr("<p>活动特殊物品，无法在商店购买，没有合成配方。</p>","<p>Event only. This item cannot be bought or assembled.</p>");
+    if (!item.recipes.length && gearIndex.get(item.id).limited) return paragraphs([tr("限时特价池可直接刷到，无需合成。","Available directly as a special offer. No recipe required.")]);
+    if (!item.recipes.length && !gearIndex.get(item.id).items.length && !gearIndex.get(item.id).antiques.length) {
+        return paragraphs([tr("物品表未列出合成配方。","No recipe is listed for this item.")]);
+    }
     if (!item.recipes.length) return `<p>${(isEnglish ? `${esc(channelNames[item.channel] || tr("商店","Shop"))} · Obtain directly without a recipe.` : `${esc(channelNames[item.channel] || tr("商店","Shop"))}直接获取，无需合成。`)}</p>`;
     return item.recipes.map((r,i)=>{
         const parts=new Map();
@@ -119,6 +213,7 @@ function gearDetail(item) {
     const change = shopChange[item.id] || next.map(v=>shopChange[v.id]).find(Boolean);
     return patchDetail(item.id)+(change ? detailSection(tr("12 月 12 日物品池调整","Dec 12 item pool changes"),paragraphs([change])) : "")+
         detailSection(tr("装备效果","Item effects"),paragraphs(item.effects.length||stats?item.effects:[tr("现有资料未列出这件物品在迷乱奇境中的具体效果。","The available data does not specify this item’s effect in Midway of Madness.")])+(stats?`<ul class="gear-stats">${stats}</ul>`:""))+
+        gearHeroes(item)+
         detailSection(tr("合成方法","How to build"),recipeBody(item))+
         detailSection(tr("可合成为","Builds into"),next.length?`<div class="recipe-grid">${next.map(v=>entryChip("gear",v)).join("")}</div>`:"");
 }
@@ -166,39 +261,51 @@ function relicDetail(item) {
         paragraphs([tr("当前录像还没有可核实的后续买入记录。","No verified purchases after this pick yet.")]));
 }
 function renderDetail() {
-    const {type,id}=detailTrail[detailTrail.length-1];
+    const {type,id,kind}=detailTrail[detailTrail.length-1];
     const item=lookup(type,id);
     let body;
-    if (type==="gear") body=gearDetail(item);
+    if (type==="pool") body=poolDetail(item,kind);
+    else if (type==="gear") body=gearDetail(item);
     else if (type==="augment") body=augmentDetail(item);
     else if (type==="relic") body=relicDetail(item);
     else body=paragraphs([item.summary]) + detailSection(tr("分支加点","Upgrade order"),`<ol class="exchange-steps">${item.stepSummary.map(s=>
         `<li><b>${esc(s.gain)}</b><small>${(isEnglish ? `${quantity(s.cost,"pts")}` : `${s.cost} 点`)}</small></li>`).join("")}</ol>`);
-    const sub=type==="gear" ? (item.channel==="drop"?tr("活动特殊物品","Event only"):`${(isEnglish ? `${item.group} · ${item.cost} gold` : `${item.group} · ${item.cost} 金`)}`) : type==="exchange"?tr("奇异交易所","Curio Exchange"):heroHint(item,entryGroup(type,item));
+    const sub=type==="pool" ? tr("英雄装备池","Hero item pools") :
+        type==="gear" ? (item.channel==="drop" ? gearPrice(item) : item.group+" · "+gearPrice(item)) :
+        type==="exchange" ? tr("奇异交易所","Curio Exchange") : heroHint(item,entryGroup(type,item));
     modal.classList.add("entry-dialog");
-    modal.innerHTML=`<div class="entry-head">${icon({...item,group:item.group||tr("交易所","Exchange")})}
+    modal.innerHTML=`<div class="entry-head">${type==="pool"?`<img class="pool-head" alt="" src="art/${esc(id)}.webp">`:icon({...item,group:item.group||tr("交易所","Exchange")})}
         <div><span>${esc(sub)}</span><h2 id="dialog-title" tabindex="-1">${esc(item.name)}</h2></div>
         <button data-action="close" class="close" aria-label="${(isEnglish ? `Close details` : `关闭详情`)}">×</button></div>
         ${detailTrail.length>1?backButton(tr("上一级","Back"),"detail-back"):""}${body}`;
+    for (const selector of detailTrail[detailTrail.length-1].expanded || []) {
+        const fold=modal.querySelector('[data-expand="'+selector+'"]');
+        if (fold) fold.open=true;
+    }
     if (!modal.open) modal.showModal();
     modal.scrollTop=0;
     $("#dialog-title").focus({preventScroll:true});
 }
-function openDetail(ref) {
+function openDetail(ref,kind="items") {
     const [type,id]=ref.split(":");
     if (!lookup(type,id)) return;
     const parent=detailTrail[detailTrail.length-1];
     if (parent && modal.open) {
-        parent.scroll=modal.scrollTop;parent.child=ref;
+        parent.expanded=Array.from(modal.querySelectorAll("[data-expand][open]")).map(el=>el.dataset.expand);
+        parent.scroll=modal.scrollTop;parent.child=ref;parent.origin=type==="pool"?kind:"";
+        parent.focusIndex=Array.from(modal.querySelectorAll("button")).indexOf(document.activeElement);
     } else detailTrail=[];
-    detailTrail.push({type,id});
+    detailTrail.push({type,id,kind});
     renderDetail();
 }
 function detailBack() {
     if (detailTrail.length<=1) { modal.close(); return; }
     detailTrail.pop();renderDetail();
     const parent=detailTrail[detailTrail.length-1];
-    modal.querySelector(`[data-detail="${CSS.escape(parent.child)}"]`)?.focus({preventScroll:true});
+    const previous=modal.querySelectorAll("button")[parent.focusIndex];
+    const child=previous?.dataset.detail===parent.child ? previous :
+        Array.from(modal.querySelectorAll("[data-detail]")).find(el=>el.dataset.detail===parent.child && (!parent.origin || el.dataset.origin===parent.origin));
+    child?.focus({preventScroll:true});
     modal.scrollTop=parent.scroll || 0;
 }
 modal.addEventListener("close",()=>{detailTrail=[];modal.classList.remove("entry-dialog");});

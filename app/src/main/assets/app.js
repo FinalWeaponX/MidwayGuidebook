@@ -187,8 +187,8 @@ function percentage(row) { return row.n ? (100*row.rate).toFixed(1) + "%" : "—
 function sampleText(row) { return row.n ? `${(isEnglish ? `${quantity(row.n,"runs")} · ${quantity(row.wins,"wins")}` : `${row.n} 局 · ${row.wins} 局通关`)}` : tr("0 局","0 runs"); }
 function statsLine(row) { return `<span class="why">${sampleScope(row)}${sampleText(row)}${sampleLabel(row)}</span>`; }
 function buildCard(route, position) {
-    const core = route.equipment.map((id,i)=>entryChip("gear",atlas.gear[id],route.ordered ? (i?tr("再补","Then build"):tr("先出","Build first")) : buildNames.notes[id] || tr("核心搭配","Core pairing"))).join("");
-    const optional = route.optional.map(([id,n])=>entryChip("gear",atlas.gear[id],`${(isEnglish ? `${n}/${quantity(route.n,"runs")}${n<lowSample?tr(" · 低样本"," · Small sample"):""}` : `${n}/${route.n} 局搭配${n<lowSample?tr(" · 低样本"," · Small sample"):""}`)}`)).join("");
+    const core = route.equipment.map((id,i)=>guideGear(id,route.ordered ? (i?tr("再补","Then build"):tr("先出","Build first")) : buildNames.notes[id] || tr("核心搭配","Core pairing"))).join("");
+    const optional = route.optional.map(([id,n])=>guideGear(id,`${(isEnglish ? `${n}/${quantity(route.n,"runs")}${n<lowSample?tr(" · 低样本"," · Small sample"):""}` : `${n}/${route.n} 局搭配${n<lowSample?tr(" · 低样本"," · Small sample"):""}`)}`)).join("");
     const relic = route.relic && souvenirsById.get(replays.souvenirIds[route.relic[0]])?.item;
     const souvenirs = [[route.relic,tr("首件优先","First choice")],[route.reserve,tr("首件备选","Alternative opener")],[route.follow,tr("后续搭配","Follow-up")]].filter(([v])=>v)
       .map(([[index,n],label])=>entryChip("relic",souvenirsById.get(replays.souvenirIds[index]).item,`${(isEnglish ? `${label} · ${quantity(n,"runs")}${n<lowSample?tr(" · 低样本"," · Small sample"):""}` : `${label} · ${n} 局${n<lowSample?tr(" · 低样本"," · Small sample"):""}`)}`)).join("");
@@ -246,11 +246,11 @@ function mechanismCard({item,plan,stats}, variants=[], references=[]) {
     const ids=atlas.souvenirs[item.id].augmentIds;
     const terms=ids.map(id=>({item:itemsById.get(id).item, seen:stats?.terms[augmentKeys.get(id)]}))
         .sort((a,b)=>(b.seen?.n||0)-(a.seen?.n||0));
-    const gear=(rows=[])=>rows.map(([id,count])=>entryChip("gear",atlas.gear[id],`${(isEnglish ? `${count}/${quantity(n,"runs")}` : `${count}/${n} 局搭配`)}`)).join("");
+    const gear=(rows=[])=>rows.map(([id,count])=>guideGear(id,`${(isEnglish ? `${count}/${quantity(n,"runs")}` : `${count}/${n} 局搭配`)}`)).join("");
     const other=(stats?.companions || []).map(([i,count])=>entryChip("relic",souvenirsById.get(replays.souvenirIds[i]).item,`${(isEnglish ? `Held together in ${count}/${quantity(n,"runs")}` : `${count}/${n} 局同持`)}`)).join("");
     const support=(stats?.support || []).map(([i,count])=>entryChip("augment",itemsById.get(replays.augmentIds[i]).item,`${(isEnglish ? `Used together in ${count}/${quantity(n,"runs")}` : `${count}/${n} 局同带`)}`)).join("");
     const equipment=gear(stats?.core) || [...new Set(references.flatMap(p=>p.gear))]
-        .map(id=>entryChip("gear",atlas.gear[id],tr("参考搭配 · 待验证","Suggested · Awaiting data"))).join("");
+        .map(id=>guideGear(id,tr("参考搭配 · 待验证","Suggested · Awaiting data"))).join("");
     const optional=gear(stats?.optional);
     const loadout=[[tr("核心装备","Core items"),equipment],[tr("可选装备","Optional items"),optional],[tr("搭配纪念品","Paired souvenirs"),other],[tr("辅助技能词条","Supporting augments"),support]]
         .filter(([,html])=>html).map(([label,html])=>`<div><dt>${label}</dt><dd>${html}</dd></div>`).join("");
@@ -304,7 +304,6 @@ function communityCard(plan, stats, all) {
     const sources = plan.sources.map(([name,url])=>sourceLink(name,url));
     const referenceApplies = reference && [...plan.gear,...optional.map(([id])=>id)].some(id=>reference.gear.includes(id));
     if (referenceApplies) sources.push(sourceLink(tr("StatsDota 英雄出装","StatsDota item builds"),reference.url));
-    const gearChip = (id,hint)=>entryChip("gear",atlas.gear[id],hint);
     const termChips = plan.terms.map((id,i)=>{
         const item = itemsById.get(id).item;
         const level = atlas.augments[id]?.firstLevel;
@@ -344,9 +343,9 @@ function communityCard(plan, stats, all) {
       <p class="build-intro">${esc(plan.play)}</p>
       <dl class="loadout">${row(relics?tr("核心纪念品","Core souvenir"):tr("首件灵活选 · 实战常拿","Flexible opener · Common picks"),relics || flexible || tr("<small>首件可灵活选</small>","<small>Any opening pick</small>"))}
         ${row(tr("先叠这条","Stack first"),termChips[0]+(n ? termRank(atlas.augments[plan.terms[0]], stats.level) : ""))}
-        ${row(tr("核心装备","Core items"),gearIds.map(id=>gearChip(id,gearHint(id))).join("")+(gearText?`<small class="gear-order">${esc(gearText)}</small>`:""))}
+        ${row(tr("核心装备","Core items"),gearIds.map(id=>guideGear(id,gearHint(id))).join("")+(gearText?`<small class="gear-order">${esc(gearText)}</small>`:""))}
         ${row(tr("后续强化","Next augments"),termChips.slice(1).join(""))}
-        ${row(tr("可选装备","Optional items"),optional.map(([id,count])=>gearChip(id,`${(isEnglish ? `${count}/${quantity(n,"runs")}` : `${count}/${n} 局搭配`)}`)).join(""))}</dl>
+        ${row(tr("可选装备","Optional items"),optional.map(([id,count])=>guideGear(id,`${(isEnglish ? `${count}/${quantity(n,"runs")}` : `${count}/${n} 局搭配`)}`)).join(""))}</dl>
       <details class="build-evidence"><summary>${n?tr("看实战对局与出装轮次","Run example and item timings"):tr("构筑出处与统计口径","Build sources and methodology")}</summary>
         ${periodComparison(stats)}
         ${replayExample(stats?.sample)}
@@ -397,6 +396,7 @@ function guide() {
     const choices = difficultyOptions.map(x=>`<option value="${esc(x.id)}" ${x.id===diff.id?"selected":""}>${esc(x.label)}</option>`).join("");
     setPage(`<div class="guide-nav">${backButton(tr("换英雄","Heroes"),"home")}<select id="guide-tier" aria-label="${(isEnglish ? `Build difficulty` : `流派难度`)}">${choices}</select></div>
       <div class="guide-hero"><img src="art/${esc(currentHero.id)}.webp" alt=""><div>${title(currentHero.name+tr("出装指南"," builds"))}<p>${esc(currentHero.role)}<br>${esc(scope)}</p></div></div>
+      ${poolLink(currentHero)}
       ${heroPatch(currentHero.id)}
       ${currentHero.id==="muerta" ? `<p class="guide-notice">${tr("双枪跳弹先找神射手燧发枪，把弹跳威力升到 3 级，再补神枪在手触发几率。","For Gunslinger ricochets, take Deadeye Flintlocks, raise Bounce Strength to level 3, then increase Gunslinger’s proc chance. ")}${esc(bounceGear)}</p>`:""}
       ${pending ? `<p class="guide-notice">${tr(`${smallSample?"本档样本少，":""}暂无符合条件的完整构筑。下方按纪念品介绍玩法。`,`${smallSample?"Small sample. ":""}No complete builds recorded at this difficulty yet. See the souvenir guides below.`)}</p>` : `
@@ -546,7 +546,7 @@ function about() {
     const flagged=(stats.rejected.invoker||0)+(stats.rejected.economy||0);
     const held=stats.checked-replays.validMatches-flagged;
     const latest=replays.latest;
-    const info=`<h3>${tr("实战数据 · 迷乱宝典 1.13.0","Replay data · MidwayGuidebook 1.13.0")}</h3>
+    const info=`<h3>${tr("实战数据 · 迷乱宝典 1.14.0","Replay data · MidwayGuidebook 1.14.0")}</h3>
       <p>${tr(`31 位英雄已更新。录像库更新于 ${esc(snapshot)}，最后一局开局于 ${esc(localTime(replays.lastStart))}。`,`All 31 heroes updated. Snapshot from ${esc(snapshot)}. The latest run started at ${esc(localTime(replays.lastStart))}.`)}</p>
       <h3>${tr("12 月 15 日 · 7033 与 7034","Dec 15 · Builds 7033 and 7034")}</h3>
       <p>${tr(`7033 平衡更新从 ${esc(localTime(latest.start))} 起计，收录 ${fmt(latest.games)} 局，其中难度 5 及以上 ${fmt(latest.high)} 局。图鉴与玩法按 7034 客户端修订。受影响的 ${latest.relics.length} 件纪念品、飞斧等相关流派及强化从 7033 重新统计。未改动的项目保留原有样本，追加新录像。`,`Since the 7033 balance update at ${esc(localTime(latest.start))}, we have ${quantity(latest.games,"runs")}, including ${fmt(latest.high)} at difficulty 5+. Guides use the 7034 client. The ${latest.relics.length} affected souvenirs, related builds such as Whirling Axes, and affected augments start at 7033. Other entries keep accumulating runs.`)}</p>
@@ -597,7 +597,13 @@ document.addEventListener("click", event=>{
     }
     if (el.id === "about") return about();
     if (el.id === "atlas-open") return state.page==="atlas" ? undefined : showBook();
-    if (d.detail) return openDetail(d.detail);
+    if (d.poolkind) {
+        detailTrail[detailTrail.length-1].kind=d.poolkind;
+        renderDetail();
+        modal.querySelector('[data-poolkind="'+d.poolkind+'"]').focus({preventScroll:true});
+        return;
+    }
+    if (d.detail) return openDetail(d.detail,d.origin);
     if (d.book) { atlasTab=d.book; atlasGroup=""; atlasQuery=""; showBook(); return; }
     if ("hero" in d) return openHero(d.hero);
     if ("souvenir" in d) return chooseSouvenir(d.souvenir);
@@ -660,7 +666,7 @@ document.addEventListener("keydown",event=>{
 });
 async function start() {
     try {
-        [catalog,replays,buildNames,atlas,playstyles,communityBuilds,communityGear] = await Promise.all([read("catalog.json"),read("replays.json"),read("build-names.json"),read("atlas.json"),read("relic-playstyles.json"),read("community-builds.json"),read("community-gear.json")]);
+        [catalog,replays,buildNames,atlas,playstyles,communityBuilds,communityGear,gearPools] = await Promise.all([read("catalog.json"),read("replays.json"),read("build-names.json"),read("atlas.json"),read("relic-playstyles.json"),read("community-builds.json"),read("community-gear.json"),read("gear-pools.json")]);
         await localizeData();
         difficultyOptions = replays.tiers.map(tier=>({tier,id:catalog.difficulties[tier-1].id,
             label:tier===5 ? tr("难度 5 及以上","Difficulty 5+") : `${(isEnglish ? `Difficulty ${tier} · ${catalog.difficulties[tier-1].name}` : `难度 ${tier} · ${catalog.difficulties[tier-1].name}`)}`}));
@@ -669,6 +675,7 @@ async function start() {
         heroes = new Map(catalog.heroes.map(h=>[h.id,h]));
         itemsById = new Map(catalog.items.map((item,index)=>[item.id,{item,index}]));
         souvenirsById = new Map(catalog.souvenirs.map((item,index)=>[item.id,{item,index}]));
+        indexGearPools();
         await resumePage();
     } catch {
         setPage(`${title(tr("本地图鉴未能载入","Couldn’t load the offline guide"))}<button class="primary" id="retry">${(isEnglish ? `Retry` : `重新打开`)}</button>`);

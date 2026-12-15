@@ -30,10 +30,18 @@ try {
     }
     $metadata = Get-Content -Raw 'app/build/outputs/apk/release/output-metadata.json' | ConvertFrom-Json
     $apk = Join-Path $project "output/MidwayGuidebook-$($metadata.elements[0].versionName).apk"
-    & $signer sign --ks $store --ks-key-alias midway --ks-pass env:MIDWAY_SIGN_PASS --v4-signing-enabled false --out $apk 'app/build/outputs/apk/release/app-release-unsigned.apk'
+    & $signer sign --ks $store --ks-key-alias midway --ks-pass env:MIDWAY_SIGN_PASS --v1-signer-name MIDWAY --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false --out $apk 'app/build/outputs/apk/release/app-release-unsigned.apk'
     if ($LASTEXITCODE) { throw 'APK signing failed.' }
-    & $signer verify --verbose $apk
+    $report = & $signer verify --verbose --print-certs --min-sdk-version 21 $apk
     if ($LASTEXITCODE) { throw 'APK signature verification failed.' }
+    $report | Write-Output
+    foreach ($scheme in 1,2,3) {
+        if (!($report -match "^Verified using v$scheme scheme .*: true$")) { throw "Missing signature v$scheme." }
+    }
+    & (Join-Path $buildTools 'zipalign.exe') -c -P 16 4 $apk
+    if ($LASTEXITCODE) { throw 'APK is misaligned.' }
+    $digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $apk).Hash.ToLowerInvariant()
+    "$digest  $(Split-Path $apk -Leaf)" | Set-Content -Encoding ascii -LiteralPath "$apk.sha256"
     Get-Item -LiteralPath $apk | Select-Object FullName,Length
 } finally {
     Remove-Item Env:MIDWAY_SIGN_PASS -ErrorAction SilentlyContinue

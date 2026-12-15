@@ -1,0 +1,8 @@
+{
+  "name": "midway-guidebook",
+  "private": true,
+  "devDependencies": {
+    "@babel/standalone": "7.28.5",
+    "core-js-bundle": "3.47.0"
+  }
+}
