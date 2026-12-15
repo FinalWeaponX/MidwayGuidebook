@@ -11,12 +11,12 @@ import vpk
 import requests
 
 
-BUILD = 7031
+BUILD = 7034
 POOL_SOURCE = ("https://raw.githubusercontent.com/SteamTracking/GameTracking-Dota2/"
-               "36a7355f7275e2cde0d4a96a35a610b21ade9af8/game/dota/pak01_dir/scripts/"
+               "0e2fd9c450a5dffe32bbe23662e30345263387fd/game/dota/pak01_dir/scripts/"
                "dark_carnival_game_mode_item_pool.vdata")
-POOL_SHA = "814d07065f53b09025511018ebd9283dc44f0eb54d123bb2bb2de423588f2408"
-POOL_FILE = Path(__file__).with_name("pools-7029.json")
+POOL_SHA = "c3a7211f6191401093f06a28d3f9f5179b053ce9f5c7e48c7ff29e5094cdd0d9"
+POOL_FILE = Path(__file__).with_name("pools-7033.json")
 
 
 def hero_pools():
@@ -24,7 +24,7 @@ def hero_pools():
         response = requests.get(POOL_SOURCE, timeout=40)
         response.raise_for_status()
         if hashlib.sha256(response.content).hexdigest() != POOL_SHA:
-            raise ValueError("Unexpected hero pools for build 7029")
+            raise ValueError("Unexpected hero pools for build 7033")
         text = response.content.decode("utf-8-sig")
         heroes = re.findall(r'm_sHeroName = "npc_dota_hero_(\w+)"(.*?)(?=\n\t})', text, re.S)
         columns = {"main":"Souvenirs", "flex":"FlexSouvenirPool", "items":"Items", "antiques":"Antiques"}
@@ -37,6 +37,9 @@ def hero_pools():
 
 
 FIELD_NAMES = {
+    "tidebringer_charges": "潮汐使者充能次数", "headshot_damage_multiplier": "爆头伤害倍数",
+    "bash_lifesteal_pct": "%重击吸血", "bonus_move_speed": "移动速度",
+    "strike_interval": "攻击间隔", "slow_pct": "%移动减速",
     "AbilityCooldown": "冷却时间", "AbilityChargeRestoreTime": "充能恢复时间",
     "AbilityManaCost": "魔法消耗", "AbilityCastRange": "施法距离", "AbilityDamage": "伤害",
     "AbilityCharges": "充能次数", "additional_levels": "额外技能等级",
@@ -118,6 +121,8 @@ def apply_game_rules(data):
         for ability, entries in affix["AbilityValues"].items():
             for key, values in entries.items():
                 label = tooltip(ability, "_"+key) or tooltip(ability.removesuffix("_dc"), "_"+key) or FIELD_NAMES.get(key)
+                if key == "strike_interval" and ability == "kez_echo_slash":
+                    label = "攻击间隔"
                 if not label:
                     raise ValueError(f"Missing field name: {ability}/{key}")
                 label = clean(label).strip().strip("：:").strip()
@@ -161,6 +166,14 @@ def apply_game_rules(data):
         elif key.endswith("_deadeye_flintlocks"):
             # The 7030 English tooltip supersedes the older Chinese text.
             description = "神枪在手触发时，每个被命中的目标都会射出弹无虚发，造成该技能原伤害的 %bounce_strength_pct%%%。"
+        elif key.endswith("_sawed_off_barrel"):
+            description = "主动施放爆头，攻击前方 %distance% 距离锥形范围内的所有敌人。每个目标必定触发爆头，爆头伤害为 %headshot_damage_multiplier% 倍，减速为 %headshot_multiplier% 倍，击退倍数为减速倍数的 %knockback_pct%%%。冷却 %cooldown% 秒，消耗 %mana_cost% 魔法。"
+        elif key.endswith("_heavy_dice"):
+            description = "巨力重击按造成伤害的 %bash_lifesteal_pct%%% 回复生命。每次重击结束时，有机会再次重击同一目标，几率为巨力重击触发几率的 %rebash_chance_pct%%%，可无限连锁。"
+        elif key.endswith("_planeshifting_gauntlets"):
+            description = "幽冥一击可在 1 级学习，最高等级 +1。施放后进入虚无状态，持续 %ethereal_duration% 秒，仍可攻击。期间攻击速度和移动速度各增加 %bonus_attack_speed%，随机效果的触发几率提升 %bonus_proc_chance_pct%%%。"
+        elif key.endswith("_curse_whistle"):
+            description = "舒格斯尖啸命中的友军获得等同于该技能伤害的治疗，以及持续 %buff_duration% 秒的 %lifesteal_pct%%% 物理和魔法吸血。小贝在尖啸期间也获得吸血效果。"
         elif key.endswith("_solar_battery"):
             description = "熠熠生辉可主动施放，消耗%mana_cost%魔法，冷却%cooldown%秒。接下来%duration%秒增加%attack_speed%攻击速度，每次攻击都触发熠熠生辉的强力攻击。"
         values = {k.lower(): scalar(v) for k, v in {**relics[key], **relics[key]["AbilityValues"]}.items()}
@@ -177,7 +190,10 @@ def apply_game_rules(data):
         fields = read_fields(definition)
         # These bonuses add to a fixed relic value. Keep the threshold and the
         # resulting effect available alongside the per-socket increment.
-        if key.endswith(("captains_wheel_duration", "wingmans_badge_count", "dancing_dragon_cast_range")):
+        if key.endswith(("captains_wheel_duration", "wingmans_badge_count", "dancing_dragon_cast_range",
+                         "aviators_radio_power", "claddish_cutlass_speed_stacks", "heavy_dice_chance",
+                         "sawed_off_barrel_multiplier_distance", "planeshifting_gauntlets_attack_speed",
+                         "sunward_armor_counter_chance", "wild_raptors_dive")):
             for field in fields:
                 field["base"] = float(scalar(relics[target]["AbilityValues"][field["key"]]))
                 if field["key"] == "light_strike_array_pct":
@@ -200,6 +216,8 @@ def apply_game_rules(data):
     old = {a["id"].lower(): a for a in data["augments"] if a["category"] == "hero_skill"}
     hero_terms = []
     for key, definition in skills.items():
+        if key == "item_dark_carnival_affix_kez_echo_slash_katana_strikes" and definition.get("AffixDropDisabled") == "1":
+            continue
         prefix = key.removeprefix("item_dark_carnival_affix_")
         if definition.get("AffixSupportAbility") and key.lower() in old:
             entry = old[key.lower()]
@@ -223,6 +241,15 @@ def apply_game_rules(data):
                          aliases=[], tags=[], source="", rarity_tier="")
         entry["name"] = entry["ability_name"] + " · " + "、".join(dict.fromkeys(f["name"] for f in fields))
         entry.update(description=effect(fields), tier_values=levels(fields))
+        if key == "item_dark_carnival_affix_troll_warlord_whirling_axes_AbilityCooldown_AbilityManaCost":
+            # The two casts are separate client targets with identical bonuses.
+            per_cast = {f["key"]: f for f in fields}
+            assert len(per_cast) == 2 and fields[:2] == fields[2:]
+            reductions = per_cast["AbilityCooldown"]["values"]
+            costs = per_cast["AbilityManaCost"]["values"]
+            entry["description"] = ("近战与远程飞斧各有 9 秒基础冷却，神杖后各 4.5 秒。两种形态共享此词条的加成。"
+                                    + "冷却时间缩减 " + "%/".join(reductions) + "%，魔法消耗缩减 " + "%/".join(costs) + "%。")
+            entry["tier_values"] = [f"冷却时间缩减 {c}%，魔法消耗缩减 {m}%" for c, m in zip(reductions, costs)]
         hero_terms.append(entry)
     data["augments"] = [a for a in data["augments"] if a["category"] != "hero_skill"] + hero_terms
     return data

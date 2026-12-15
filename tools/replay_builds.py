@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from itertools import combinations
 from statistics import median_low
 from replay_dates import BALANCE_START, SECOND_START, LIVE_START
+from replay_windows import PATCH_7033, PatchWindows, RESET_PLANS
 
 
 # For spell-led variants, require both pieces to support casting. Otherwise a
@@ -49,7 +50,7 @@ SHARED = {
     "dark_seer": [("proximity_mine", "奔腾绕圈布雷", "给自己套离子外壳并开奔腾，沿怪物前进方向提前埋雷。让追兵踩雷降低魔抗，再用外壳贴身输出。", "奔腾")],
     "lina": [("aggrons_lucky_tibia", "刷新神灭斩", "把神灭斩留给队长和首领，触发幸运胫骨刷新就趁目标还在射程内再打一轮。", "神灭斩")],
     "hoodwink": [("kazurai_katana", "流血普攻", "用密林奔走拉开距离，持续攻击同一目标叠流血，借爆栗出击补清怪伤害。", "爆栗出击")],
-    "troll_warlord": [("berserkers_blood", "耗血飞斧灼烧", "技能改为消耗生命，靠力量提供的回复周转。飞斧控住怪群后连续攻击首领叠灼烧。", "旋风飞斧")],
+    "troll_warlord": [("berserkers_blood", "耗血飞斧灼烧", "耗血施法不会消除飞斧冷却。交替使用两种飞斧控制怪群，等冷却时普攻叠灼烧，靠力量提供的回复周转。", "旋风飞斧")],
     "axe": [("bristleback", "背身刺针反击", "把怪聚在一起，利用侧背减伤扛住攻击，让背后受击触发更多刺针，配合反击螺旋清群。", "反击螺旋")],
     "kunkka": [("aggrons_lucky_tibia", "刷新连船", "先用洪流限制走位，再让幽灵船撞进怪群。幽灵船刷新后沿敌人的移动方向接第二艘。", "幽灵船")],
     "mirana": [("side_gunner", "跳跃侧翼机枪", "用跳跃调整位置，保持敌人在攻击范围内。机枪会按间隔追加攻击，普攻装兼顾两路输出。", "跳跃")],
@@ -106,6 +107,7 @@ class ReplayBuilds:
         self.playstyles = playstyles
         self.community = community
         self.templates = ()
+        self.windows = PatchWindows(catalog)
         self.terms_by_relic = {
             i: [self.term_ids[k] for k in atlas["souvenirs"][r["id"]]["augmentIds"]]
             for i, r in enumerate(self.souvenirs)
@@ -118,7 +120,9 @@ class ReplayBuilds:
         for i, relic in enumerate(self.souvenirs):
             if relic["hero"] == hero:
                 plan = self.playstyles[relic["id"]]
-                description = relic["effect"].replace("格斗士集结", "角斗士，集结").replace("尖啸", "舒格斯尖啸")
+                description = relic["effect"].replace("格斗士集结", "角斗士，集结")
+                if "舒格斯尖啸" not in description:
+                    description = description.replace("尖啸", "舒格斯尖啸")
                 yield i, plan["title"], plan["play"], description
         for slug, title, play, skill in SHARED.get(hero, ()):
             yield self.relic_ids["item_dark_carnival_relic_" + slug], title, play, skill
@@ -136,6 +140,8 @@ class ReplayBuilds:
             term = ranked(invested)[0]
             active = [r for r in held if r.copies[term]]
             slug = relic_id.removeprefix("item_dark_carnival_relic_")
+            if RESET_PLANS.get("replay-" + slug) == hero:
+                active = [r for r in active if r.start >= PATCH_7033]
             focused = [r for r in active if r.opening == i or r.copies[term] >= 2]
             pairs = Counter(pair for r in focused for pair in combinations(sorted(r.gear), 2)
                             if slug not in CASTER_VARIANTS or CASTER_GEAR.issuperset(pair))
@@ -240,10 +246,19 @@ class ReplayBuilds:
                 def at_tier(rows):
                     return rows if scope == "all" else [r for r in rows if min(r.difficulty,5)==scope]
                 selected = at_tier(live)
-                data["community"] = {p["id"]: self.summary(selected, p) for p in existing + plans}
+                fresh = [r for r in selected if r.start >= PATCH_7033]
+                data["community"] = {}
+                for p in existing + plans:
+                    reset = self.windows.reset_plan(p)
+                    summary = self.summary(fresh if reset else selected, p)
+                    if reset:
+                        summary["sinceBuild"] = 7033
+                    data["community"][p["id"]] = summary
                 for period, older in (("prior",prior),("interim",interim),("previous",previous)):
                     historical = at_tier(older)
                     for p in existing + plans:
+                        if self.windows.reset_plan(p):
+                            continue
                         term = self.term_ids[p["terms"][0]]
                         required = {self.relic_ids[k] for k in p["relics"]}
                         core = set(p["gear"])

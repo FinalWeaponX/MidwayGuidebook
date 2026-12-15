@@ -49,7 +49,7 @@
   },
   "item_dark_carnival_relic_aviators_radio": {
     "title": "导弹引导轰炸",
-    "play": "用追踪导弹命中密集目标，把随后的召唤飞弹落在同一片区域。"
+    "play": "追踪导弹瞄准怪群中央，命中后触发一次召唤飞弹。先叠电台威力，伤害和减速持续时间从原技能的 60% 提高到单条 3 级的 90%、4 级的 100%，再补追踪导弹冷却。"
   },
   "item_dark_carnival_relic_napalm_array": {
     "title": "高射火路",
@@ -89,7 +89,7 @@
   },
   "item_dark_carnival_relic_sawed_off_barrel": {
     "title": "锥形爆头",
-    "play": "主动施放爆头前调整站位，让尽可能多的敌人落在前方锥形区域。"
+    "play": "对准密集怪群主动放爆头，每次消耗 40 魔法，冷却 8 秒。优先升枪管专属强化，单条 3／4 级把爆头伤害从 2 倍提到 2.25／2.5 倍，射程增至 750／825。"
   },
   "item_dark_carnival_relic_training_scope": {
     "title": "暗杀成长",
@@ -133,7 +133,7 @@
   },
   "item_dark_carnival_relic_dancing_dragon": {
     "title": "龙翼连环光击阵",
-    "play": "沿怪群纵向放龙破斩，每飞行 250 距离就落一次光击阵。龙翼自带 100 施法距离，叠一条 3 级强化后共加 350，4 级共加 600。沿途光击阵的半径和伤害从原技能的 50% 提高到 75% 和 100%。需要位移时开启多样施法骑龙。"
+    "play": "沿怪群纵向放龙破斩，每飞行 250 距离就落一次光击阵。先把龙翼专属强化升到 3 级。基础、单条 3 级、单条 4 级分别加 100／350／600 施法距离，光击阵半径和伤害分别为原技能的 50%／60%／70%。要位移时开启多样施法骑龙。"
   },
   "item_dark_carnival_relic_smoldering_soul": {
     "title": "炽魂普攻灼烧",
@@ -161,7 +161,7 @@
   },
   "item_dark_carnival_relic_berserkers_kit": {
     "title": "飞斧控制",
-    "play": "按需要的控制效果选择远近形态，主动用飞斧挂上狂战士之怒的效果。"
+    "play": "主动飞斧有冷却。远程挂残废、近战挂诱捕，别同时交完。两种飞斧各 9 秒，神杖后各 4.5 秒，等控场间隙再交另一种。"
   },
   "item_dark_carnival_relic_hypnotic_salts": {
     "title": "战斗专注续时",
@@ -173,7 +173,7 @@
   },
   "item_dark_carnival_relic_trick_hatchets": {
     "title": "切形态飞斧",
-    "play": "在远近形态间切换，每次切换后立刻接一次普攻，触发对应飞斧。"
+    "play": "戏法短斧的切形态首击有独立的 3 秒冷却。等它转好再切形态接普攻。主动飞斧各 9 秒，神杖后各 4.5 秒，不能靠切形态无限连放。"
   },
   "item_dark_carnival_relic_bloody_stew": {
     "title": "战斗饥渴群疗",
@@ -197,7 +197,7 @@
   },
   "item_dark_carnival_relic_claddish_cutlass": {
     "title": "充能水刀",
-    "play": "把潮汐使者的分裂对准怪群，用命中数量叠移速与攻击力，再用下一刀续上。"
+    "play": "先叠弯刀专属词条。潮汐使者基础有 2 次充能，单条 3／4 级后有 3／4 次。第一刀瞄准整排小怪叠移速和攻击力，留一刀给下一波。"
   },
   "item_dark_carnival_relic_sea_legs": {
     "title": "标记跑洪流",
@@ -265,7 +265,7 @@
   },
   "item_dark_carnival_relic_resonant_uchigatana": {
     "title": "回音重斩",
-    "play": "把敌人置于自己前后两侧，让回音重斩和向后的回音都有目标。"
+    "play": "先把共鸣打刀强化升到 3 级，别再等单独的攻击次数词条。单条 3／4 级多斩 1／2 次，攻击间隔缩短 10%／20%。让怪群分布在前后两侧，吃到正斩和回音。"
   },
   "item_dark_carnival_relic_shadowhawks_charm": {
     "title": "渡鸦标记回转",
@@ -457,7 +457,7 @@
   },
   "item_dark_carnival_relic_heavy_dice": {
     "title": "连锁重击",
-    "play": "围绕巨力重击触发几率出装，让一次重击有机会对同一个目标连续触发。"
+    "play": "先补巨力重击触发几率，再叠骰子专属强化。重击本身按伤害回复 50% 生命，单条 3／4 级升至 60%／70%。再击几率按巨力重击触发率折算。"
   },
   "item_dark_carnival_relic_imperators_regalia": {
     "title": "移动残像",
@@ -465,7 +465,7 @@
   },
   "item_dark_carnival_relic_planeshifting_gauntlets": {
     "title": "虚无普攻",
-    "play": "用幽冥一击进场，利用随后的虚无状态和攻速继续攻击。"
+    "play": "用幽冥一击进场，虚无期间追着目标普攻。优先升护手专属强化，单条 3／4 级后虚无持续 6.5／7 秒，攻速和移速各加 125／150。"
   },
   "item_dark_carnival_relic_gleaming_hammer": {
     "title": "留锤治疗",
@@ -481,7 +481,7 @@
   },
   "item_dark_carnival_relic_sunward_armor": {
     "title": "承伤反击",
-    "play": "正面接住攻击，用受击触发的挥击和熠熠生辉触发的撞击反打。"
+    "play": "优先把反击几率升到 3 级，前两级没有加成。基础 17%，单条 3／4 级后为 27%／37%。用受击触发的挥击和熠熠生辉触发的撞击反打。"
   },
   "item_dark_carnival_relic_bloated_bilesac": {
     "title": "魔物死亡爆炸",
@@ -489,7 +489,7 @@
   },
   "item_dark_carnival_relic_curse_whistle": {
     "title": "尖啸治疗吸血",
-    "play": "让尖啸同时扫过队友与敌人，给队友回血并提供吸血窗口。"
+    "play": "让舒格斯尖啸同时扫过队友与敌人，治疗队友，再趁 3 秒吸血期间集火。"
   },
   "item_dark_carnival_relic_engorgers_orb": {
     "title": "击杀扩大领域",

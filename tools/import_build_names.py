@@ -43,6 +43,7 @@ def glossary(checkout):
                      for a in entry["abilities"] if a.get("description")}
               for hero, entry in source["heroes"].items()}
     skills["mars"]["热血竞技场"] = "召唤竞技场围住普通敌人。队长能穿墙，仍受矛伤，不会被击退"
+    skills["ursa"]["怒意狂击"] = "持续攻击同一目标可叠加额外伤害，技能 1 至 4 级的上限分别为 5/6/7/8 层"
     save(ASSETS / "build-names.json", {"gear": gear, "skills": skills,
          "notes": {"item_" + k: v for k, v in GEAR_NOTES.items()}})
 

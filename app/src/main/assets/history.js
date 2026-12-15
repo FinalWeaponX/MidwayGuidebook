@@ -2,6 +2,14 @@
 
 // Local calendar days are UTC+8. Each revision opens its own public diff.
 const eventHistory = [
+    {build: 7034, day: 15, sha: "515b8c96e5fa643afa442ce969f49e7e892f7a8e",
+     title: tr("等待玩家阶段与本地化调整","Waiting for players and localization"), notes: [
+        [tr("说明","Tooltips"), tr("迷乱奇境 · 开局等待","Midway of Madness · Waiting for players"),
+         tr("客户端调整了等待玩家时的计时与播报记录，并更新多语言资源。未发现新的英雄、纪念品或强化数值改动。下方 7033 收录本次平衡更新。","The client changed how it tracks waiting time and announcer lines and refreshed localization files. No additional hero, souvenir or augment values changed. See 7033 for the balance update.")]
+     ]},
+    {build: 7033, day: 15, sha: "0e2fd9c450a5dffe32bbe23662e30345263387fd",
+     title: tr("巨魔飞斧冷却调整、龙翼削弱、电台加强与首领真视","Whirling Axes cooldown, Dragon Wings nerf, Radio buff and boss True Sight"),
+     notes: changes7033.map(row=>[row.kind,row.label,row.text,row.aliases,row.report])},
     {build: 7031, day: 14, sha: "2af36a014f495112bab67369f5230f57bb971aac",
      title: tr("神射手燧发枪加强与两项社区修复反馈","Deadeye Flintlocks buff and two community-reported fixes"), notes: [
         [tr("强化","Augments"), tr("琼英碧灵 · 神射手燧发枪","Muerta · Deadeye Flintlocks"), recentChanges.muerta[1], "奶绿 Muerta Deadeye Flintlocks"],
@@ -195,9 +203,12 @@ function showHistory(info) {
                 ${report?sourceLink(tr("社区反馈","Community report"),report):""}
             </article>`).join("");
             const full=rows.length===notes.length;
-            return `<details class="event" data-build="${build}" ${patches===1||words[0]?"open":""}>
+            const expand=words[0] || (filtered ? patches===1 : build===7033);
+            const sameHero=rows.length>1 && rows.every(row=>row[1].split(" · ")[0]===rows[0][1].split(" · ")[0]);
+            const heading=full || (rows.length>1 && !sameHero) ? title : rows[0][1];
+            return `<details class="event" data-build="${build}" ${expand?"open":""}>
                 <summary><span class="event-date">${date}</span><span class="event-build">${(isEnglish ? `${build} · ${quantity(rows.length,"entries")}` : `${build} · ${rows.length} 条`)}</span>
-                <strong>${esc(full||rows.length>1?title:rows[0][1])}</strong></summary>
+                <strong>${esc(heading)}</strong></summary>
                 ${build===7013?tr("<p class=\"history-caption\">官方汇总了此前数日的改动，部分修复已提前生效。</p>","<p class=\"history-caption\">Valve’s summary covers several days. Some fixes went live earlier.</p>"):""}
                 ${entries}
                 <div class="source-links">

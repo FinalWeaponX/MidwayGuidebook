@@ -11,6 +11,7 @@ import requests
 from collections import Counter
 from player_builds import PlayerBuilds
 from replay_screen import Screening, START
+from replay_windows import PATCH_7033, PatchWindows
 try:
     from orjson import loads as read_row
 except ImportError:
@@ -19,7 +20,7 @@ from replay_dates import SINCE, resolve_starts, BALANCE_START, SECOND_START, LIV
 
 ASSETS = Path(__file__).resolve().parents[1] / "app/src/main/assets"
 PROJECT = "madonchik123/dc-build-brain"
-SNAPSHOT = "d4cde927ed7d6f0140f46ed262c53c305389a99a"
+SNAPSHOT = "1c3efa4e8071d77a4ccf718f88bc8e805b6f39b7"
 IDS_REV = "7f8cdabbcc272f13d8dd0ec505c29e906d0b9455"
 RAW = f"https://raw.githubusercontent.com/{PROJECT}"
 RELEASE = f"https://api.github.com/repos/{PROJECT}/releases/tags/dc-brain-rows"
@@ -39,9 +40,13 @@ def fetch(url):
 
 def prepare(cache):
     index = json.loads(fetch(f"{RAW}/{SNAPSHOT}/game/index.json"))
+    # Rows are published ahead of the aggregated index. Pin the extra shards
+    # by upload time and check the deduplicated total in build().
+    pin = json.loads(Path(__file__).with_name("replay-snapshot.json").read_bytes())
+    index.update(generated=pin["generated"], matches=pin["matches"])
     rows = [a for a in json.loads(fetch(RELEASE))["assets"]
             if a["name"].endswith(".jsonl.gz") and a["created_at"] <= index["generated"]]
-    if len(rows) != 351:
+    if len(rows) != pin["shards"]:
         raise ValueError("Incomplete replay release for the pinned snapshot")
 
     def shard(a):
@@ -125,7 +130,14 @@ def build(index, paths, ids, starts, undated):
     playstyles = json.loads((ASSETS / "relic-playstyles.json").read_bytes())
     community = json.loads((ASSETS / "community-builds.json").read_bytes())
     builds = PlayerBuilds(catalog, glossary, augment_ids, relic_ids, atlas, playstyles, community)
+    windows7033 = PatchWindows(catalog)
     builds.replay_builds.templates = list(templates())
+    # Retain the named guide and core gear when no new run has formed yet.
+    # This file contains no performance data or match IDs.
+    for p in json.loads(Path(__file__).with_name("patch-7033-templates.json").read_bytes()):
+        if "play" not in p:
+            p["play"] = playstyles[p["relics"][0]]["play"]
+        builds.replay_builds.templates.append(dict(p, sources=[]))
     seen, valid, matched = set(), 0, 0
     equipment_seen = set()
     tier_counts = Counter()
@@ -185,12 +197,14 @@ def build(index, paths, ids, starts, undated):
                         continue
                     older_muerta = hero == "muerta" and start_epoch < START
                     pick = first_pick(player, relic_ids)
-                    if older_muerta and pick and relic_names[pick[0]] in muerta_exclusive:
+                    if pick and (not windows7033.eligible(hero, pick[0], start_epoch) or
+                                 (older_muerta and relic_names[pick[0]] in muerta_exclusive)):
                         pick = None
                     if pick:
                         holdings.add((relic_names[pick[0]], hero))
                     for held in (player.get("final") or {}).get("relics") or []:
-                        if held.get("relic") in relic_ids and not (older_muerta and held["relic"] in muerta_exclusive):
+                        if (windows7033.eligible(hero, relic_ids.get(held.get("relic")), start_epoch)
+                                and not (older_muerta and held["relic"] in muerta_exclusive)):
                             holdings.add((held["relic"], hero))
                     if not older_muerta and hero_counts[player["hero"]] == 1:
                         builds.record(hero, row["difficulty"], winner == 2, player, pick[0] if pick else None,
@@ -199,7 +213,8 @@ def build(index, paths, ids, starts, undated):
                         continue
                     relic, start = pick
                     terms = cohorts.setdefault((hero, relic), set())
-                    terms.update(observations(player, start, scroll_ids, augment_ids))
+                    terms.update((scope, index) for scope, index in observations(player, start, scroll_ids, augment_ids)
+                                 if start_epoch >= PATCH_7033 or index not in windows7033.terms)
                 matched += bool(cohorts)
                 for relic, hero in holdings:
                     relic_heroes.setdefault(relic, Counter())[hero] += 1
@@ -224,6 +239,7 @@ def build(index, paths, ids, starts, undated):
     target.mkdir(exist_ok=True)
     guides = builds.summarize()
     meta = checks.metadata(index["generated"])
+    meta["latest"].update(windows7033.metadata())
     if checks.checked != valid + checks.excluded.total():
         raise ValueError("Mismatched screening totals")
     if guides["muerta"]["all"]["games"] != meta["heroUpdates"]["muerta"]["games"]:

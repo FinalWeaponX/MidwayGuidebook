@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from statistics import median_low
 from replay_builds import ReplayBuilds
 from replay_dates import BALANCE_START, LIVE_START
+from replay_windows import PATCH_7033, PatchWindows
 
 # Removed from the hero's regular shop. Do not recommend buying a removed
 # component independently. Antique recipes still reference those components.
@@ -57,6 +58,7 @@ class PlayerBuilds:
         self.prior_levels[augment_ids["item_dark_carnival_affix_relic_flux_repulsor_push_damage_multiplier"]] = 3
         self.mechanism_runs = defaultdict(list)
         self.replay_builds = ReplayBuilds(catalog, atlas, playstyles, community)
+        self.windows = PatchWindows(catalog)
 
     def record(self, hero, difficulty, won, player, opening, match_id, start):
         tier = min(difficulty, 5)
@@ -79,6 +81,15 @@ class PlayerBuilds:
                     if idx in thresholds and level >= thresholds[idx]:
                         active_copies[idx] += 1
         held = {self.relic_ids[x["relic"]] for x in final.get("relics") or [] if x.get("relic") in self.relic_ids}
+        # Keep other builds in this same match. Strip individual stale picks,
+        # held souvenirs and sockets before computing any joint statistics.
+        if not self.windows.eligible(hero, opening, start):
+            opening = None
+        held = {i for i in held if self.windows.eligible(hero, i, start)}
+        original_levels = levels
+        if start < PATCH_7033:
+            levels = {i:v for i,v in levels.items() if i not in self.windows.terms}
+            active_copies = Counter({i:v for i,v in active_copies.items() if i not in self.windows.terms})
         if start < LIVE_START:
             self.replay_builds.record(hero,difficulty,won,match_id,start,opening,held,gear,levels,active_copies)
             return
@@ -98,11 +109,14 @@ class PlayerBuilds:
                 for scope in (tier, "all"):
                     self.mechanism_runs[hero, scope, relic].append((won, tuple(gear), held, levels, active_copies))
         investment = Counter()
-        for idx, level in levels.items():
+        # Do not turn an old axes run into a Fervor run by removing its main skill.
+        for idx, level in original_levels.items():
             a = self.main_ability.get(idx)
             if a and a["hero"] == hero:
                 investment[a["ability"]] += level
         leaders = investment.most_common(2)
+        if start < PATCH_7033 and leaders and (hero, leaders[0][0]) in self.windows.focus:
+            return
         if not gear or not leaders or leaders[0][1] < 2 or (len(leaders) == 2 and leaders[0][1] == leaders[1][1]):
             return
         roles = Counter(FAMILY_BY_ITEM[k] for k in gear if k in FAMILY_BY_ITEM).most_common(2)

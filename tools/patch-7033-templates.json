@@ -1,0 +1,237 @@
+[
+  {
+    "id": "replay-aviators_radio",
+    "hero": "gyrocopter",
+    "branch": false,
+    "title": "导弹引导轰炸",
+    "relics": [
+      "item_dark_carnival_relic_aviators_radio"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_spell_prism"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_aviators_radio_power",
+      "item_dark_carnival_affix_gyrocopter_call_down_total_strikes",
+      "item_dark_carnival_affix_gyrocopter_call_down_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-sawed_off_barrel",
+    "hero": "sniper",
+    "branch": false,
+    "title": "锥形爆头",
+    "relics": [
+      "item_dark_carnival_relic_sawed_off_barrel"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_sawed_off_barrel_multiplier_distance",
+      "item_dark_carnival_affix_sniper_headshot_damage_knockback_distance",
+      "item_dark_carnival_affix_sniper_headshot_proc_chance"
+    ]
+  },
+  {
+    "id": "replay-dancing_dragon",
+    "hero": "lina",
+    "branch": true,
+    "title": "龙翼光击阵 · 玲珑心",
+    "relics": [
+      "item_dark_carnival_relic_dancing_dragon"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_dancing_dragon_cast_range",
+      "item_dark_carnival_affix_lina_dragon_slave_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_lina_light_strike_array_damage"
+    ]
+  },
+  {
+    "id": "replay-berserkers_kit",
+    "hero": "troll_warlord",
+    "branch": false,
+    "title": "飞斧控制",
+    "relics": [
+      "item_dark_carnival_relic_berserkers_kit"
+    ],
+    "gear": [
+      "item_spell_prism",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_berserkers_kit_rage_effect_pct",
+      "item_dark_carnival_affix_troll_warlord_whirling_axes_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_troll_warlord_whirling_axes_damage"
+    ]
+  },
+  {
+    "id": "replay-trick_hatchets",
+    "hero": "troll_warlord",
+    "branch": false,
+    "title": "切形态飞斧",
+    "relics": [
+      "item_dark_carnival_relic_trick_hatchets"
+    ],
+    "gear": [
+      "item_spell_prism",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_trick_hatchets_radius_bonus_pct_axe_count",
+      "item_dark_carnival_affix_troll_warlord_whirling_axes_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_troll_warlord_whirling_axes_damage"
+    ]
+  },
+  {
+    "id": "replay-berserkers_blood",
+    "hero": "troll_warlord",
+    "branch": false,
+    "title": "耗血飞斧灼烧",
+    "play": "耗血施法不会消除飞斧冷却。交替使用两种飞斧控制怪群，等冷却时普攻叠灼烧，靠力量提供的回复周转。",
+    "relics": [
+      "item_dark_carnival_relic_berserkers_blood"
+    ],
+    "gear": [
+      "item_ristuls_devotion",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_berserkers_blood_regen",
+      "item_dark_carnival_affix_relic_berserkers_blood_burn",
+      "item_dark_carnival_affix_troll_warlord_whirling_axes_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-claddish_cutlass",
+    "hero": "kunkka",
+    "branch": false,
+    "title": "充能水刀",
+    "relics": [
+      "item_dark_carnival_relic_claddish_cutlass"
+    ],
+    "gear": [
+      "item_berserkers_sabatons",
+      "item_greater_crit"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_claddish_cutlass_speed_stacks",
+      "item_dark_carnival_affix_kunkka_tidebringer_damage_bonus_cleave_damage",
+      "item_dark_carnival_affix_kunkka_tidebringer_AbilityCooldown"
+    ]
+  },
+  {
+    "id": "replay-resonant_uchigatana",
+    "hero": "kez",
+    "branch": false,
+    "title": "回音重斩",
+    "relics": [
+      "item_dark_carnival_relic_resonant_uchigatana"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_resonant_uchigatana_width",
+      "item_dark_carnival_affix_kez_echo_slash_katana_echo_damage",
+      "item_dark_carnival_affix_kez_echo_slash_falcon_rush_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-aether_echoes",
+    "hero": "void_spirit",
+    "branch": false,
+    "title": "残阴夹击",
+    "relics": [
+      "item_dark_carnival_relic_aether_echoes"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_trident"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_aether_echoes_remnant_effectiveness_pct",
+      "item_dark_carnival_affix_void_spirit_astral_step_AbilityChargeRestoreTime_AbilityManaCost",
+      "item_dark_carnival_affix_void_spirit_aether_remnant_dc_impact_damage"
+    ]
+  },
+  {
+    "id": "replay-bear_scouts_sash",
+    "hero": "ursa",
+    "branch": false,
+    "title": "熊崽叠怒意",
+    "relics": [
+      "item_dark_carnival_relic_bear_scouts_sash"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_satanic"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_bear_scouts_sash_cub_swipes_modifier",
+      "item_dark_carnival_affix_ursa_fury_swipes_dc_max_swipe_stack",
+      "item_dark_carnival_affix_ursa_fury_swipes_dc_damage_per_stack"
+    ]
+  },
+  {
+    "id": "replay-dirty_claws",
+    "hero": "ursa",
+    "branch": false,
+    "title": "震撼叠怒意",
+    "relics": [
+      "item_dark_carnival_relic_dirty_claws"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_satanic"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_dirty_claws_stacks_applied",
+      "item_dark_carnival_affix_ursa_fury_swipes_dc_damage_per_stack",
+      "item_dark_carnival_affix_ursa_fury_swipes_dc_max_swipe_stack"
+    ]
+  },
+  {
+    "id": "replay-heavy_dice",
+    "hero": "spirit_breaker",
+    "branch": false,
+    "title": "连锁重击",
+    "relics": [
+      "item_dark_carnival_relic_heavy_dice"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_heavy_dice_chance",
+      "item_dark_carnival_affix_spirit_breaker_greater_bash_damage",
+      "item_dark_carnival_affix_spirit_breaker_greater_bash_chance_pct"
+    ]
+  },
+  {
+    "id": "replay-planeshifting_gauntlets",
+    "hero": "spirit_breaker",
+    "branch": false,
+    "title": "虚无普攻",
+    "relics": [
+      "item_dark_carnival_relic_planeshifting_gauntlets"
+    ],
+    "gear": [
+      "item_trident",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_planeshifting_gauntlets_attack_speed",
+      "item_dark_carnival_affix_spirit_breaker_nether_strike_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_spirit_breaker_nether_strike_damage"
+    ]
+  }
+]

@@ -67,7 +67,10 @@ const server=http.createServer((req,res)=>{
  await el("#about").click();
  await capture("en-history");
  assert.doesNotMatch(await el("dialog").textContent(),/[\u3400-\u9fff]|undefined/);
- assert.equal(await el(".event article").count(),73);
+ assert.equal(await el(".event article").count(),95);
+ await el("#history-search").fill("Troll 7033");assert.match(await el("#event-list").innerText(),/4.5 seconds/);assert.match(await el("#event-list").innerText(),/nonstop axes/);
+ await el("#history-search").fill("7033 Dragon Wings");
+ assert.match(await el("#event-list").innerText(),/60%\/70%/);
  await el("#history-search").fill("7031");
  assert.match(await el("#event-list").innerText(),/25%.*50%/);
  await el("#history-kind").selectOption({label:"Souvenirs & augments"});

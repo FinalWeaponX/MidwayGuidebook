@@ -117,7 +117,7 @@ function gearDetail(item) {
     const stats=item.stats.map(s=>`<li>${esc(s)}</li>`).join("");
     const next=Object.values(atlas.gear).filter(e=>e.recipes.some(r=>r.parts.includes(item.id)));
     const change = shopChange[item.id] || next.map(v=>shopChange[v.id]).find(Boolean);
-    return (change ? detailSection(tr("12 月 12 日物品池调整","Dec 12 item pool changes"),paragraphs([change])) : "")+
+    return patchDetail(item.id)+(change ? detailSection(tr("12 月 12 日物品池调整","Dec 12 item pool changes"),paragraphs([change])) : "")+
         detailSection(tr("装备效果","Item effects"),paragraphs(item.effects.length||stats?item.effects:[tr("现有资料未列出这件物品在迷乱奇境中的具体效果。","The available data does not specify this item’s effect in Midway of Madness.")])+(stats?`<ul class="gear-stats">${stats}</ul>`:""))+
         detailSection(tr("合成方法","How to build"),recipeBody(item))+
         detailSection(tr("可合成为","Builds into"),next.length?`<div class="recipe-grid">${next.map(v=>entryChip("gear",v)).join("")}</div>`:"");
@@ -128,13 +128,14 @@ function augmentDetail(item) {
     const context=[heroes.get(item.hero)?.name,item.ability,extra.source,rarityNames[extra.rarity]].filter(Boolean).join(" · ");
     const levels=(extra.levels||[]).map((v,i)=>`<li><span>${(isEnglish ? `Level ${i+1}` : `${i+1} 级`)}</span><b>${esc(v)}</b></li>`).join("");
     return paragraphs([context])+detailSection(tr("强化效果","Augment effects"),paragraphs([item.effect]))+
+        patchDetail(item.target || item.id)+
         (item.target?.endsWith("_colosseum") ? detailSection(tr("12 月 12 日更新","Dec 12 update"),paragraphs([heroChanges.mars[2]])) : "")+
         (item.target?.endsWith("_aggrons_lucky_tibia") ? detailSection(tr("12 月 12 日更新","Dec 12 update"),paragraphs([refreshChange])) : "")+
         detailSection(tr("各级数值","Values by level"),levels?`<ol class="level-list">${levels}</ol>`:"")+
         detailSection(tr("适用纪念品","Applies to"),target?entryChip("relic",target):"");
 }
 function relicDetail(item) {
-    const build = replays.heroUpdates?.[item.hero]?.build ?? 7030;
+    const build = replays.latest.relics.includes(item.id) ? replays.latest.build : replays.heroUpdates?.[item.hero]?.build ?? 7030;
     const extra=atlas.souvenirs[item.id];
     const terms=extra.augmentIds.map(id=>itemsById.get(id).item);
     const named=ids=>ids.map(id=>heroes.get(id).name).join(tr("、",", "));
@@ -154,6 +155,7 @@ function relicDetail(item) {
         return entryChip("augment",a,`${(isEnglish ? `${prefix}Bought in ${n}/${quantity(purchases.openings,"runs")}${n<lowSample?tr(" · 低样本"," · Small sample"):""}` : `${prefix}${n}/${purchases.openings} 局买入${n<lowSample?tr(" · 低样本"," · Small sample"):""}`)}`);
     }).join("");
     return detailSection(tr("纪念品效果","Souvenir effects"),paragraphs([extra.description || item.effect,extra.cooldown!=null?`${(isEnglish ? `Cooldown · ${extra.cooldown} s` : `冷却时间 · ${extra.cooldown} 秒`)}`:""]))+
+      patchDetail(item.id)+
       (item.id.endsWith("_colosseum") ? detailSection(tr("12 月 12 日更新","Dec 12 update"),paragraphs(heroChanges.mars.slice(1))) : "")+
       (item.id.endsWith("_aggrons_lucky_tibia") ? detailSection(tr("12 月 12 日更新","Dec 12 update"),paragraphs([refreshChange])) : "")+
       (item.id.endsWith("_deadeye_flintlocks") ? detailSection(tr("12 月 14 日更新 · 7031","Dec 14 update · 7031"),paragraphs([recentChanges.muerta[1]])) : "")+

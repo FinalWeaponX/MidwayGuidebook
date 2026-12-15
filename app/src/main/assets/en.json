@@ -810,7 +810,7 @@
     "+25% Mana regen amplification",
     "+10% Spell amplification",
     "+20% Health regen and lifesteal amplification",
-    "+/25% Mana cost and mana loss reduction"
+    "25% mana cost and mana loss reduction"
    ]
   ],
   "item_keen_optic": [
@@ -1832,7 +1832,7 @@
   ],
   "item_dark_carnival_relic_admirals_cutlass": [
    "Admiral's Cutlass",
-   "Your next attack deals 35 + 150% of your Strength as bonus damage and has 150% cleave damage in a 775 long and 550 wide area. Cooldown: 13.0s"
+   "Your next attack deals 35 plus 150% of your strength as bonus damage and cleaves for 150% damage over 775 units with a width of 550. Cooldown 10 seconds."
   ],
   "item_dark_carnival_relic_aether_echoes": [
    "Aether Echoes",
@@ -1860,7 +1860,7 @@
   ],
   "item_dark_carnival_relic_aviators_radio": [
    "Aviator's Radio",
-   "Call Down can be learned at level 1. When Homing Missile hits its target, it calls in a single Call Down strike at the target's location with 30% of its damage and slow duration."
+   "Call Down can be learned at level 1. When Homing Missile hits, one Call Down strike lands at the target’s position with 60% of its usual damage and slow duration."
   ],
   "item_dark_carnival_relic_bandits_net": [
    "Bandit's Net",
@@ -2120,7 +2120,7 @@
   ],
   "item_dark_carnival_relic_heavy_dice": [
    "Heavy Dice",
-   "When Greater Bash ends, it has a chance to bash the same unit again equal to 60% of Greater Bash's chance to bash. This can chain indefinitely."
+   "Greater Bash heals you for 50% of its damage. When a bash ends, it can bash the same enemy again at 60% of your Greater Bash proc chance. This can chain indefinitely."
   ],
   "item_dark_carnival_relic_hexbloom_orchid": [
    "Hexbloom Orchid",
@@ -2236,7 +2236,7 @@
   ],
   "item_dark_carnival_relic_planeshifting_gauntlets": [
    "Planeshifting Gauntlets",
-   "Nether Strike can be learned at level 1 and gains +1 max level. After casting Nether Strike, Spirit Breaker becomes ethereal for 6s and gains 40 attack speed. He can still attack while ethereal."
+   "Nether Strike can be learned at level 1 and gains +1 max level. After casting it, Spirit Breaker becomes ethereal for 6 seconds but can still attack. He gains 75 to both attack and movement speed and a 25% boost to the chance of random effects triggering."
   ],
   "item_dark_carnival_relic_pocket_mirror": [
    "Pocket Mirror",
@@ -2328,7 +2328,7 @@
   ],
   "item_dark_carnival_relic_sawed_off_barrel": [
    "Sawed-off Barrel",
-   "Headshot can be cast to fire Sniper's attack at every enemy in a 600 range cone in front of him. Each enemy hit takes a guaranteed Headshot with 10x slow and 50% of that multiplier as knockback. Cooldown: 10s. Mana cost: 50."
+   "Cast Headshot to attack every enemy in a 600-unit cone. Each hit guarantees a Headshot with 2× Headshot damage and 10× slow. The knockback multiplier is 50% of the slow multiplier. Costs 40 mana. Cooldown 8 seconds."
   ],
   "item_dark_carnival_relic_scattering_prism": [
    "Scattering Prism",
@@ -2516,7 +2516,7 @@
   ],
   "item_dark_carnival_relic_wild_raptors": [
    "Slom Whistle",
-   "Gain 2 Raptors that orbit around you and dive bomb nearby enemies for 5 + 60% of your Strength as damage, rooting them for 0.8s."
+   "Summons 2 raptors that circle you. They dive at nearby enemies, dealing 5 plus 75% of your strength as damage and rooting them for 0.8 seconds."
   ],
   "item_dark_carnival_relic_wingmans_badge": [
    "Wingman's Badge",
@@ -2536,7 +2536,7 @@
   ],
   "item_dark_carnival_relic_curse_whistle": [
    "Curse Whistle",
-   "Allies hit by Shriek are healed for Shriek's damage and gain 40% physical and magical lifesteal for 3s. Bex has the lifesteal buff while Shriek is active."
+   "Shriek of Shuggoth heals allies it hits for its damage value and gives them 40% physical and magical lifesteal for 3 seconds. Bex also gains lifesteal while the shriek is active."
   ],
   "item_dark_carnival_relic_engorgers_orb": [
    "Engorger's Orb",
@@ -3883,18 +3883,6 @@
    "",
    []
   ],
-  "item_dark_carnival_affix_kez_echo_slash_katana_strikes": [
-   "Echo Slash · Attacks",
-   "Attacks 0/0/1/2.",
-   [
-    "Attacks 0",
-    "Attacks 0",
-    "Attacks 1",
-    "Attacks 2"
-   ],
-   "",
-   []
-  ],
   "item_dark_carnival_affix_kez_echo_slash_katana_echo_damage": [
    "Echo Slash · Attack damage",
    "Attack damage 10%/15%/20%/25%.",
@@ -4053,12 +4041,12 @@
   ],
   "item_dark_carnival_affix_kez_shodo_sai_sai_proc_vuln_chance": [
    "Shodo Sai · Critical chance",
-   "Critical chance 3%/4%/5%/6%.",
+   "Critical chance 3%/5%/7%/9%.",
    [
     "Critical chance 3%",
-    "Critical chance 4%",
     "Critical chance 5%",
-    "Critical chance 6%"
+    "Critical chance 7%",
+    "Critical chance 9%"
    ],
    "",
    []
@@ -5985,12 +5973,12 @@
   ],
   "item_dark_carnival_affix_troll_warlord_whirling_axes_AbilityCooldown_AbilityManaCost": [
    "Whirling Axes (Ranged) / Whirling Axes (Melee) · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%. Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Melee and ranged axes each have a 9-second cooldown, or 4.5 seconds with Scepter. This augment applies to both forms. Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%, Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%, Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%, Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%, Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 8%, mana cost reduction 4%",
+    "Cooldown reduction 12%, mana cost reduction 6%",
+    "Cooldown reduction 16%, mana cost reduction 8%",
+    "Cooldown reduction 20%, mana cost reduction 10%"
    ],
    "",
    []
@@ -6153,12 +6141,12 @@
   ],
   "item_dark_carnival_affix_kunkka_admirals_rum_ghostship_absorb_AbilityCooldown": [
    "Admiral's Rum · Damage delayed, Cooldown",
-   "Damage delayed 6%/9%/12%/15%. Cooldown reduction 8%/12%/16%/20%.",
+   "Damage delayed 3%/5%/7%/9%. Cooldown reduction 8%/12%/16%/20%.",
    [
-    "Damage delayed 6%, Cooldown reduction 8%",
-    "Damage delayed 9%, Cooldown reduction 12%",
-    "Damage delayed 12%, Cooldown reduction 16%",
-    "Damage delayed 15%, Cooldown reduction 20%"
+    "Damage delayed 3%, cooldown reduction 8%",
+    "Damage delayed 5%, cooldown reduction 12%",
+    "Damage delayed 7%, cooldown reduction 16%",
+    "Damage delayed 9%, cooldown reduction 20%"
    ],
    "",
    []
@@ -10068,18 +10056,19 @@
    ]
   ],
   "item_dark_carnival_affix_relic_admirals_cutlass_damage_cleave": [
-   "Admiral's Cutlass · Bonus damage, Cleave damage",
-   "Bonus damage 0/0/35/70. Cleave damage 0%/0%/75%/150%.",
+   "Admiral's Cutlass · Bonus damage, Cleave damage, Cooldown reduction",
+   "Bonus damage 0/0/35/70. Cleave damage 0%/0%/75%/150%. Cooldown reduction 0%/0%/10%/20%.",
    [
-    "Bonus damage 0, Cleave damage 0%",
-    "Bonus damage 0, Cleave damage 0%",
-    "Bonus damage 35, Cleave damage 75%",
-    "Bonus damage 70, Cleave damage 150%"
+    "Bonus damage 0, Cleave damage 0%, Cooldown reduction 0%",
+    "Bonus damage 0, Cleave damage 0%, Cooldown reduction 0%",
+    "Bonus damage 35, Cleave damage 75%, Cooldown reduction 10%",
+    "Bonus damage 70, Cleave damage 150%, Cooldown reduction 20%"
    ],
    "",
    [
     "Bonus damage",
-    "Cleave damage"
+    "Cleave damage",
+    "Cooldown reduction"
    ]
   ],
   "item_dark_carnival_affix_relic_admirals_cutlass_cleave_size": [
@@ -10112,18 +10101,18 @@
    ]
   ],
   "item_dark_carnival_affix_relic_wild_raptors_dive": [
-   "Slom Whistle · Dive damage, Dive damage from strength",
-   "Dive damage 0/0/10/10. Dive damage from strength 0%/0%/30%/60%.",
+   "Slom Whistle · Dive damage, Damage from strength",
+   "Dive damage 0/0/10/20. Damage from strength 0%/0%/50%/75%.",
    [
-    "Dive damage 0, Dive damage from strength 0%",
-    "Dive damage 0, Dive damage from strength 0%",
-    "Dive damage 10, Dive damage from strength 30%",
-    "Dive damage 10, Dive damage from strength 60%"
+    "Dive damage 5, Damage from strength 75%",
+    "Dive damage 5, Damage from strength 75%",
+    "Dive damage 15, Damage from strength 125%",
+    "Dive damage 25, Damage from strength 150%"
    ],
    "",
    [
     "Dive damage",
-    "Dive damage from strength"
+    "Damage from strength"
    ]
   ],
   "item_dark_carnival_affix_relic_holy_persuasion_health": [
@@ -10651,18 +10640,19 @@
    ]
   ],
   "item_dark_carnival_affix_relic_claddish_cutlass_speed_stacks": [
-   "Claddish Cutlass · Speed and damage per stack, Max stacks",
-   "Speed and damage per stack 0%/0%/2%/3%. Max stacks 0/0/5/10.",
+   "Claddish Cutlass · Speed and damage per stack, Max stacks, Tidebringer charges",
+   "Speed and damage per stack 0%/0%/2%/3%. Max stacks 0/0/5/10. Tidebringer charges 0/0/1/2.",
    [
-    "Speed and damage per stack 0%, Max stacks 0",
-    "Speed and damage per stack 0%, Max stacks 0",
-    "Speed and damage per stack 2%, Max stacks 5",
-    "Speed and damage per stack 3%, Max stacks 10"
+    "Speed and damage per stack 4%, Max stacks 10, Tidebringer charges 2",
+    "Speed and damage per stack 4%, Max stacks 10, Tidebringer charges 2",
+    "Speed and damage per stack 6%, Max stacks 15, Tidebringer charges 3",
+    "Speed and damage per stack 7%, Max stacks 20, Tidebringer charges 4"
    ],
    "",
    [
     "Speed and damage per stack",
-    "Max stacks"
+    "Max stacks",
+    "Tidebringer charges"
    ]
   ],
   "item_dark_carnival_affix_relic_tiny_boat_factor": [
@@ -10843,17 +10833,17 @@
    ]
   ],
   "item_dark_carnival_affix_relic_aviators_radio_power": [
-   "Aviator's Radio · Call down power",
-   "Call down power 0%/0%/20%/30%.",
+   "Aviator's Radio · Call Down power",
+   "Call Down power 0%/0%/30%/40%.",
    [
-    "Call down power 0%",
-    "Call down power 0%",
-    "Call down power 20%",
-    "Call down power 30%"
+    "Call Down power 60%",
+    "Call Down power 60%",
+    "Call Down power 90%",
+    "Call Down power 100%"
    ],
    "",
    [
-    "Call down power"
+    "Call Down power"
    ]
   ],
   "item_dark_carnival_affix_relic_berserkers_blood_burn": [
@@ -11369,12 +11359,12 @@
   ],
   "item_dark_carnival_affix_relic_dancing_dragon_cast_range": [
    "Dragon Wings · Cast range bonus, Light Strike Array radius and damage",
-   "Cast range bonus 0/0/250/500. Light Strike Array radius and damage 0%/0%/25%/50%.",
+   "Cast range bonus 0/0/250/500. Light Strike Array radius and damage 0%/0%/10%/20%.",
    [
     "Cast range bonus 100, Light Strike Array radius and damage 50%",
     "Cast range bonus 100, Light Strike Array radius and damage 50%",
-    "Cast range bonus 350, Light Strike Array radius and damage 75%",
-    "Cast range bonus 600, Light Strike Array radius and damage 100%"
+    "Cast range bonus 350, Light Strike Array radius and damage 60%",
+    "Cast range bonus 600, Light Strike Array radius and damage 70%"
    ],
    "",
    [
@@ -11484,17 +11474,19 @@
    ]
   ],
   "item_dark_carnival_affix_relic_resonant_uchigatana_width": [
-   "Resonant Uchigatana · Width bonus",
-   "Width bonus 0/0/5/10.",
+   "Resonant Uchigatana · Width bonus, Extra strikes, Strike interval reduction",
+   "Width bonus 0/0/5/10. Extra strikes 0/0/1/2. Strike interval reduction 0%/0%/10%/20%.",
    [
-    "Width bonus 0",
-    "Width bonus 0",
-    "Width bonus 5",
-    "Width bonus 10"
+    "Width bonus 0, Extra strikes 0, Strike interval reduction 0%",
+    "Width bonus 0, Extra strikes 0, Strike interval reduction 0%",
+    "Width bonus 5, Extra strikes 1, Strike interval reduction 10%",
+    "Width bonus 10, Extra strikes 2, Strike interval reduction 20%"
    ],
    "",
    [
-    "Width bonus"
+    "Width bonus",
+    "Extra strikes",
+    "Strike interval reduction"
    ]
   ],
   "item_dark_carnival_affix_relic_revenant_charm_base_attack_time": [
@@ -11627,17 +11619,18 @@
    ]
   ],
   "item_dark_carnival_affix_relic_sawed_off_barrel_multiplier_distance": [
-   "Sawed-off Barrel · Slow multiplier, Range",
-   "Slow multiplier 0/0/4/6. Range 0/0/150/225.",
+   "Sawed-off Barrel · Slow multiplier, Headshot damage multiplier, Range",
+   "Slow multiplier 0/0/4/6. Headshot damage multiplier 0/0/0.25/0.5. Range 0/0/150/225.",
    [
-    "Slow multiplier 0, Range 0",
-    "Slow multiplier 0, Range 0",
-    "Slow multiplier 4, Range 150",
-    "Slow multiplier 6, Range 225"
+    "Slow multiplier 10, Headshot damage multiplier 2, Range 600",
+    "Slow multiplier 10, Headshot damage multiplier 2, Range 600",
+    "Slow multiplier 14, Headshot damage multiplier 2.25, Range 750",
+    "Slow multiplier 16, Headshot damage multiplier 2.5, Range 825"
    ],
    "",
    [
     "Slow multiplier",
+    "Headshot damage multiplier",
     "Range"
    ]
   ],
@@ -12482,31 +12475,34 @@
    ]
   ],
   "item_dark_carnival_affix_relic_heavy_dice_chance": [
-   "Heavy Dice · Rebash bash chance",
-   "Rebash bash chance 0%/0%/15%/20%.",
+   "Heavy Dice · Rebash chance relative to Greater Bash, Bash lifesteal",
+   "Rebash chance relative to Greater Bash 0%/0%/15%/20%. Bash lifesteal 0%/0%/10%/20%.",
    [
-    "Rebash bash chance 0%",
-    "Rebash bash chance 0%",
-    "Rebash bash chance 15%",
-    "Rebash bash chance 20%"
+    "Rebash chance relative to Greater Bash 60%, Bash lifesteal 50%",
+    "Rebash chance relative to Greater Bash 60%, Bash lifesteal 50%",
+    "Rebash chance relative to Greater Bash 75%, Bash lifesteal 60%",
+    "Rebash chance relative to Greater Bash 80%, Bash lifesteal 70%"
    ],
    "",
    [
-    "Rebash bash chance"
+    "Rebash chance relative to Greater Bash",
+    "Bash lifesteal"
    ]
   ],
   "item_dark_carnival_affix_relic_planeshifting_gauntlets_attack_speed": [
-   "Planeshifting Gauntlets · Attack speed",
-   "Attack speed 0/0/30/40.",
+   "Planeshifting Gauntlets · Ethereal duration, Attack speed, Movement speed",
+   "Ethereal duration 0 s/0 s/0.5 s/1 s. Attack speed 0/0/50/75. Movement speed 0/0/50/75.",
    [
-    "Attack speed 0",
-    "Attack speed 0",
-    "Attack speed 30",
-    "Attack speed 40"
+    "Ethereal duration 6 s, Attack speed 75, Movement speed 75",
+    "Ethereal duration 6 s, Attack speed 75, Movement speed 75",
+    "Ethereal duration 6.5 s, Attack speed 125, Movement speed 125",
+    "Ethereal duration 7 s, Attack speed 150, Movement speed 150"
    ],
    "",
    [
-    "Attack speed"
+    "Ethereal duration",
+    "Attack speed",
+    "Movement speed"
    ]
   ],
   "item_dark_carnival_affix_relic_rampage_paws_interval": [
@@ -13045,12 +13041,12 @@
   ],
   "item_dark_carnival_affix_relic_sunward_armor_counter_chance": [
    "Sunward Armor · Counter chance",
-   "Counter chance 4%/8%/12%/16%.",
+   "Counter chance 0%/0%/10%/20%.",
    [
-    "Counter chance 4%",
-    "Counter chance 8%",
-    "Counter chance 12%",
-    "Counter chance 16%"
+    "Counter chance 17%",
+    "Counter chance 17%",
+    "Counter chance 27%",
+    "Counter chance 37%"
    ],
    "",
    [
@@ -13507,7 +13503,7 @@
   ],
   "导弹引导轰炸": [
    "Missile-guided bombardment",
-   "Hit a cluster with Homing Missile and land the follow-up Call Down on the same area."
+   "Aim Homing Missile at the center of the pack to trigger a Call Down strike. Prioritize the Radio augment. Its damage and slow duration start at 60% and reach 90% or 100% with one level 3 or 4 augment. Then reduce Homing Missile’s cooldown."
   ],
   "高射火路": [
    "Flak fire trails",
@@ -13547,7 +13543,7 @@
   ],
   "锥形爆头": [
    "Headshot cone",
-   "Reposition before casting Headshot to catch as many enemies as possible in the cone ahead."
+   "Cast Headshot into a tightly packed group for 40 mana on an 8-second cooldown. Prioritize the Barrel augment. A single level 3 or 4 copy takes Headshot damage from 2× to 2.25× or 2.5× and extends the cone to 750 or 825 units."
   ],
   "暗杀成长": [
    "Scaling Assassinate",
@@ -13591,7 +13587,7 @@
   ],
   "龙翼连环光击阵": [
    "Dragon Wings stun chain",
-   "Fire Dragon Slave along the length of a pack. It triggers Light Strike Array every 250 units. Dragon Wings grants 100 cast range. One level 3 augment brings the total bonus to 350, level 4 to 600. Radius and damage rise from 50% to 75% and 100% respectively. Use alt-cast to ride Dragon Slave when you need to reposition."
+   "Aim Dragon Slave along a line of enemies. It triggers Light Strike Array every 250 units. Raise the Dragon Wings augment to level 3 first. Cast range increases by 100 at base, 350 with one level 3 augment or 600 at level 4. Array radius and damage are 50%, 60% and 70% of normal respectively. Use alt-cast to ride the dragon."
   ],
   "炽魂普攻灼烧": [
    "Fiery Soul attacks",
@@ -13619,7 +13615,7 @@
   ],
   "飞斧控制": [
    "Whirling Axes control",
-   "Pick the melee or ranged stance for the control you need, then cast Whirling Axes to apply Berserker’s Rage effects."
+   "Both casts have a cooldown. Use ranged axes to maim and melee axes to ensnare. Stagger them to cover gaps in control. Each takes 9 seconds, or 4.5 with Scepter."
   ],
   "战斗专注续时": [
    "Extended Battle Trance",
@@ -13631,7 +13627,7 @@
   ],
   "切形态飞斧": [
    "Stance-switch axes",
-   "Alternate between melee and ranged stances. Attack immediately after each switch to trigger the matching axes."
+   "Trick Hatchets has its own 3-second cooldown. Wait for it, then switch forms and attack. Both active casts take 9 seconds each, or 4.5 with Scepter. Switching cannot sustain endless casts."
   ],
   "战斗饥渴群疗": [
    "Battle Hunger team healing",
@@ -13655,7 +13651,7 @@
   ],
   "充能水刀": [
    "Tidebringer charges",
-   "Aim the cleave through the pack to stack speed and damage with each enemy hit. Use the next swing to keep it going."
+   "Level the Cutlass augment first. Tidebringer starts with 2 charges. One level 3 or 4 augment raises that to 3 or 4 charges. Cleave through a full line to build speed and damage, then save a charge for the next pack."
   ],
   "标记跑洪流": [
    "X Marks the Torrent",
@@ -13723,7 +13719,7 @@
   ],
   "回音重斩": [
    "Two-way Echo Slash",
-   "Line up enemies in front of you and behind you so both Echo Slash and its backward echo connect."
+   "Raise the Uchigatana augment to level 3 first. The separate extra-strikes augment no longer drops. One level 3 or 4 augment adds 1 or 2 strikes and shortens the interval by 10% or 20%. Line up enemies in front and behind you to land both slashes."
   ],
   "渡鸦标记回转": [
    "Raven’s Veil resets",
@@ -13915,7 +13911,7 @@
   ],
   "连锁重击": [
    "Chain bashes",
-   "Build around Greater Bash proc chance so a bash can trigger repeatedly on the same target."
+   "Raise Greater Bash chance, then stack the Dice augment. Bashes heal you for 50% of damage dealt, or 60% or 70% with one level 3 or 4 augment. The chance to bash again scales with your Greater Bash proc chance."
   ],
   "移动残像": [
    "Bulldoze trails",
@@ -13923,7 +13919,7 @@
   ],
   "虚无普攻": [
    "Ethereal attacks",
-   "Open with Nether Strike and keep attacking through the ethereal phase with the extra attack speed."
+   "Open with Nether Strike and keep attacking during the ethereal window. Prioritize the Gauntlets augment. One level 3 or 4 copy extends the window to 6.5 or 7 seconds and grants 125 or 150 to both attack speed and movement speed."
   ],
   "留锤治疗": [
    "Healing hammer",
@@ -13939,7 +13935,7 @@
   ],
   "承伤反击": [
    "Counter swings",
-   "Take attacks head-on to trigger retaliatory swings and turn Luminosity procs into smashes."
+   "Take counter chance to level 3 first. The first two levels grant no bonus. The base chance is 17%, rising to 27% or 37% with one level 3 or 4 augment. Use the swings from incoming hits and smashes from Luminosity to counterattack."
   ],
   "魔物死亡爆炸": [
    "Exploding Horrors",
@@ -13947,7 +13943,7 @@
   ],
   "尖啸治疗吸血": [
    "Shriek healing and lifesteal",
-   "Catch both allies and enemies with Shriek of Shuggoth to heal allies and give them a window of lifesteal."
+   "Aim Shriek of Shuggoth through allies and enemies to heal your team, then focus fire during the 3-second lifesteal window."
   ],
   "击杀扩大领域": [
    "Growing Howling Mass",
@@ -14031,7 +14027,7 @@
   ],
   "龙翼远程光击阵": [
    "Long-range Dragon Wings",
-   "Stack the Dragon Wings augment that increases both cast range and Light Strike Array potency. Fire Dragon Slave down a line of enemies to trigger an array every 250 units. Add radius for spread-out packs and Light Strike Array damage for bosses."
+   "With one level 3 or 4 augment, Light Strike Array radius and damage reach 60% or 70%. Stack the Dragon Wings augment that increases both cast range and Light Strike Array potency. Fire Dragon Slave down a line of enemies to trigger an array every 250 units. Add radius for spread-out packs and Light Strike Array damage for bosses."
   ],
   "弹射爆栗普攻": [
    "Bouncing Acorn attacks",
@@ -14047,11 +14043,11 @@
   ],
   "怒意叠层打首领": [
    "Fury Swipes boss damage",
-   "Keep attacking one target. Raise the Fury Swipes stack cap first, then damage per attack. Satanic sustains you in melee. Add critical strikes later."
+   "Fury Swipes now stacks up to 8 times at max level. Keep attacking one target. Raise the Fury Swipes stack cap first, then damage per attack. Satanic sustains you in melee. Add critical strikes later."
   ],
   "神杖双形态飞斧": [
    "Scepter axes in both forms",
-   "Use melee Whirling Axes up close and switch to ranged axes as you pull back. Build around Aghanim’s Scepter and axe cooldown, then add axe damage."
+   "The old zero-cooldown loop no longer works. Ranged and melee axes each have a 9-second cooldown. Scepter now halves it to 4.5 seconds. Prioritize cooldown and mana cost, then damage. Open with the ranged slow, cast melee axes up close and attack between casts."
   ],
   "霹雳铁手多目标连射": [
    "Multi-target Shredder volleys",
@@ -14079,7 +14075,7 @@
   ],
   "受击反击暴击": [
    "Counterattack crits",
-   "Incoming attacks trigger Starbreaker swings, and empowered Luminosity attacks become smashes. Prioritize counterattack chance, then critical damage. Use Satanic for melee sustain."
+   "Counter chance only improves at level 3, reaching 27% or 37% with one level 3 or 4 copy. Incoming attacks trigger Starbreaker swings, and empowered Luminosity attacks become smashes. Prioritize counterattack chance, then critical damage. Use Satanic for melee sustain."
   ],
   "属性光球绕身": [
    "Attribute-based orbiting spirits",
@@ -14203,7 +14199,7 @@
   ],
   "龙翼光击阵 · 玲珑心": [
    "Dragon Wings and Octarine",
-   "Aim Dragon Slave down the pack. Every 250 units it travels triggers Light Strike Array. Dragon Wings gives 100 extra cast range. One level 3 augment brings the total bonus to 350 and level 4 brings it to 600. Array radius and damage go from 50% of the original ability to 75% and 100% respectively. Enable alt-cast to ride the dragon when you need to move."
+   "Aim Dragon Slave along a line of enemies. It triggers Light Strike Array every 250 units. Raise the Dragon Wings augment to level 3 first. Cast range increases by 100 at base, 350 with one level 3 augment or 600 at level 4. Array radius and damage are 50%, 60% and 70% of normal respectively. Use alt-cast to ride the dragon."
   ],
   "刷新神灭斩": [
    "Laguna Blade resets",
@@ -14215,7 +14211,7 @@
   ],
   "耗血飞斧灼烧": [
    "Health-cost axes and burn",
-   "Spells cost health. Rely on regeneration from Strength, control the pack with Whirling Axes and keep attacking the boss to stack burns."
+   "Spending health does not remove the axes’ cooldown. Alternate casts to control the pack and attack between casts to build burn stacks. Sustain with strength-based regeneration."
   ],
   "反击螺旋 · 神杖": [
    "Scepter Counter Helix",
@@ -14594,7 +14590,7 @@
    "Spirit Form": "Ezalor gains cast range and more movement speed from Bright Speed. A separate spirit casts Illuminate, which can heal allies"
   },
   "ursa": {
-   "Fury Swipes": "Repeated attacks on the same enemy add damage, up to 6 stacks",
+   "Fury Swipes": "Repeated hits on the same target add damage, up to 5/6/7/8 stacks at ability levels 1–4.",
    "Enrage": "Ursa flies into a frenzy, gaining damage reduction and status resistance",
    "Overpower": "Ursa gains a burst of attack speed for his next few attacks and resistance to slows"
   },

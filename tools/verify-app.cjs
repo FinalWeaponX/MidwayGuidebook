@@ -14,19 +14,25 @@ const fs=require("fs"), path=require("path"), http=require("http"), assert=requi
  await el('#hero-search').fill('');
  await el('#about').click();
  const dlg=el('dialog'), search=el('#history-search');
- assert.equal(await el('#event-list .event').count(),18);
- assert.equal(await el('.event article').count(),73);
+ assert.equal(await el('#event-list .event').count(),20);
+ assert.equal(await el('.event article').count(),95);
  assert.equal(await el('.event[open]').count(),1);
- assert.match(await dlg.innerText(),/25%.*50%/);
+ assert.match(await dlg.innerText(),/60%／70%/);
+ assert.match(await dlg.innerText(),/3500/);
+ await search.fill('共鸣打刀 7033');assert.match(await dlg.innerText(),/停止掉落/);
+ await search.fill('巨魔 0CD');assert.match(await dlg.innerText(),/固定减 5 秒/);assert.match(await dlg.innerText(),/4.5 秒/);assert.match(await dlg.innerText(),/社区玩家反馈/);
+ assert.equal(await el('.event a[href*="1yl4ar6"]').count(),1);
+ await search.fill('7034');assert.match(await dlg.innerText(),/开局等待/);
+ await search.fill('7031');assert.match(await dlg.innerText(),/25%.*50%/);
  assert.match(await dlg.innerText(),/社区反馈已修复/);
  await search.fill('卡尔');assert.match(await dlg.innerText(),/祈求者/);
  await search.fill('大根');assert.match(await dlg.innerText(),/达贡之神力/);
  await search.fill('奶绿 7031');assert.equal(await el('.event article').count(),1);
  await search.fill('7030');assert.match(await dlg.innerText(),/激怒/);
  assert.match(await dlg.innerText(),/尖牙怪/);await search.fill('');
- assert.equal(await el('.event a[href^="https://github.com/SteamTracking/"]').count(),18);
+ assert.equal(await el('.event a[href^="https://github.com/SteamTracking/"]').count(),20);
  const screenshot=async name=>page.screenshot({path:path.join(require('os').tmpdir(),'midway-'+name+'.png')});
- await search.fill('');await screenshot('1120-history');
+ await search.fill('');await screenshot('1130-history');
  for(const [s,pattern] of [['马尔斯',/55\/50\/45/],['龙翼',/250／500/],['船轮',/单条 3 级共 4 秒/],['飞机 僚机',/最多生成 4 架/],['7001',/20 位英雄/],['尖牙怪',/35%/],['12月8日',/窥命石/],['琼英碧灵',/神射手燧发枪/]]){
    await search.fill(s);assert.match(await el('#event-list').innerText(),pattern);
  }
@@ -35,7 +41,7 @@ const fs=require("fs"), path=require("path"), http=require("http"), assert=requi
  await search.fill('');await el('#history-kind').selectOption("修复");
  assert.ok(await el('.event article').count()>4);
  await search.fill('不存在的词条');await el('#reset-history').click();
- assert.equal(await el('.event article').count(),73);
+ assert.equal(await el('.event article').count(),95);
  await el('[aria-controls="record-info"]').click();
  for(const n of [r.windowMatches,r.validMatches,r.tierCounts[5],r.refresh.postGames,r.refresh.postHigh]){
    assert.ok((await dlg.innerText()).includes(n.toLocaleString('en-US')));
@@ -44,7 +50,7 @@ const fs=require("fs"), path=require("path"), http=require("http"), assert=requi
  assert.ok((await dlg.innerText()).includes(`纳入 ${mu.games} 局，其中难度 5 及以上 ${mu.high} 局`));
  assert.match(await dlg.innerText(),/其他 30 位英雄与共享纪念品 · 7030/);
  assert.match(await el('#record-info').textContent(),/100,000.+10,000/);
- await screenshot('1120-data');assert.match(await dlg.innerText(),/琼英碧灵 · 7031/);
+ await screenshot('1130-data');assert.match(await dlg.innerText(),/琼英碧灵 · 7031/);
  await page.setViewportSize({width:320,height:640});await page.evaluate(()=>document.documentElement.style.fontSize='20px');
  for(const id of ['record-info','events']){
    await el('[aria-controls="'+id+'"]').click();
@@ -60,13 +66,14 @@ const fs=require("fs"), path=require("path"), http=require("http"), assert=requi
  if(ix===4){
  const patch=await el('.patch-note').count();
  assert.ok((await el('.guide-hero').innerText()).includes(h.id==='muerta'?'7031':'7030'));
- if (h.id!=='muerta') assert.ok((await el('.guide-hero').innerText()).includes('其中 7031 后 '+(r.refresh.postByHero[h.id][ix+1]||0)+' 局'));
+ const freshCount=r.latest.byHero[h.id]?.[ix+1]||0;
+ assert.ok((await el('.guide-hero').innerText()).includes(freshCount?'7033 起 '+freshCount+' 局':'7033 后暂无录像'));
  if (h.id==='muerta') {
    assert.match(await el('.patch-note').innerText(),/25%.*50%/);
    assert.ok((await el('.guide-hero').innerText()).includes('本档 '+r.heroUpdates.muerta.high+' 局'));
    await screenshot('1120-muerta');
  }
- assert.equal(patch,Number(['muerta','mars','oracle','venomancer','windrunner','arc_warden','bex','gyrocopter','ursa','troll_warlord','dawnbreaker'].includes(h.id)));
+ assert.equal(patch,Number(['muerta','mars','oracle','venomancer','windrunner','arc_warden','bex','gyrocopter','ursa','troll_warlord','dawnbreaker','largo','sniper','kunkka','kez','lina','spirit_breaker','void_spirit'].includes(h.id)));
  if (h.id==='mars'){await el('.patch-note summary').click();assert.match(await el('.patch-note').innerText(),/不会被击退/);await el('.patch-note summary').click();}
  }
 
@@ -85,7 +92,7 @@ const fs=require("fs"), path=require("path"), http=require("http"), assert=requi
  if(data?.n){assert.ok(body.includes(data.n+' 局成型 · '+data.wins+' 局通关'));assert.equal(c.warn,Number(data.n<30));assert.ok(body.includes('#'+data.sample.match));assert.ok(body.includes('先叠这条'));assert.ok(c.detail.some(x=>x.startsWith('relic:')),h.id+rule.id+ix);if(data.order)assert.ok(body.includes('再补'+atlas.gear[data.order.second].name));}
  else assert.ok(body.includes('本难度暂无完整搭配录像'));
  for(const [name,url] of rule.sources)assert.ok(c.source.includes(url));
- assert.equal(jump.filter(id=>id===rule.id).length,Number(!!data?.n));assert.equal(c.shown,!!data?.n)
+ assert.equal(jump.filter(id=>id===rule.id).length,Number(!!data?.n));assert.equal(c.shown,!!data?.n || !!(data?.sinceBuild && !profile.builds.all.community[rule.id]?.n))
  }
  const actual=await page.locator('.mechanism-card').evaluateAll(nodes=>nodes.map(n=>({id:n.id.slice(6),terms:[...n.querySelectorAll('.core-terms [data-detail]')].map(b=>b.dataset.detail.slice(8)),text:n.innerText,broken:[...n.querySelectorAll('img')].filter(x=>x.complete&&!x.naturalWidth).length})));
  for(const a of actual){
@@ -95,9 +102,16 @@ const fs=require("fs"), path=require("path"), http=require("http"), assert=requi
  }
  await page.evaluate(()=>appBack());
  }
- for(const [hero,slug,pattern] of [['kunkka','captains_wheel',/5秒（\+2秒）/],['gyrocopter','wingmans_badge',/4架（\+2架）/],['lina','dancing_dragon',/100%（\+50 个百分点）/]]){
+ for(const [hero,slug,pattern] of [['kunkka','captains_wheel',/5秒（\+2秒）/],['gyrocopter','wingmans_badge',/4架（\+2架）/],['lina','dancing_dragon',/70%（\+20 个百分点）/]]){
  await el('[data-hero="'+hero+'"]').first().click();await el('#guide-tier').selectOption('puppet_king');const id='item_dark_carnival_relic_'+slug,card=el('#route-'+id); await el('[data-route="'+id+'"]').click(); assert.match(await card.innerText(),pattern);assert.ok((await card.innerText()).includes('核心装备'));await card.locator('.core-term .entry-chip').first().click();await el('.level-list li').first().waitFor();assert.equal(await el('.level-list li').count(),4);await page.evaluate(()=>appBack());
  await card.locator('header .entry-chip').click();assert.match(await el('dialog').innerText(),/纪念品效果/);await page.evaluate(()=>appBack());await page.evaluate(()=>appBack())}
+ for(const [h,id] of Object.entries(r.latest.removed)){
+   await el('[data-hero='+h+']').first().click();await el('.guide-extra').click();assert.equal(await el('[data-souvenir="'+id+'"]').count(),0);
+   await page.evaluate(()=>appBack());await page.evaluate(()=>appBack());
+ }
+ await el('[data-hero=troll_warlord]').first().click();
+ const axes=el('#route-player-6d61ce4');assert.match(await axes.innerText(),/7033/);assert.match(await axes.innerText(),/4.5 秒/);assert.match(await axes.innerText(),/冷却/);
+ await el('.patch-note summary').click();await screenshot('1130-troll');await page.evaluate(()=>appBack());
  await el('[data-hero=largo]').first().click(); await el('#guide-tier').selectOption('puppet_king');
  const newer=el('.player-card[id^="route-replay-"]').first(), sid=(await newer.getAttribute("id")).slice(6);
  await el('.route-jumps [data-route="'+sid+'"]').first().click();await page.waitForTimeout(350);
@@ -116,6 +130,6 @@ const fs=require("fs"), path=require("path"), http=require("http"), assert=requi
  assert.doesNotMatch(await c.innerText(),/加盾墙|盾墙数量/);assert.ok(await c.locator('a:visible').count()>=1);await page.screenshot({path:require('os').tmpdir()+'/midway-builds-1100-mars.png'});
  await page.evaluate(()=>appBack());
  await el('[data-hero=lina]').first().click();await el('.guide-extra').click();await el('[data-souvenir="item_dark_carnival_relic_dancing_dragon"]').click();await el('#item-search').fill('龙翼');assert.match(await el('#options').innerText(),/光击阵/);
- await el('#atlas-open').click();await el('[data-book=augment]').click();assert.equal(await el('#book-grid button').count(),847);await el('#book-group').selectOption('纪念品强化');assert.equal(await el('#book-grid button').count(),238);while(await page.evaluate(()=>appBack())){}
+ await el('#atlas-open').click();await el('[data-book=augment]').click();assert.equal(await el('#book-grid button').count(),846);await el('#book-group').selectOption('纪念品强化');assert.equal(await el('#book-grid button').count(),238);while(await page.evaluate(()=>appBack())){}
  await page.setViewportSize({width:320,height:640});await page.evaluate(()=>document.documentElement.style.fontSize='20px');await el('[data-hero=kunkka]').first().click();await el('.mechanism-card').first().waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);console.log('PASS 31 heroes × 5 difficulties:',cards,'mechanism cards;',links,'linked core terms. Three focal routes, nested details, cohort counts, small screen and catalogue verified.');
  }finally{await b.close();server.close()}})().catch(e=>{console.error(e);process.exit(1)});

@@ -119,7 +119,8 @@ function normalizeDraft() {
     if (!Object.prototype.hasOwnProperty.call(stages,d.stage)) d.stage = "early";
     const cohorts = ratings[diff.tier] || {};
     const eligible = item => !item.hero || item.hero === currentHero.id;
-    openingRows = ranked(catalog.souvenirs.filter(item=>inRelicPool(item,currentHero.id) || cohorts[souvenirKeys.get(item.id)])
+    openingRows = ranked(catalog.souvenirs.filter(item=>replays.latest.removed[currentHero.id]!==item.id &&
+        (inRelicPool(item,currentHero.id) || cohorts[souvenirKeys.get(item.id)]))
         .map(item=>measured(item,cohorts[souvenirKeys.get(item.id)]?.opening)));
     if (!openingRows.some(row=>row.item.id===d.souvenir)) d.souvenir="";
     activeProfile = d.souvenir ? cohorts[souvenirKeys.get(d.souvenir)] || {} : null;
@@ -153,12 +154,25 @@ async function openHero(id) {
 function heroBuild() {
     return replays.heroUpdates?.[currentHero.id]?.build ?? 7030;
 }
+function replayPeriod(tier) {
+    const n=replays.latest.byHero[currentHero.id]?.[tier] || 0;
+    return n ? tr(`含 7033 起 ${n} 局${n<lowSample?"（低样本）":""}`,`Includes ${quantity(n,"runs")} since 7033${n<lowSample?" (small sample)":""}`)
+        : tr("7033 后暂无录像","No runs since 7033");
+}
+function scopeForPick(item) {
+    const patch=replays.latest;
+    const relic=item.target || (item.kind ? draft().souvenir : item.id);
+    return patch.relics.includes(relic) || patch.terms.includes(augmentKeys.get(item.id)) ? patch.build : heroBuild();
+}
+function sampleScope(row) {
+    return scopeForPick(row.item)===replays.latest.build ? tr("7033 起 · ","Since 7033 · ") : "";
+}
 function heroStrip() {
     const d = draft();
     const diff = difficultyOptions.find(x=>x.id===d.difficulty);
     const selected = state.page !== "opening" && souvenirsById.get(d.souvenir)?.item;
     return `<div class="hero-strip"><img src="art/${esc(currentHero.id)}.webp" alt="">
-        <div class="identity"><strong>${esc(currentHero.name)}</strong><span class="quiet">${esc(diff.label)} · ${heroBuild()}</span>
+        <div class="identity"><strong>${esc(currentHero.name)}</strong><span class="quiet">${esc(diff.label)} · ${selected ? tr(`${scopeForPick(selected)} 起`,`Since ${scopeForPick(selected)}`) : tr("按纪念品分期","By souvenir")}</span>
         ${selected ? `<span class="held">${(isEnglish ? `First pick · ${esc(selected.name)}` : `首件 · ${esc(selected.name)}`)}</span>` : ""}</div>
         <button class="settings" data-action="settings">${(isEnglish ? `Difficulty` : `切换难度`)}</button></div>`;
 }
@@ -171,7 +185,7 @@ function sampleLabel(row) {
 }
 function percentage(row) { return row.n ? (100*row.rate).toFixed(1) + "%" : "—"; }
 function sampleText(row) { return row.n ? `${(isEnglish ? `${quantity(row.n,"runs")} · ${quantity(row.wins,"wins")}` : `${row.n} 局 · ${row.wins} 局通关`)}` : tr("0 局","0 runs"); }
-function statsLine(row) { return `<span class="why">${sampleText(row)}${sampleLabel(row)}</span>`; }
+function statsLine(row) { return `<span class="why">${sampleScope(row)}${sampleText(row)}${sampleLabel(row)}</span>`; }
 function buildCard(route, position) {
     const core = route.equipment.map((id,i)=>entryChip("gear",atlas.gear[id],route.ordered ? (i?tr("再补","Then build"):tr("先出","Build first")) : buildNames.notes[id] || tr("核心搭配","Core pairing"))).join("");
     const optional = route.optional.map(([id,n])=>entryChip("gear",atlas.gear[id],`${(isEnglish ? `${n}/${quantity(route.n,"runs")}${n<lowSample?tr(" · 低样本"," · Small sample"):""}` : `${n}/${route.n} 局搭配${n<lowSample?tr(" · 低样本"," · Small sample"):""}`)}`)).join("");
@@ -227,7 +241,7 @@ function coreTerm(affix, observation) {
         : observation ? `${(isEnglish ? `Used in ${quantity(observation.n,"runs")} · Typically ${quantity(observation.copies,"copies")}, highest level ${observation.level}${observation.n<lowSample?tr(" · 低样本"," · Small sample"):""}` : `${observation.n} 局镶入 · 常见 ${observation.copies} 条，最高一条通常 ${observation.level} 级${observation.n<lowSample?tr(" · 低样本"," · Small sample"):""}`)}` : tr("本难度暂无生效镶孔记录","No active sockets at this difficulty");
     return `<div class="core-term">${entryChip("augment",affix)}${effects}<small>${esc(observed)}</small></div>`;
 }
-function mechanismCard({item,plan,stats}, variants=[]) {
+function mechanismCard({item,plan,stats}, variants=[], references=[]) {
     const n=stats?.n || 0;
     const ids=atlas.souvenirs[item.id].augmentIds;
     const terms=ids.map(id=>({item:itemsById.get(id).item, seen:stats?.terms[augmentKeys.get(id)]}))
@@ -235,7 +249,8 @@ function mechanismCard({item,plan,stats}, variants=[]) {
     const gear=(rows=[])=>rows.map(([id,count])=>entryChip("gear",atlas.gear[id],`${(isEnglish ? `${count}/${quantity(n,"runs")}` : `${count}/${n} 局搭配`)}`)).join("");
     const other=(stats?.companions || []).map(([i,count])=>entryChip("relic",souvenirsById.get(replays.souvenirIds[i]).item,`${(isEnglish ? `Held together in ${count}/${quantity(n,"runs")}` : `${count}/${n} 局同持`)}`)).join("");
     const support=(stats?.support || []).map(([i,count])=>entryChip("augment",itemsById.get(replays.augmentIds[i]).item,`${(isEnglish ? `Used together in ${count}/${quantity(n,"runs")}` : `${count}/${n} 局同带`)}`)).join("");
-    const equipment=gear(stats?.core);
+    const equipment=gear(stats?.core) || [...new Set(references.flatMap(p=>p.gear))]
+        .map(id=>entryChip("gear",atlas.gear[id],tr("参考搭配 · 待验证","Suggested · Awaiting data"))).join("");
     const optional=gear(stats?.optional);
     const loadout=[[tr("核心装备","Core items"),equipment],[tr("可选装备","Optional items"),optional],[tr("搭配纪念品","Paired souvenirs"),other],[tr("辅助技能词条","Supporting augments"),support]]
         .filter(([,html])=>html).map(([label,html])=>`<div><dt>${label}</dt><dd>${html}</dd></div>`).join("");
@@ -248,7 +263,7 @@ function mechanismCard({item,plan,stats}, variants=[]) {
       ${variants.length?`<div class="variant-links"><span>${(isEnglish ? `Item builds` : `玩家出装`)}</span>${variants.map(p=>`<button data-route="${esc(p.id)}">${esc(p.gear.map(id=>atlas.gear[id].name).join(tr("＋"," + ")))} ↑</button>`).join("")}</div>`:""}
       <section class="core-terms"><h3>${(isEnglish ? `Prioritize these augments` : `优先拿的专属强化`)}</h3>${terms.map(v=>coreTerm(v.item,v.seen)).join("")}</section>
       ${loadout?`<dl class="loadout">${loadout}</dl>`:""}
-      <p class="build-stats">${esc(statsText)}${n?sampleLabel({n}):""}</p></article>`;
+      <p class="build-stats">${tr(`${scopeForPick(item)} 起 · `,`Since ${scopeForPick(item)} · `)}${esc(statsText)}${n?sampleLabel({n}):""}</p></article>`;
 }
 function sourceLink(label, url) {
     return `<a class="source-link" href="${esc(url)}">${esc(label)} ↗</a>`;
@@ -283,6 +298,7 @@ function equipmentPlan(plan, stats) {
 }
 function communityCard(plan, stats, all) {
     const n = stats?.n || 0;
+    const since = stats?.sinceBuild || heroBuild();
     const reference = communityGear[plan.hero];
     const optional = stats?.optional || [];
     const sources = plan.sources.map(([name,url])=>sourceLink(name,url));
@@ -318,7 +334,7 @@ function communityCard(plan, stats, all) {
     const gearText=equipmentPlan(plan,stats);
     const example = plan.example;
     const day = example && new Date(example.start*1000).toLocaleDateString(tr("zh-CN","en-GB"),{timeZone:"Asia/Kuala_Lumpur",month:"numeric",day:"numeric"});
-    let observation = n ? `${(isEnglish ? `Since ${heroBuild()} · ${quantity(n,"builds")} · ${quantity(stats.wins,"wins")} (${(100*stats.wins/n).toFixed(1)}%)` : `${heroBuild()} 更新后 ${n} 局成型 · ${stats.wins} 局通关（${(100*stats.wins/n).toFixed(1)}%）`)}` : tr("本难度暂无完整搭配录像","No complete build at this difficulty");
+    let observation = n ? `${(isEnglish ? `Since ${since} · ${quantity(n,"builds")} · ${quantity(stats.wins,"wins")} (${(100*stats.wins/n).toFixed(1)}%)` : `${since} 更新后 ${n} 局成型 · ${stats.wins} 局通关（${(100*stats.wins/n).toFixed(1)}%）`)}` : tr(`${since} 起本难度暂无完整搭配录像`,`No complete build since ${since} at this difficulty`);
     if (!n && stats?.mechanic) observation += `${(isEnglish ? `. In ${quantity(stats.mechanic,"runs")}, players had the core souvenir and preferred augment` : `。有 ${stats.mechanic} 局拿到核心纪念品并镶入首选词条`)}`;
     if (!n && all?.n) observation += `${(isEnglish ? `. Complete builds at other difficulties in this period · ${all.n}` : `。同期其他难度有 ${all.n} 局完整搭配`)}`;
     return `<article class="build-card player-card" id="route-${esc(plan.id)}">
@@ -335,9 +351,9 @@ function communityCard(plan, stats, all) {
         ${periodComparison(stats)}
         ${replayExample(stats?.sample)}
         ${Object.keys(stats?.timings||{}).length?`<p>${(isEnglish ? `Item timings use the median round of first appearance in a main slot. ${esc(gearIds.filter(id=>stats.timings[id]).map(id=>atlas.gear[id].name+tr("有 "," in ")+stats.timings[id].n+tr(" 局记录"," runs")).join(tr("，",", ")))}.` : `成装轮次按主装备格首次出现取中位数。${esc(gearIds.filter(id=>stats.timings[id]).map(id=>atlas.gear[id].name+tr("有 "," in ")+stats.timings[id].n+tr(" 局记录"," runs")).join(tr("，",", ")))}。`)}</p>`:""}
-        <p>${(isEnglish ? `A complete build requires the same player to finish with the listed core items and souvenirs and an active preferred augment in a main slot. Other upgrades and optional items can vary. Recommendations use only DC Build Brain runs started after the update to ${heroBuild()}.` : `成型要求同一玩家终局同时持有所列核心装备、核心纪念品，且在主装备格镶入生效的首选词条。「再补」和可选装备可灵活调整。推荐统计只用 ${heroBuild()} 更新后的 DC Build Brain 录像。`)}</p>
-        ${plan.historical?tr("<p>这套搭配从 12 月 11 日以来的录像中筛出。新版独立样本还未达到发现新构筑的标准。</p>","<p>This pairing appears in replays from Dec 11 onward. It has yet to meet the discovery threshold using the latest build alone.</p>"):""}
-        ${example?`<p>${(isEnglish ? `Earlier report · Started ${esc(day)} · Difficulty ${example.difficulty} · #${esc(example.match)}. This example is separate from the statistics.` : `历史战报 · ${esc(day)}开局 · 难度 ${example.difficulty} · #${esc(example.match)}。单场战报单独展示。`)}</p>`:""}
+        <p>${(isEnglish ? `A complete build requires the same player to finish with the listed core items and souvenirs and an active preferred augment in a main slot. Other upgrades and optional items can vary. Recommendations use only DC Build Brain runs started after the update to ${since}.` : `成型要求同一玩家终局同时持有所列核心装备、核心纪念品，且在主装备格镶入生效的首选词条。「再补」和可选装备可灵活调整。推荐统计只用 ${since} 更新后的 DC Build Brain 录像。`)}</p>
+        ${plan.historical && !stats?.sinceBuild?tr("<p>这套搭配从 12 月 11 日以来的录像中筛出。新版独立样本还未达到发现新构筑的标准。</p>","<p>This pairing appears in replays from Dec 11 onward. It has yet to meet the discovery threshold using the latest build alone.</p>"):""}
+        ${example && !stats?.sinceBuild?`<p>${(isEnglish ? `Earlier report · Started ${esc(day)} · Difficulty ${example.difficulty} · #${esc(example.match)}. This example is separate from the statistics.` : `历史战报 · ${esc(day)}开局 · 难度 ${example.difficulty} · #${esc(example.match)}。单场战报单独展示。`)}</p>`:""}
         ${referenceApplies?`<p>${(isEnglish ? `StatsDota also lists ${esc([...gearIds,...optional.map(([id])=>id)].filter(id=>reference.gear.includes(id)).map(id=>atlas.gear[id].name).join(tr("、",", ")))} among this hero’s common items in a different sample.` : `StatsDota 的英雄常见成装也包括${esc([...gearIds,...optional.map(([id])=>id)].filter(id=>reference.gear.includes(id)).map(id=>atlas.gear[id].name).join(tr("、",", ")))}，统计范围与本构筑不同。`)}</p>`:""}
         <div class="source-links">${sources.join("")}</div></details></article>`;
 }
@@ -356,7 +372,8 @@ function guide() {
     const all=plan=>buckets.all?.community?.[plan.id];
     const witnessed=plan=>!!all(plan)?.n;
     const featured=players.filter(witnessed).sort((a,b)=>(tally(b)?.n||0)-(tally(a)?.n||0) || (all(b)?.n||0)-(all(a)?.n||0));
-    const leads=players.filter(p=>!witnessed(p));
+    const refreshed=players.filter(p=>!witnessed(p) && all(p)?.sinceBuild);
+    const leads=players.filter(p=>!witnessed(p) && !all(p)?.sinceBuild);
     const playerCard=plan=>communityCard(plan,tally(plan),all(plan));
     const current=featured.filter(p=>tally(p)?.n).sort((a,b)=>Number(!!tally(b).wins)-Number(!!tally(a).wins));
     const other=featured.filter(p=>!tally(p)?.n);
@@ -365,11 +382,8 @@ function guide() {
         const highlight=m=>Number(m.item.id.endsWith("_deadeye_flintlocks"));
         mechanisms.sort((a,b)=>highlight(b)-highlight(a));
     }
-    const fresh = replays.refresh.postByHero[currentHero.id]?.[diff.tier] || 0;
     const tierCount = local?.games || 0;
-    const scope = currentHero.id==="muerta"
-        ? tr(`7031 更新后本档 ${tierCount} 局`, `${quantity(tierCount,"runs")} at this difficulty since 7031`)
-        : tr(`7030 起本档 ${tierCount} 局，其中 7031 后 ${fresh} 局`, `${quantity(tierCount,"runs")} since 7030, including ${fresh} since 7031`);
+    const scope = tr(`${heroBuild()} 起本档 ${tierCount} 局 · `, `${quantity(tierCount,"runs")} since ${heroBuild()} · `)+replayPeriod(diff.tier);
     const bounceOrder = local?.community?.["replay-deadeye_flintlocks"]?.order;
     const bounceGear = bounceOrder
         ? tr(`本档有 ${bounceOrder.n} 局可判断出装顺序，其中 ${bounceOrder.before} 局先出${atlas.gear[bounceOrder.first].name}，再补${atlas.gear[bounceOrder.second].name}。`,
@@ -377,7 +391,8 @@ function guide() {
         : tr("核心装备可选怪蛇之息和代达罗斯之殇。","Consider Hydra’s Breath and Daedalus for your core items.");
     const pending = currentHero.id==="muerta" && !current.length;
     const smallSample = currentHero.id==="muerta" && (local?.games||0)<lowSample;
-    const overview=mechanisms.map(m=>mechanismCard(m,current.filter(p=>p.relics.includes(m.item.id)))).join("");
+    const overview=mechanisms.map(m=>mechanismCard(m,current.filter(p=>p.relics.includes(m.item.id)),
+        refreshed.filter(p=>p.relics.includes(m.item.id)))).join("");
     const note = fallback ? `<p class="guide-notice">${(isEnglish ? `${esc(diff.label)} has ${quantity(local?.games || 0,"runs")} for ${esc(currentHero.name)}, with too few completed builds. The following routes use all difficulties from the same period.` : `${esc(diff.label)}有 ${local?.games || 0} 局${esc(currentHero.name)}录像，成型记录不足。以下流派取自同期全部难度。`)}</p>` : "";
     const choices = difficultyOptions.map(x=>`<option value="${esc(x.id)}" ${x.id===diff.id?"selected":""}>${esc(x.label)}</option>`).join("");
     setPage(`<div class="guide-nav">${backButton(tr("换英雄","Heroes"),"home")}<select id="guide-tier" aria-label="${(isEnglish ? `Build difficulty` : `流派难度`)}">${choices}</select></div>
@@ -391,6 +406,9 @@ function guide() {
       `}
       <button class="guide-extra" data-action="opening">${(isEnglish ? `First picks and augment comparison` : `查看首件榜与强化比较`)} <span aria-hidden="true">→</span></button>
       ${current.map(playerCard).join("")}
+      ${refreshed.length?`<div class="guide-section"><h2>${tr("改版玩法","Revised builds")}</h2><span>${tr("7033 起重新统计","Reset at 7033")}</span></div>
+      <p class="guide-notice">${tr("保留核心搭配供参考。新版还没有成型记录，旧版通关率已移除。","Use these core pairings as a starting point. We have removed pre-patch rates and are waiting for complete runs.")}</p>
+      ${refreshed.map(playerCard).join("")}`:""}
       <div class="guide-section"><h2>${(isEnglish ? `Souvenir builds` : `纪念品玩法`)}</h2><span>${(isEnglish ? `Effects by level` : `查看专属词条各级效果`)}</span></div>
       <nav class="route-jumps" aria-label="${(isEnglish ? `Jump to a souvenir build` : `直达纪念品玩法`)}">${jumps(mechanisms.map(m=>({id:m.item.id,title:m.plan.title})))}</nav>
       ${overview}
@@ -402,6 +420,7 @@ function opening() {
     state.page = "opening"; save();
     setPage(`${backButton(tr("出装指南","Build guide"),"guide")}${title(tr("首件纪念品优先级","First souvenir rankings"))}${heroStrip()}
         <p class="prompt">${(isEnglish ? `Ranked by clear rate after each opening pick. Tap your souvenir to see which augments to take next.` : `按开局实拿后的通关表现排序。点你这局拿到的纪念品，查看后续强化。`)}</p>
+        <p class="entry-note">${tr("改动过的纪念品从 7033 重新统计，其他沿用原有样本并持续累加。","Changed souvenirs start at 7033. Other picks keep their earlier runs and add new ones.")}</p>
         ${findInput("souvenir-search",tr("搜索纪念品名称或效果","Search souvenirs or effects"),souvenirQuery)}
         <div class="priority-list" id="souvenirs"></div>`);
     paintOpening();
@@ -488,7 +507,7 @@ function results() {
           <div class="meta-row"><span class="rank-label">${(isEnglish ? `${label} · Option ${selected.indexOf(row.item.id)+1}` : `${label} · 候选 ${selected.indexOf(row.item.id)+1}`)}</span>
           <span class="score">${(isEnglish ? `Clear rate` : `通关率`)} <b>${percentage(row)}</b></span></div>
           <div class="rank-head">${icon(row.item)}<strong class="rank-name">${esc(row.item.name)}</strong></div>
-          <p>${sampleText(row)}${sampleLabel(row)}</p><p class="effect">${esc(row.item.effect)}</p></li>`;
+          <p>${sampleScope(row)}${sampleText(row)}${sampleLabel(row)}</p><p class="effect">${esc(row.item.effect)}</p></li>`;
     }).join("");
     setPage(`${title(tr("本轮强化推荐","Augment picks this round"))}${heroStrip()}<p class="prompt">${stages[draft().stage]} · ${scopeNote()}</p>
        <ol class="rank-list">${cards}</ol><p class="notes">${rankingNote()}</p>`,
@@ -526,14 +545,17 @@ function about() {
     const fmt=n=>n.toLocaleString(tr("zh-CN","en-GB"));
     const flagged=(stats.rejected.invoker||0)+(stats.rejected.economy||0);
     const held=stats.checked-replays.validMatches-flagged;
-    const info=`<h3>${tr("实战数据 · 迷乱宝典 1.12.1","Replay data · MidwayGuidebook 1.12.1")}</h3>
+    const latest=replays.latest;
+    const info=`<h3>${tr("实战数据 · 迷乱宝典 1.13.0","Replay data · MidwayGuidebook 1.13.0")}</h3>
       <p>${tr(`31 位英雄已更新。录像库更新于 ${esc(snapshot)}，最后一局开局于 ${esc(localTime(replays.lastStart))}。`,`All 31 heroes updated. Snapshot from ${esc(snapshot)}. The latest run started at ${esc(localTime(replays.lastStart))}.`)}</p>
+      <h3>${tr("12 月 15 日 · 7033 与 7034","Dec 15 · Builds 7033 and 7034")}</h3>
+      <p>${tr(`7033 平衡更新从 ${esc(localTime(latest.start))} 起计，收录 ${fmt(latest.games)} 局，其中难度 5 及以上 ${fmt(latest.high)} 局。图鉴与玩法按 7034 客户端修订。受影响的 ${latest.relics.length} 件纪念品、飞斧等相关流派及强化从 7033 重新统计。未改动的项目保留原有样本，追加新录像。`,`Since the 7033 balance update at ${esc(localTime(latest.start))}, we have ${quantity(latest.games,"runs")}, including ${fmt(latest.high)} at difficulty 5+. Guides use the 7034 client. The ${latest.relics.length} affected souvenirs, related builds such as Whirling Axes, and affected augments start at 7033. Other entries keep accumulating runs.`)}</p>
       <h3>${tr("7031 更新后 · 全部英雄","All heroes since 7031")}</h3>
       <p>${tr(`从 ${esc(localTime(mu.start))} 起，筛查 ${fmt(stats.postChecked)} 局，纳入 ${fmt(stats.postGames)} 局，其中难度 5 及以上 ${fmt(stats.postHigh)} 局。同局有多位英雄时只计一次。`,`Of ${fmt(stats.postChecked)} runs starting from ${esc(localTime(mu.start))}, ${fmt(stats.postGames)} qualified, including ${fmt(stats.postHigh)} at difficulty 5+. Each run counts once across all heroes.`)}</p>
       <h3>${tr("琼英碧灵 · 7031","Muerta · 7031")}</h3>
       <p>${tr(`神射手燧发枪加强后，琼英碧灵的构筑、首件、强化和专属纪念品只用 7031 以来的录像。纳入 ${mu.games} 局，其中难度 5 及以上 ${mu.high} 局。`,`Following the Deadeye Flintlocks buff, Muerta’s builds, first picks, augments and exclusive souvenirs use only replays since 7031. We kept ${mu.games}, including ${mu.high} at difficulty 5+.`)}</p>
-      <h3>${tr("其他 30 位英雄与共享纪念品 · 7030 起","Other 30 heroes and shared souvenirs · 7030 onward")}</h3>
-      <p>${tr(`7030 起共纳入 ${windowN("current")} 局，含难度 5 及以上 ${fmt(replays.tierCounts[5])} 局。已包含上面的 7031 对局。各英雄页单列本档 7031 后的场次。`,`The ${windowN("current")} runs since 7030 include ${fmt(replays.tierCounts[5])} at difficulty 5+. These totals already include the 7031 runs above. Each hero page shows how many were played since 7031 at the selected difficulty.`)}</p>
+      <h3>${tr("其他 30 位英雄与共享纪念品 · 7030 起，改动项除外","Other 30 heroes and shared souvenirs · 7030 onward, except changed entries")}</h3>
+      <p>${tr(`7030 起共纳入 ${windowN("current")} 局，含难度 5 及以上 ${fmt(replays.tierCounts[5])} 局。已包含上面的 7031 对局。各英雄页标明本档 7033 后的场次。`,`The ${windowN("current")} runs since 7030 include ${fmt(replays.tierCounts[5])} at difficulty 5+. These totals already include the 7031 runs above. Each hero page shows how many were played since 7033 at the selected difficulty.`)}</p>
       <details><summary>${tr("异常筛查与核验","Outlier checks and verification")}</summary>
         <p>${tr(`7030 起逐局检查 ${fmt(stats.checked)} 局的回合和结算记录，另核对 ${stats.raw} 份原始录像。排除属性或经济离群值 ${flagged} 局，另有 ${held} 局存疑，未计入统计。`,`We screened round and final records for ${fmt(stats.checked)} runs since 7030 and checked ${stats.raw} original demos. We excluded ${flagged} stat or economy outliers and set aside ${held} unresolved runs.`)}</p>
         <p>${tr("任一玩家金币或净资产达到 100,000，或原始录像中祈求者生命或魔法上限达到 10,000，整局排除。回合摘要不含生命和魔法上限。带元素球等级词条的同件装备在主装备栏和背包间连续切换至少 4 次，或达贡之神力消失后重现至少 2 次，缺少原始录像核验时暂不计入。正常升级魔鬼意志不触发此规则。筛查可能漏掉回合内的异常，不能据此判定玩家违规。","We exclude a run if any player reaches 100,000 gold or net worth, or if a demo shows Invoker reaching 10,000 max health or mana. Round summaries omit health and mana caps. Without a demo we set aside runs showing four or more main-slot/backpack switches of the same orb-boosting item, or two reappearances of Dagon after it disappears. Upgrades to Devil’s Will do not count. These checks can miss changes within a round and cannot establish cheating.")}</p></details>
@@ -544,8 +566,8 @@ function about() {
       <h3>${(isEnglish ? `How we count` : `统计方式`)}</h3>
       <p>${(isEnglish ? `Difficulties 1–4 are separate. For 5 and above, the clear rate uses pooled wins and runs.` : `难度 1 至 4 单独统计。难度 5 及以上按合并后的胜场和场次计算通关率。`)}</p>
       <p>${(isEnglish ? `Souvenir builds are ordered by completed runs at the selected difficulty. The same player must finish with the core souvenir and an active matching augment in one of six main slots. Copy counts and highest levels are medians. Items, companion souvenirs and clear rates come from the same set of runs. One run can qualify for several builds.` : `纪念品流派按所选难度的成型局数展示。成型指同一玩家在结算时同时持有核心纪念品，且六个主装备格至少镶有一条已生效的对应强化。次数按有效镶孔计，常见条数及最高等级取这些玩家的中位数。每个流派的装备、搭配纪念品和通关率取自同一组成型局。一局可同时满足多个流派。`)}</p>
-      <p>${(isEnglish ? `Souvenir and augment values follow Dota 2 client build 7031. Other pairings are grouped by primary ability and item choices.` : `纪念品和强化按 Dota 2 客户端 7031 配置整理。更多技能与装备搭配按主修技能和出装归类。`)}</p>
-      <p>${(isEnglish ? `Player builds come from individual replays and community reports. A new build needs at least five difficulty 5+ runs with the souvenir, preferred active augment and two core items together. At least three must start with that souvenir or stack that augment, and there must be a win. Older builds qualify only with matching runs since the update. Rates count all matching wins and losses in that period. StatsDota is used to cross-check common items.` : `玩家构筑来自逐局录像和 Midway of Madness 玩家战报。用新版录像发现的搭配要求难度 5 及以上至少 5 局同时持有指定纪念品、首选生效词条和两件核心成装。其中至少 3 局首拿该纪念品或重复镶入该词条，且有通关记录。旧搭配保留为检索条件，更新后能找到同一套装备和词条的对局才进入推荐。通关率覆盖同条件的全部新版胜负。StatsDota 仅核对英雄常见成装。`)}</p>
+      <p>${(isEnglish ? `Souvenir and augment values follow Dota 2 client build 7034. Other pairings are grouped by primary ability and item choices.` : `纪念品和强化按 Dota 2 客户端 7034 配置整理。更多技能与装备搭配按主修技能和出装归类。`)}</p>
+      <p>${(isEnglish ? `Player builds come from individual replays and community reports. A new build needs at least five difficulty 5+ runs with the souvenir, preferred active augment and two core items together. At least three must start with that souvenir or stack that augment, and there must be a win. Older builds qualify only with matching runs since the update. Rates include both wins and losses from the stated period. StatsDota is used to cross-check common items.` : `玩家构筑来自逐局录像和 Midway of Madness 玩家战报。用新版录像发现的搭配要求难度 5 及以上至少 5 局同时持有指定纪念品、首选生效词条和两件核心成装。其中至少 3 局首拿该纪念品或重复镶入该词条，且有通关记录。旧搭配保留为检索条件，更新后能找到同一套装备和词条的对局才进入推荐。通关率覆盖该时段内同条件的全部胜负。StatsDota 仅核对英雄常见成装。`)}</p>
       <p>${(isEnglish ? `Variants share a souvenir but use different core items. Stacking priorities reflect mechanics and active sockets. Completion rounds are medians of first appearances in main slots. A typical order requires at least five runs with known order, covering at least half of the builds, with at least 65% agreement. Otherwise we show one example or a flexible order.` : `出装分支和原玩法共用纪念品，核心装备不同。优先叠的词条根据玩法和生效镶孔推荐。成装轮次按主装备格首次出现取中位数。可判明先后的对局有至少 5 局、占成型局至少一半，且其中至少 65% 同序时显示常见顺序。其他情况标为单局参考或灵活出装。`)}</p>
       <p>${(isEnglish ? `First picks and comparisons use actual choices for the selected hero and difficulty. Each choice counts once per run. Optional items are ranked by frequency in the same completed builds.` : `首件榜和强化比较按英雄、难度与实际拿取记录统计。每个选项每局最多计一次。可选装备取自同一组成型对局的其余装备，按实际搭配局数排列。`)}</p>
       <p>${rankingNote()}</p><p>${(isEnglish ? `Chinese reference data, portraits and icons come from JOA0O’s midway-of-madness (${esc(catalog.patch)}) and the Valve assets it references. Antique recipes and effects use the project’s data, supplemented with Dota 2 item data. Encounters, tarot and three special items use letter placeholders where no icon is available. Game art belongs to its respective owners.` : `中文图鉴、英雄立绘与图标来自 JOA0O 的 midway-of-madness。素材底本 ${esc(catalog.patch)}。活动古董优先使用好友项目的配方与效果，常规装备补充自 Dota 2 中文物品表。图标来自好友项目发布包及项目引用的 Valve 图标库。奇遇与塔罗使用类别字标。三件无独立图标的活动特殊物品使用名称首字。游戏美术归原权利人所有。`)}</p>
