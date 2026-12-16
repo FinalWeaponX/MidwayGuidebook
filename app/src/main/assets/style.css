@@ -259,9 +259,29 @@ dialog pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; c
 /* Event history keeps dates and game build numbers separate from the APK version. */
 .history-dialog { background:var(--surface); width:min(95%,520px); max-height:91vh; max-height:91dvh; padding:0 18px 18px; overscroll-behavior:contain }
 .history-dialog .dialog-head { position:sticky; top:0; z-index:1; background:var(--surface); padding-top:4px; margin:0 -8px 0 0 }
-.history-nav { display:flex; gap:22px; border-bottom:1px solid var(--line); margin-bottom:14px }
+.history-nav { display:flex; justify-content:space-between; gap:8px; border-bottom:1px solid var(--line); margin-bottom:14px }
 .history-nav button { min-height:44px; font-size:.94rem; color:var(--muted); border-bottom:2px solid transparent }
 .history-nav [aria-pressed=true] { color:var(--wheat); border-color:currentColor; font-weight:650 }
+.history-nav button { flex:1; min-width:0; padding:5px 0; overflow-wrap:anywhere }
+html:lang(en) .history-nav button { font-size:.83rem; line-height:1.25 }
+.has-update:after { content:""; display:inline-block; width:7px; height:7px; margin-left:4px; background:#ff9970; vertical-align:super; border-radius:50% }
+.update-version { color:var(--wheat); font-size:1.07rem; font-weight:650; margin:14px 0 8px }
+#app-updates .update-status { font-size:.92rem; color:var(--ink) }
+.update-line { border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; min-height:50px; color:var(--ink); font-size:.92rem; padding:8px 0; text-decoration:none; width:100%; text-align:left }
+.update-line small { font-size:.82rem; color:var(--wheat); text-align:right; margin-left:10px }
+.update-line.off small { color:var(--muted) }
+.update-choice { display:flex; align-items:center; justify-content:center; text-decoration:none; text-align:center }
+.update-choice.primary { margin-bottom:14px }
+.update-other { display:flex; justify-content:space-around; flex-wrap:wrap }
+.update-other button { min-height:46px; padding:0 8px; color:var(--wheat) }
+@media(max-width:360px) {
+  dialog:has(.update-other) { padding:16px }
+  dialog:has(.update-other) .dialog-head { gap:4px }
+  dialog:has(.update-other) h2 { font-size:1.04rem }
+  .update-other button { padding:0 3px; font-size:.88rem }
+}
+#app-updates p { overflow-wrap:anywhere }
+#app-updates button:disabled { opacity:.7 }
 .history-query { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px }
 .history-query input,.history-query select { min-width:0; color:var(--ink); background:var(--night); font:inherit; font-size:.88rem; border:1px solid var(--moss); border-radius:6px; padding:0 10px; min-height:46px }
 .history-query select { margin:0; max-width:7.5em; padding:0 5px; width:auto }

@@ -23,6 +23,7 @@ import java.util.regex.Pattern;
 public final class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private WebView web;
+    private boolean notifyEnglish;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -54,6 +55,9 @@ public final class MainActivity extends Activity {
         Matcher chrome = Pattern.compile("Chrome/([0-9]+)").matcher(web.getSettings().getUserAgentString());
         final boolean legacy = !chrome.find() || Integer.parseInt(chrome.group(1)) < 86;
         web.setWebViewClient(new WebViewClient() {
+            @Override public void onPageFinished(WebView view, String url) {
+                if (url.startsWith("https://" + HOST + "/index.html")) openNotification();
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 return navigate(request.getUrl(), request.isForMainFrame(), request.hasGesture());
             }
@@ -65,6 +69,16 @@ public final class MainActivity extends Activity {
             private boolean navigate(Uri uri, boolean mainFrame, boolean gesture) {
                 String host = uri.getHost();
                 String path = uri.getPath();
+                if (mainFrame && gesture && "https".equals(uri.getScheme()) && HOST.equals(uri.getAuthority())
+                        && path != null && path.matches("/_updates/alerts-(on|off)-(zh|en)")) {
+                    notifyEnglish=path.endsWith("-en");
+                    boolean enable=path.contains("-on-");
+                    if (enable && Build.VERSION.SDK_INT>=33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS")
+                            != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                        requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 704);
+                    } else configureAlerts(enable);
+                    return true;
+                }
                 // Language changes reload only the packaged entry page.
                 if (mainFrame && "https".equals(uri.getScheme())
                         && HOST.equals(uri.getAuthority()) && "/index.html".equals(path)) {
@@ -78,7 +92,8 @@ public final class MainActivity extends Activity {
                         && "/blog/valve-pofiksili-abuzy-s-dagonami-i-invokerom-v-balagane-bezumiya-11308".equals(path);
                 if (mainFrame && gesture && "https".equals(uri.getScheme())
                         && ("midwaymadness.org".equals(host) || "statsdota.com".equals(host)
-                            || "www.reddit.com".equals(host) || "www.dota2.com".equals(host) || source || report)) {
+                            || "www.reddit.com".equals(host) || "www.dota2.com".equals(host) || source || report
+                            || Updates.isDownload(uri.toString()))) {
                     try {
                         startActivity(new Intent(Intent.ACTION_VIEW, uri));
                     } catch (ActivityNotFoundException ignored) {
@@ -90,8 +105,11 @@ public final class MainActivity extends Activity {
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 String path = uri.getPath();
-                if ("https".equals(uri.getScheme()) && HOST.equals(uri.getHost()) && path != null
+                if ("https".equals(uri.getScheme()) && HOST.equals(uri.getAuthority()) && path != null
                     && path.startsWith("/") && !path.contains("..")) {
+                    if (path.startsWith("/_updates/") && "GET".equals(request.getMethod())) {
+                        return Updates.respond(getApplicationContext(), path);
+                    }
                     try {
                         if (legacy && "/index.html".equals(path)) path = "/compat.html";
                         String type = mimeType(path);
@@ -105,6 +123,40 @@ public final class MainActivity extends Activity {
         });
         setContentView(frame);
         web.loadUrl("https://" + HOST + "/index.html");
+    }
+
+    private void configureAlerts(boolean enable) {
+        boolean on=UpdateJob.configure(this,enable,notifyEnglish);
+        if (enable && !on) Toast.makeText(this,notifyEnglish ? "Allow notifications in Android settings."
+                : "请在安卓系统设置中允许迷乱宝典发送通知。",Toast.LENGTH_LONG).show();
+        web.evaluateJavascript("window.updateAlerts && window.updateAlerts("+on+")",null);
+    }
+
+    @Override public void onRequestPermissionsResult(int code,String[] names,int[] results) {
+        super.onRequestPermissionsResult(code,names,results);
+        if (code==704) configureAlerts(true);
+    }
+
+    private void openNotification() {
+        if ("cn.midway.pocket.UPDATE".equals(getIntent().getAction())) {
+            getIntent().setAction(null);
+            web.evaluateJavascript("window.showUpdatePage && window.showUpdatePage()",null);
+        }
+    }
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        openNotification();
+    }
+    @Override protected void onResume() {
+        super.onResume();
+        UpdateJob.foreground=true;
+        UpdateJob.clear(this);
+        web.evaluateJavascript("window.checkOnReturn && window.checkOnReturn()",null);
+    }
+    @Override protected void onPause() {
+        UpdateJob.foreground=false;
+        super.onPause();
     }
 
     private static String mimeType(String path) {

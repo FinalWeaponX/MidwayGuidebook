@@ -1,10 +1,10 @@
 # 迷乱宝典 · MidwayGuidebook
 
-[English](README.md) · [下载安卓安装包](https://github.com/FinalWeaponX/MidwayGuidebook/releases/latest) · [素材与数据来源](THIRD_PARTY.md)
+[English](README.md) · [国内下载](https://gitee.com/lichenyang96/MidwayGuidebook/releases) · [GitHub 下载](https://github.com/FinalWeaponX/MidwayGuidebook/releases/latest) · [素材与数据来源](THIRD_PARTY.md)
 
 《Dota 2》迷乱奇境的离线安卓攻略。选好英雄就能看该拿什么纪念品、先叠哪个专属词条、核心装备怎么出。
 
-从 [GitHub Releases](https://github.com/FinalWeaponX/MidwayGuidebook/releases) 下载安装包，或从本源码构建 **1.14.0**。支持 Android 5.0 及以上版本，建议使用新版 Android System WebView。沿用上一版发布证书，包含 V1、V2 和 V3 签名。相同签名的旧版可直接覆盖安装。
+从 [GitHub Releases](https://github.com/FinalWeaponX/MidwayGuidebook/releases) 下载安装包，或从本源码构建 **1.15.0**。支持 Android 5.0 及以上版本，建议使用新版 Android System WebView。沿用上一版发布证书，包含 V1、V2 和 V3 签名。相同签名的旧版可直接覆盖安装。
 
 点顶栏的 **EN** 切到英文，点 **中文** 切回来。新用户首次打开跟随系统语言，非中文系统默认英文。已有存档的用户升级后保留中文。应用会记住语言、英雄、难度和已选强化。正文、图鉴与更新日志支持离线阅读，只有点开外部资料链接时才需要浏览器。游戏术语对照客户端英文原文，攻略与界面由大语言模型翻译和校对。
 
@@ -13,6 +13,12 @@
   <img src="docs/dragon-en.png" width="30%" alt="龙翼光击阵的英文攻略">
   <img src="docs/atlas-en.png" width="30%" alt="纪念品适用英雄、效果及相关词条">
 </p>
+
+## 应用更新
+
+v1.14.0 及更早版本的用户先手动覆盖安装一次。v1.15.0 默认在打开时检查 Gitee 和 GitHub，停留在前台时每 15 分钟检查一次。短时间切回宝典不会重复请求。发现正式版会弹出更新提示，选择「稍后提醒」只推迟当前版本 24 小时。下载和安装都需要你确认。
+
+在「更新日志 → 应用更新」可手动检查、关闭启动检查或单独开启后台通知。开启通知后，安卓约每 6 小时在联网时调度检查，可能因省电策略延后。两个开关都关闭后不自动检查。检查只读取公开发行信息，不上传英雄选择和存档。详见[双语发版说明](docs/release-1.15.0.md)。
 
 ## 使用方法
 
@@ -116,10 +122,10 @@ StatsDota 的英雄装备页用于交叉核对 11 位英雄的常见成装，重
 
 ```powershell
 npm ci
-.\tools\build-apk.ps1
+.\tools\build-apk.ps1 -PersonalBuild
 ```
 
-Gradle 包装器固定为 8.14。已有所需缓存时可传 `-Offline`。个人发布签名保存在当前 Windows 用户的 `%LOCALAPPDATA%\MidwayPocket\signing`，后续覆盖安装须沿用原签名。项目自带生成好的本地素材及实战统计，日常构建可直接使用。
+Gradle 包装器固定为 8.14。已有所需缓存时可传 `-Offline`。个人发布签名保存在当前 Windows 用户的 `%LOCALAPPDATA%\MidwayPocket\signing\personal`，后续覆盖安装须沿用原签名。项目自带生成好的本地素材及实战统计，日常构建可直接使用。
 
 如需从上述上游版本重新生成数据，将 DOTA_GAME_ROOT 指向该版本 Dota 2 的 game 目录，准备 Python 3.10+、requests、Pillow、PyInstaller、vdf 3.4、vpk 1.4 和 lz4。第一步是导入基础图鉴。
 

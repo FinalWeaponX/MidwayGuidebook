@@ -154,7 +154,8 @@ function showHistory(info) {
     modal.addEventListener("close",()=>modal.classList.remove("history-dialog"),{once:true});
     showDialog(tr("更新日志","Patch notes"),`<div class="history-nav">
       <button aria-pressed="true" aria-controls="events">${(isEnglish ? `Game updates` : `活动改动`)}</button>
-      <button aria-pressed="false" aria-controls="record-info">${(isEnglish ? `Data & sources` : `录像与来源`)}</button></div>
+      <button aria-pressed="false" aria-controls="record-info">${tr("录像与来源","Data & sources")}</button>
+      <button aria-pressed="false" aria-controls="app-updates">${tr("应用更新","App updates")}</button></div>
       <section id="events">
         <div class="history-query">
           <input type="search" id="history-search" aria-label="${(isEnglish ? `Search patch notes` : `搜索活动改动`)}" placeholder="${(isEnglish ? `Hero, souvenir or build` : `搜英雄、纪念品、版本号`)}" maxlength="60">
@@ -167,7 +168,9 @@ function showHistory(info) {
         <div id="event-list"></div>
         <p class="history-caption">${(isEnglish ? `Dates use Malaysia time. Community reports are labeled separately from announcements and client changes. Server-only changes may be missing. Source links require internet access.` : `日期按马来西亚时间显示。社区反馈与公告、客户端改动分开标注，未公开的服务器调整可能缺失。查看原文需要联网。`)}</p>
       </section>
-      <section id="record-info" hidden>${info}</section>`);
+      <section id="record-info" hidden>${info}</section>
+      <section id="app-updates" hidden></section>`);
+    AppUpdates.paint();
     const tabs=modal.querySelectorAll(".history-nav button");
     const query=$("#history-search"), kind=$("#history-kind");
     for (const tab of tabs) tab.onclick=()=>{

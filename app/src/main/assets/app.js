@@ -546,7 +546,7 @@ function about() {
     const flagged=(stats.rejected.invoker||0)+(stats.rejected.economy||0);
     const held=stats.checked-replays.validMatches-flagged;
     const latest=replays.latest;
-    const info=`<h3>${tr("实战数据 · 迷乱宝典 1.14.0","Replay data · MidwayGuidebook 1.14.0")}</h3>
+    const info=`<h3>${tr("实战数据","Replay data")}</h3>
       <p>${tr(`31 位英雄已更新。录像库更新于 ${esc(snapshot)}，最后一局开局于 ${esc(localTime(replays.lastStart))}。`,`All 31 heroes updated. Snapshot from ${esc(snapshot)}. The latest run started at ${esc(localTime(replays.lastStart))}.`)}</p>
       <h3>${tr("12 月 15 日 · 7033 与 7034","Dec 15 · Builds 7033 and 7034")}</h3>
       <p>${tr(`7033 平衡更新从 ${esc(localTime(latest.start))} 起计，收录 ${fmt(latest.games)} 局，其中难度 5 及以上 ${fmt(latest.high)} 局。图鉴与玩法按 7034 客户端修订。受影响的 ${latest.relics.length} 件纪念品、飞斧等相关流派及强化从 7033 重新统计。未改动的项目保留原有样本，追加新录像。`,`Since the 7033 balance update at ${esc(localTime(latest.start))}, we have ${quantity(latest.games,"runs")}, including ${fmt(latest.high)} at difficulty 5+. Guides use the 7034 client. The ${latest.relics.length} affected souvenirs, related builds such as Whirling Axes, and affected augments start at 7033. Other entries keep accumulating runs.`)}</p>
@@ -677,6 +677,7 @@ async function start() {
         souvenirsById = new Map(catalog.souvenirs.map((item,index)=>[item.id,{item,index}]));
         indexGearPools();
         await resumePage();
+        AppUpdates.start();
     } catch {
         setPage(`${title(tr("本地图鉴未能载入","Couldn’t load the offline guide"))}<button class="primary" id="retry">${(isEnglish ? `Retry` : `重新打开`)}</button>`);
         $("#retry").onclick = start;
