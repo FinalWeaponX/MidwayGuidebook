@@ -14,13 +14,13 @@ An offline Android companion for **Dota 2 · Midway of Madness**. Pick a hero to
 
 ## App updates
 
-Install this full APK manually once if you use v1.14.0 or earlier. Starting with v1.15.0, the guide checks Gitee and GitHub on launch and every 15 minutes while open. Returning within two minutes avoids a duplicate check. Snoozing a release for 24 hours still allows a prompt for a later version. You choose when to download and install.
+Install this full APK manually once if you use v1.14.0 or earlier. Starting with v1.15.0, the guide checks Gitee and GitHub on launch and every 15 minutes while open. Returning within two minutes avoids a duplicate check. Snoozing a release for 24 hours still allows a prompt for a later version. Starting with v1.16.0, Update now downloads the full APK in the app. Both languages prefer Gitee, with GitHub as a fallback for the same version. The guide checks the SHA-256 digest, package name, version and signing certificate before Android asks you to confirm installation. Android may first prompt you to allow installs from this app.
 
-Under **Updates → App updates**, check manually, disable foreground checks or turn on background notifications. Android schedules optional background checks roughly every six hours when online. Battery restrictions may delay them. Disable both switches to stop automatic checks. Checks read public release metadata without sending your picks or saves. See the [bilingual release notes](docs/release-1.15.0.md).
+Under **Updates → App updates**, check manually, disable foreground checks or turn on background notifications. Android schedules optional background checks roughly every six hours when online. Battery restrictions may delay them. Disable both switches to stop automatic checks. Checks read public release metadata without sending your picks or saves. See the [bilingual release notes](docs/release-1.16.0.md).
 
 ## Use it during a run
 
-1. Install an APK from [Releases](https://github.com/FinalWeaponX/MidwayGuidebook/releases) or build version **1.15.0** from this source. Requires Android 5.0 or later and a working system WebView. The signed APK includes v1, v2 and v3 signatures.
+1. Install an APK from [Releases](https://github.com/FinalWeaponX/MidwayGuidebook/releases) or build version **1.16.0** from this source. Requires Android 5.0 or later and a working system WebView. The signed APK includes v1, v2 and v3 signatures.
 2. Find your hero by English or Chinese name. Each hero remembers its difficulty. The default groups difficulties 5 and higher.
 3. Jump to a player build. For example, Lina’s **Long-range Dragon Wings** starts with the augment that raises both cast range and Light Strike Array potency. Tap an icon to check its effect, ranks, components or cost.
 4. Open **First picks and augment comparison** to compare opening clear rates and sample sizes. Pick the souvenir you actually got, then compare the augments offered during that part of the run.

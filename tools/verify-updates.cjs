@@ -24,7 +24,7 @@ function entry(id,version) {
     page.setDefaultTimeout(5000);
     await el("#update-more").waitFor();
     assert.match(await el("#dialog-title").innerText(), lang==="zh"?/检测到新版本，是否更新/ : /New version/);
-    assert.equal(await el(".update-choice").getAttribute("href"),data[lang==="zh"?"gitee":"github"].url);
+    assert.equal(await el(".update-choice").getAttribute("href"),"/_updates/install-gitee-"+lang);
     if(process.env.UPDATE_SCREENSHOTS)await page.screenshot({path:path.join(process.env.UPDATE_SCREENSHOTS,"prompt-"+lang+".png")});
     await el("#update-more").click();
     assert(await el("#app-updates").isVisible());
@@ -35,11 +35,11 @@ function entry(id,version) {
     version="1.16.0"; data={version,newer:true,gitee:entry("gitee",version),partial:true};
     await page.reload();
     await el("#update-more").waitFor();
-    assert.equal(await el(".update-choice").getAttribute("href"),data.gitee.url);
+    assert.equal(await el(".update-choice").getAttribute("href"),"/_updates/install-gitee-"+lang);
     await el("#update-more").click();
     data={version,newer:true,gitee:entry("gitee","1.15.1"),github:entry("github",version)};
     await el("#check-update").click();await el(".update-line.off").waitFor();
-    assert.equal(await el(".update-choice").getAttribute("href"),data.github.url);
+    assert.equal(await el(".update-choice").getAttribute("href"),"/_updates/install-github-"+lang);
     data={};await el("#check-update").click();
     await el("#check-update:enabled").waitFor();
     assert.match(await el(".update-status").innerText(),/无法检查|Couldn't check/);

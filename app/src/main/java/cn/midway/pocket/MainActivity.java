@@ -23,10 +23,12 @@ import java.util.regex.Pattern;
 public final class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private WebView web;
+    private ApkUpdate installer;
     private boolean notifyEnglish;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        installer=new ApkUpdate(this);
         int background = Color.rgb(8, 19, 15);
         getWindow().setStatusBarColor(background);
         getWindow().setNavigationBarColor(background);
@@ -69,6 +71,11 @@ public final class MainActivity extends Activity {
             private boolean navigate(Uri uri, boolean mainFrame, boolean gesture) {
                 String host = uri.getHost();
                 String path = uri.getPath();
+                if (mainFrame && gesture && "https".equals(uri.getScheme()) && HOST.equals(uri.getAuthority())
+                        && path != null && path.matches("/_updates/install-(github|gitee)-(zh|en)")) {
+                    installer.start(Updates.candidate,path.contains("-gitee-"),path.endsWith("-en"));
+                    return true;
+                }
                 if (mainFrame && gesture && "https".equals(uri.getScheme()) && HOST.equals(uri.getAuthority())
                         && path != null && path.matches("/_updates/alerts-(on|off)-(zh|en)")) {
                     notifyEnglish=path.endsWith("-en");
@@ -151,12 +158,18 @@ public final class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         UpdateJob.foreground=true;
+        installer.resume();
         UpdateJob.clear(this);
         web.evaluateJavascript("window.checkOnReturn && window.checkOnReturn()",null);
     }
     @Override protected void onPause() {
+        installer.pause();
         UpdateJob.foreground=false;
         super.onPause();
+    }
+    @Override protected void onDestroy() {
+        installer.stop();
+        super.onDestroy();
     }
 
     private static String mimeType(String path) {

@@ -39,6 +39,7 @@ final class Updates {
     private static final Pattern CODE = Pattern.compile("(?im)^versionCode[ :=]+([0-9]{1,9})\\s*$");
     private static final Pattern HASH = Pattern.compile("(?im)^SHA-256[ :=]+([a-f0-9]{64})\\s*$");
     private static final ExecutorService POOL = Executors.newFixedThreadPool(2);
+    static volatile JSONObject candidate;
 
     static boolean isDownload(String url) {
         if (PAN.equals(url)) return true;
@@ -56,6 +57,7 @@ final class Updates {
         try {
             if ("/_updates/check".equals(path)) {
                 data = check();
+                candidate = data.optBoolean("newer") ? data : null;
             } else if ("/_updates/config-zh".equals(path) || "/_updates/config-en".equals(path)) {
                 UpdateJob.prefs(context).edit().putBoolean("en",path.endsWith("-en")).apply();
                 data.put("version", BuildConfig.VERSION_NAME).put("github", GITHUB + "latest")
@@ -151,29 +153,11 @@ final class Updates {
     }
 
     private static JSONObject request(String url, boolean legacy) throws IOException, JSONException, GeneralSecurityException {
-        HttpsURLConnection con = (HttpsURLConnection) new URL(url).openConnection();
+        HttpsURLConnection con = connection(new URL(url), legacy);
         try {
-            // Only old Android releases missing USERTrust ECC need this extra root.
-            // Use the platform validator and hostname checks for this one connection.
-            if (legacy) {
-                KeyStore store=KeyStore.getInstance(KeyStore.getDefaultType());
-                store.load(null,null);
-                try (InputStream cert=Updates.class.getResourceAsStream("/usertrust-ecc.crt")) {
-                    if (cert==null) throw new IOException("Missing USERTrust ECC root");
-                    store.setCertificateEntry("usertrust-ecc",CertificateFactory.getInstance("X.509").generateCertificate(cert));
-                }
-                TrustManagerFactory tm=TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
-                tm.init(store);
-                SSLContext ssl=SSLContext.getInstance("TLS");
-                ssl.init(null,tm.getTrustManagers(),null);
-                con.setSSLSocketFactory(ssl.getSocketFactory());
-            }
-            con.setInstanceFollowRedirects(false);
             con.setConnectTimeout(3500);
             con.setReadTimeout(3500);
-            con.setUseCaches(false);
             con.setRequestProperty("Accept", "application/json");
-            con.setRequestProperty("User-Agent", "MidwayGuidebook/" + BuildConfig.VERSION_NAME);
             if (con.getResponseCode() != 200) throw new IOException();
             try (InputStream in = con.getInputStream()) {
                 ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -185,5 +169,29 @@ final class Updates {
                 return new JSONObject(out.toString("UTF-8"));
             }
         } finally { con.disconnect(); }
+    }
+
+    static HttpsURLConnection connection(URL url, boolean legacy) throws IOException, GeneralSecurityException {
+        HttpsURLConnection con = (HttpsURLConnection) url.openConnection();
+        // Old Android may lack the API or asset server's root. Keep each fallback host-specific.
+        // Use the platform validator and hostname checks for this one connection.
+        if (legacy) {
+            KeyStore store=KeyStore.getInstance(KeyStore.getDefaultType());
+            store.load(null,null);
+            String root=url.getHost().endsWith(".githubusercontent.com") ? "isrg-x1" : "usertrust-ecc";
+            try (InputStream cert=Updates.class.getResourceAsStream("/"+root+".crt")) {
+                if (cert==null) throw new IOException("Missing root: "+root);
+                store.setCertificateEntry(root,CertificateFactory.getInstance("X.509").generateCertificate(cert));
+            }
+            TrustManagerFactory tm=TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
+            tm.init(store);
+            SSLContext ssl=SSLContext.getInstance("TLS");
+            ssl.init(null,tm.getTrustManagers(),null);
+            con.setSSLSocketFactory(ssl.getSocketFactory());
+        }
+        con.setInstanceFollowRedirects(false);
+        con.setUseCaches(false);
+        con.setRequestProperty("User-Agent", "MidwayGuidebook/" + BuildConfig.VERSION_NAME);
+        return con;
     }
 }

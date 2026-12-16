@@ -5,7 +5,7 @@ const AppUpdates = (() => {
     let config, result, busy=false, last=0, pending=false, started=false, auto=true;
     let later="", until=0;
     const key="midway-updates-v1";
-    const sources=()=>isEnglish ? ["github","gitee"] : ["gitee","github"];
+    const sources=()=>["gitee","github"];
     const name=id=>id==="gitee" ? "Gitee" : "GitHub";
     function save() {
         try { localStorage.setItem(key,JSON.stringify({auto,later,until})); } catch {}
@@ -13,8 +13,9 @@ const AppUpdates = (() => {
     function best() {
         return sources().find(id=>result?.[id]?.version===result?.version && result?.[id]?.url);
     }
+    function install(id) { return "/_updates/install-"+id+"-"+tr("zh","en"); }
     function download(id) {
-        return `<a class="primary update-choice" href="${esc(result[id].url)}">${tr("立即更新","Update now")} · ${name(id)}</a>`;
+        return `<a class="primary update-choice" href="${install(id)}">${tr("立即更新","Update now")} · ${name(id)}</a>`;
     }
     function paint() {
         const found=!!result?.newer && !!best();
@@ -40,20 +41,20 @@ const AppUpdates = (() => {
             if (found && entry && entry.version!==result.version)
                 return `<div class="update-line off"><span>${name(id)} · v${esc(entry.version)}</span><small>${tr("待同步","Sync pending")}</small></div>`;
             const direct=found && entry && !busy;
-            const note=direct ? tr("下载 APK","Download APK") : tr("发行页","Releases");
-            return line(direct ? entry.url : config[id], name(id)+(entry ? " · v"+esc(entry.version) : ""),note);
+            const note=direct ? tr("应用内更新","Update in app") : tr("发行页","Releases");
+            return line(direct ? install(id) : config[id], name(id)+(entry ? " · v"+esc(entry.version) : ""),note);
         }).join("");
         const pref=(value,label)=>`<span>${label}</span><small>${value ? tr("已开启","On") : tr("已关闭","Off")}</small>`;
         panel.innerHTML=`<div class="update-version">${tr("迷乱宝典","MidwayGuidebook")} v${esc(config.version)}</div>
           <p class="update-status" role="status">${esc(status)}</p>
           ${found && !busy ? download(best()) : ""}
           <button id="check-update" class="${found ? "update-line":"primary update-choice"}" ${busy ? "disabled":""}>${tr("检查更新","Check for updates")}</button>
-          <p>${tr("下载后，请在安卓系统中确认安装。","After downloading, confirm installation in Android.")}</p>
+          <p>${tr("点更新后，宝典会自动下载并校验安装包，再由你确认安装。","Tap Update to download and verify the APK in the app. Android will ask you to confirm installation.")}</p>
           ${links}${line(config.pan,tr("百度网盘","Baidu Netdisk"),tr("提取码 7qbb","Code 7qbb"))}
           <p>${tr("网盘为备用目录，请核对版本号。","Check the version number in the backup folder.")}</p>
           <button id="auto-update" class="update-line" role="switch" aria-checked="${auto}">${pref(auto,tr("打开应用时检查","Check when opening the app"))}</button>
           <a role="switch" aria-checked="${!!config.notifications}" class="update-line" id="alert-update" href="/_updates/alerts-${config.notifications?"off":"on"}-${tr("zh","en")}">${pref(config.notifications,tr("后台新版通知","Background notifications"))}</a>
-          <p>${tr("仅联网检查版本，不会自动下载。后台通知时间由安卓系统安排，离线查攻略不受影响。","Checks use the internet and never download the APK automatically. Android schedules background checks. The guide works offline.")}</p>`;
+          <p>${tr("检查版本不会下载文件。后台通知时间由安卓系统安排，离线查攻略不受影响。","Checking for updates does not download files. Android schedules background checks. The guide works offline.")}</p>`;
         $("#check-update").onclick=()=>check(true);
         $("#auto-update").onclick=()=>{
             auto=!auto; save(); pending=false; paint();
@@ -72,7 +73,7 @@ const AppUpdates = (() => {
         later=result.version; until=Date.now()+24*3600000; save();
         showDialog(tr("检测到新版本，是否更新？","New version available"),`
           <div class="update-version">v${esc(config.version)} → v${esc(result.version)}</div>
-          <p>${tr("将打开浏览器下载完整安装包，安装前由你确认。","Update now? Your browser will download the full APK. Android will ask before installing.")}</p>
+          <p>${tr("宝典会自动下载并校验完整安装包，完成后请确认安装。","Update now? The guide will download and verify the full APK. Android will ask you to confirm installation.")}</p>
           ${download(best())}
           <div class="update-other"><button id="update-more">${tr("其他下载方式","Other sources")}</button>
           <button data-action="close">${tr("稍后提醒","Remind me later")}</button></div>`);
