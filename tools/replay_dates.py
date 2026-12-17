@@ -14,6 +14,8 @@ BALANCE_START = int(datetime.fromisoformat("2026-12-12T05:25:52+08:00").timestam
 SECOND_START = int(datetime.fromisoformat("2026-12-12T08:12:28+08:00").timestamp())
 LIVE_START = int(datetime.fromisoformat("2026-12-13T07:19:59+08:00").timestamp())
 PATCH_7033 = int(datetime.fromisoformat("2026-12-15T07:53:57+08:00").timestamp())
+PATCH_7035 = int(datetime.fromisoformat("2026-12-16T08:57:15+08:00").timestamp())
+PATCH_7037 = int(datetime.fromisoformat("2026-12-17T07:09:16+08:00").timestamp())
 EXPLORER = "https://api.opendota.com/api/explorer"
 MATCH_ID = re.compile(rb'"match_id"\s*:\s*"?(\d+)')
 

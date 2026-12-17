@@ -49,8 +49,8 @@ const shopChange = {
 const flintlocksTooltip7030 = tr("当时的英文说明改为神枪在手触发时，被命中的目标射出弹无虚发，造成原技能 25% 的伤害。该版本未发现对应数值变动，无法据此确认跳弹限制已移除。","The revised English tooltip said each Gunslinger target fired a Dead Shot for 25% of its normal damage. Build 7030 had no corresponding value change. This did not confirm that ricochet limits were removed.");
 const recentChanges = {
     ursa: [tr("神杖激怒改按百分比缩短冷却。","Scepter now reduces Enrage cooldown by a percentage."),tr("神杖将冷却固定为 30 秒的算法改为按等级缩短约 33.33%／25%／14.29%。基础冷却仍为 45／40／35 秒，不计其他强化时，神杖后各级仍约 30 秒。","Scepter now cuts cooldown by roughly 33.33%/25%/14.29% instead of setting it to 30 seconds. Base cooldown remains 45/40/35 seconds. With Scepter alone it is still about 30 seconds at all levels.")],
-    muerta: [tr("神射手燧发枪的伤害倍率从 25% 提高到 50%。","Deadeye Flintlocks damage increased from 25% to 50%."),
-        tr("神枪在手触发时，每个被命中的目标都会射出弹无虚发。伤害从原技能的 25% 提高到 50%。冷却仍为 4 秒，弹跳威力强化在 3 级和 4 级仍分别提供 10% 和 15%。","When Gunslinger procs, each target hit fires a Dead Shot. Its damage increased from 25% to 50% of Dead Shot’s normal damage. The cooldown is still 4 seconds. Bounce Strength still grants 10% at level 3 and 15% at level 4.")]
+    muerta: [tr("神枪手燧发枪的伤害倍率从 25% 提高到 50%。","Deadeye Flintlocks damage increased from 25% to 50%."),
+        tr("神枪在手触发时，每个被命中的目标都会射出弹无虚发。伤害从原技能的 25% 提高到 50%。当时冷却为 4 秒，7035 已缩短至 2 秒。弹跳威力强化在 3 级和 4 级仍分别提供 10% 和 15%。","When Gunslinger procs, each target hit fires a Dead Shot. Its damage increased from 25% to 50% of Dead Shot’s normal damage. The cooldown was 4 seconds in this build. Build 7035 later cut it to 2 seconds. Bounce Strength still grants 10% at level 3 and 15% at level 4.")]
 };
 // Share each verified change across the log, hero summary and detail sheets.
 const changes7033 = [
@@ -153,12 +153,27 @@ const changes7033 = [
      text:tr("诅咒口哨明确对应舒格斯尖啸。英文说明补充疯狂值的衰减、额外攻速、邪异之握的移速减缓及牵引结束效果。未发现对应数值改动。",
              "Curse Whistle now names Shriek of Shuggoth. English tooltips clarify Madness decay, bonus attack speed, movement slow and the end of the Eldritch Grasp pull. No matching balance changes were found.")}
 ];
+const changes7035 = [
+    {hero:"muerta", target:"item_dark_carnival_relic_deadeye_flintlocks",
+     label:tr("琼英碧灵 · 神枪手燧发枪","Muerta · Deadeye Flintlocks"), aliases:"奶绿 神射手燧发枪 Muerta Deadeye Flintlocks",
+     headline:tr("神枪手燧发枪冷却缩短至 2 秒","Deadeye Flintlocks now has a 2-second cooldown"),
+     text:tr("冷却从 4 秒缩短到 2 秒。冷却结束后，下次触发神枪在手时，每个被命中的目标都会射出弹无虚发，伤害仍为原技能的 50%。弹跳威力在 3 级和 4 级分别增加 10% 和 15%。",
+             "Cooldown reduced from 4 seconds to 2. Once it’s ready, the next Gunslinger proc makes each target hit fire a Dead Shot for 50% of its normal damage. Bounce Strength still adds 10% at level 3 and 15% at level 4.")},
+    {target:"item_dark_carnival_relic_supernova",
+     label:tr("凤凰余烬","Phoenix Ash"), aliases:"凤凰蛋 物品禁用 Phoenix Ash mute",
+     text:tr("物品被禁用时，阵亡仍能触发凤凰余烬。每回合限一次，恒星持续 6 秒，基础生命仍为 8 格。",
+             "Phoenix Ash can now trigger on death even when your items are muted. It still triggers once per round. The sun lasts 6 seconds and starts with 8 hit points.")}
+];
 function patchDetail(id) {
+    const recent = changes7035.find(row=>row.target===id);
+    if (recent) return detailSection(tr("12 月 16 日更新 · 7035","Dec 16 update · 7035"),paragraphs([recent.text]));
     const axes=/^item_dark_carnival_(?:relic_(?:trick_hatchets|berserkers_kit)|affix_troll_warlord_whirling_axes_.*)$/.test(id);
     const row = changes7033.find(entry=>axes ? entry.hero==="troll_warlord" && entry.target : entry.target === id);
     return row ? detailSection(tr("12 月 15 日更新 · 7033","Dec 15 update · 7033"),paragraphs([row.text])) : "";
 }
 function heroPatch(hero) {
+    const recent=changes7035.find(row=>row.hero===hero);
+    if (recent) return `<details class="patch-note"><summary><b>${tr("12 月 16 日更新","Dec 16 update")}</b> ${esc(recent.headline)}</summary>${paragraphs([recent.text])}</details>`;
     const current=changes7033.filter(row=>row.hero===hero);
     const newer=recentChanges[hero];
     const note=newer ? [newer[0],newer[1],...(heroChanges[hero]||[]).map(x=>tr("12 月 12 日 · ","Dec 12 · ")+x)] : heroChanges[hero];

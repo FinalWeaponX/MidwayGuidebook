@@ -11,7 +11,7 @@ import vpk
 import requests
 
 
-BUILD = 7034
+BUILD = 7037
 POOL_SOURCE = ("https://raw.githubusercontent.com/SteamTracking/GameTracking-Dota2/"
                "0e2fd9c450a5dffe32bbe23662e30345263387fd/game/dota/pak01_dir/scripts/"
                "dark_carnival_game_mode_item_pool.vdata")
@@ -164,8 +164,11 @@ def apply_game_rules(data):
         elif key.endswith("_dimensional_blade"):
             description = description.replace("下次攻击", "下%cleave_attacks%次攻击")
         elif key.endswith("_deadeye_flintlocks"):
-            # The 7030 English tooltip supersedes the older Chinese text.
-            description = "神枪在手触发时，每个被命中的目标都会射出弹无虚发，造成该技能原伤害的 %bounce_strength_pct%%%。"
+            item["name_zh"] = "神枪手燧发枪"
+            # Include the cooldown even when a screen only renders the effect.
+            description = "神枪在手触发时，每个被命中的目标都会射出弹无虚发，造成该技能原伤害的 %bounce_strength_pct%%%。触发后冷却 %AbilityCooldown% 秒。"
+        elif key.endswith("_supernova") and "DOTA_ABILITY_BEHAVIOR_IGNORE_MUTED" in relics[key]["AbilityBehavior"]:
+            description += "物品被禁用时仍可触发。"
         elif key.endswith("_sawed_off_barrel"):
             description = "主动施放爆头，攻击前方 %distance% 距离锥形范围内的所有敌人。每个目标必定触发爆头，爆头伤害为 %headshot_damage_multiplier% 倍，减速为 %headshot_multiplier% 倍，击退倍数为减速倍数的 %knockback_pct%%%。冷却 %cooldown% 秒，消耗 %mana_cost% 魔法。"
         elif key.endswith("_heavy_dice"):

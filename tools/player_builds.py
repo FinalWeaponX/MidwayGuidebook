@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from statistics import median_low
 from replay_builds import ReplayBuilds
 from replay_dates import BALANCE_START, LIVE_START
-from replay_windows import PATCH_7033, PatchWindows
+from replay_windows import PATCH_7033, PATCH_7035, PatchWindows
 
 # Removed from the hero's regular shop. Do not recommend buying a removed
 # component independently. Antique recipes still reference those components.
@@ -87,9 +87,9 @@ class PlayerBuilds:
             opening = None
         held = {i for i in held if self.windows.eligible(hero, i, start)}
         original_levels = levels
-        if start < PATCH_7033:
-            levels = {i:v for i,v in levels.items() if i not in self.windows.terms}
-            active_copies = Counter({i:v for i,v in active_copies.items() if i not in self.windows.terms})
+        if start < PATCH_7035:
+            levels = {i:v for i,v in levels.items() if self.windows.term_eligible(i, start)}
+            active_copies = Counter({i:v for i,v in active_copies.items() if self.windows.term_eligible(i, start)})
         if start < LIVE_START:
             self.replay_builds.record(hero,difficulty,won,match_id,start,opening,held,gear,levels,active_copies)
             return

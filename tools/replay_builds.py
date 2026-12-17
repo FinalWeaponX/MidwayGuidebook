@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from itertools import combinations
 from statistics import median_low
 from replay_dates import BALANCE_START, SECOND_START, LIVE_START
-from replay_windows import PATCH_7033, PatchWindows, RESET_PLANS
+from replay_windows import PATCH_7033, PATCH_7035, PatchWindows, RESET_PLANS
 
 
 # For spell-led variants, require both pieces to support casting. Otherwise a
@@ -246,13 +246,14 @@ class ReplayBuilds:
                 def at_tier(rows):
                     return rows if scope == "all" else [r for r in rows if min(r.difficulty,5)==scope]
                 selected = at_tier(live)
-                fresh = [r for r in selected if r.start >= PATCH_7033]
+                periods = {None: selected, 7033: [r for r in selected if r.start >= PATCH_7033],
+                           7035: [r for r in selected if r.start >= PATCH_7035]}
                 data["community"] = {}
                 for p in existing + plans:
-                    reset = self.windows.reset_plan(p)
-                    summary = self.summary(fresh if reset else selected, p)
-                    if reset:
-                        summary["sinceBuild"] = 7033
+                    build = self.windows.plan_build(p)
+                    summary = self.summary(periods[build], p)
+                    if build:
+                        summary["sinceBuild"] = build
                     data["community"][p["id"]] = summary
                 for period, older in (("prior",prior),("interim",interim),("previous",previous)):
                     historical = at_tier(older)

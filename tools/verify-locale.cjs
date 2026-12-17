@@ -67,7 +67,14 @@ const server=http.createServer((req,res)=>{
  await el("#about").click();
  await capture("en-history");
  assert.doesNotMatch(await el("dialog").textContent(),/[\u3400-\u9fff]|undefined/);
- assert.equal(await el(".event article").count(),95);
+ assert.equal(await el(".event article").count(),99);
+ await el("#history-search").fill("7037");assert.match(await el("#event-list").innerText(),/Ringmaster/);
+ await el("#history-search").fill("7035");assert.match(await el("#event-list").innerText(),/4 seconds to 2/);
+ assert.match(await el("#event-list").innerText(),/items are muted/);
+ assert.match(await el("#event-list").innerText(),/while silenced/);
+ const sheet=await page.evaluate(()=>relicDetail(catalog.souvenirs.find(s=>s.id.endsWith("_deadeye_flintlocks"))));
+ assert.match(sheet,/cooldown for 2 seconds/);assert.match(sheet,/since 7035/);
+ assert.doesNotMatch(sheet,/Cooldown · 4 s|still 4 seconds/);
  await el("#history-search").fill("Troll 7033");assert.match(await el("#event-list").innerText(),/4.5 seconds/);assert.match(await el("#event-list").innerText(),/nonstop axes/);
  await el("#history-search").fill("7033 Dragon Wings");
  assert.match(await el("#event-list").innerText(),/60%\/70%/);

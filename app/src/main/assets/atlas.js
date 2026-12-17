@@ -230,7 +230,7 @@ function augmentDetail(item) {
         detailSection(tr("适用纪念品","Applies to"),target?entryChip("relic",target):"");
 }
 function relicDetail(item) {
-    const build = replays.latest.relics.includes(item.id) ? replays.latest.build : replays.heroUpdates?.[item.hero]?.build ?? 7030;
+    const build = souvenirWindow(item.id)?.build ?? replays.heroUpdates?.[item.hero]?.build ?? 7030;
     const extra=atlas.souvenirs[item.id];
     const terms=extra.augmentIds.map(id=>itemsById.get(id).item);
     const named=ids=>ids.map(id=>heroes.get(id).name).join(tr("、",", "));
@@ -249,11 +249,10 @@ function relicDetail(item) {
         const prefix=a.hero ? heroes.get(a.hero).name+" · " : "";
         return entryChip("augment",a,`${(isEnglish ? `${prefix}Bought in ${n}/${quantity(purchases.openings,"runs")}${n<lowSample?tr(" · 低样本"," · Small sample"):""}` : `${prefix}${n}/${purchases.openings} 局买入${n<lowSample?tr(" · 低样本"," · Small sample"):""}`)}`);
     }).join("");
-    return detailSection(tr("纪念品效果","Souvenir effects"),paragraphs([extra.description || item.effect,extra.cooldown!=null?`${(isEnglish ? `Cooldown · ${extra.cooldown} s` : `冷却时间 · ${extra.cooldown} 秒`)}`:""]))+
+    return detailSection(tr("纪念品效果","Souvenir effects"),paragraphs([extra.description || item.effect,extra.cooldown!=null && !item.id.endsWith("_deadeye_flintlocks")?`${(isEnglish ? `Cooldown · ${extra.cooldown} s` : `冷却时间 · ${extra.cooldown} 秒`)}`:""]))+
       patchDetail(item.id)+
       (item.id.endsWith("_colosseum") ? detailSection(tr("12 月 12 日更新","Dec 12 update"),paragraphs(heroChanges.mars.slice(1))) : "")+
       (item.id.endsWith("_aggrons_lucky_tibia") ? detailSection(tr("12 月 12 日更新","Dec 12 update"),paragraphs([refreshChange])) : "")+
-      (item.id.endsWith("_deadeye_flintlocks") ? detailSection(tr("12 月 14 日更新 · 7031","Dec 14 update · 7031"),paragraphs([recentChanges.muerta[1]])) : "")+
       detailSection(tr("哪些英雄能拿","Eligible heroes"),groups)+
       detailSection(tr("专属强化词条","Exclusive augments"),terms.length?`<div class="related-items">${terms.map(a=>entryChip("augment",a,a.effect)).join("")}</div>`:paragraphs([tr("当前图鉴未收录这件纪念品的专属强化。","No exclusive augments listed for this souvenir.")]))+
       detailSection(tr("实战中拿过的英雄","Observed holders"),`<p class="entry-note">${tr(`${build} 更新后，全部难度。按首件实拿或结算持有计数，同一英雄每局只计一次。`,`All difficulties since ${build}. Counts an opening pick or a copy held at the end, once per hero per run.`)}</p>`+observed)+

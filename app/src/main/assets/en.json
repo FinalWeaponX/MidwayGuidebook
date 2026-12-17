@@ -1996,7 +1996,7 @@
   ],
   "item_dark_carnival_relic_deadeye_flintlocks": [
    "Deadeye Flintlocks",
-   "When Gunslinger procs, each target hit fires a Dead Shot that deals 50% of the ability’s normal damage."
+   "When Gunslinger procs, each target hit fires a Dead Shot that deals 50% of the ability’s normal damage. The souvenir then goes on cooldown for 2 seconds."
   ],
   "item_dark_carnival_relic_death_ward": [
    "Voodoo Staff",
@@ -2444,7 +2444,7 @@
   ],
   "item_dark_carnival_relic_supernova": [
    "Phoenix Ash",
-   "Upon dying, turn into a burning sun that burns nearby enemies for 40 + 100% of your Strength as magical damage per second. After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities. The sun has 8 pip health. Can only trigger once per stage."
+   "Upon dying, turn into a burning sun that burns nearby enemies for 40 + 100% of your Strength as magical damage per second. After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities. The sun can take 8 hits. Phoenix Ash can trigger once per round, even while your items are muted."
   ],
   "item_dark_carnival_relic_swan_song_score": [
    "Swan Song Score",
@@ -13551,7 +13551,7 @@
   ],
   "双枪跳弹": [
    "Gunslinger ricochets",
-   "Learn Gunslinger and Dead Shot first. Each target hit by a Gunslinger proc fires a Dead Shot for 50% of its normal damage. Prioritize Bounce Strength, which starts working at level 3, then raise Gunslinger’s proc chance."
+   "Learn Gunslinger and Dead Shot first. Each target hit by a Gunslinger proc fires a Dead Shot for 50% of its normal damage. After the 2-second cooldown, the next Gunslinger proc triggers the souvenir again. Prioritize Bounce Strength, which starts working at level 3, then raise Gunslinger’s proc chance."
   ],
   "亡魂回旋": [
    "Orbiting revenants",

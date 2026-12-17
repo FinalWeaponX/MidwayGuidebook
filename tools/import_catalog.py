@@ -68,7 +68,10 @@ def import_catalog(source, release):
         portrait.save(ART / (hero_id + ".webp"), lossless=True)
 
     souvenirs = {item["id"]: item for item in data["souvenirs"]}
-    opening_items = [dict(id=s["id"], name=s["name_zh"], search=s.get("name_en", ""),
+    def relic_search(s):
+        return s.get("name_en", "") + (" 神射手燧发枪" if s["id"].endswith("_deadeye_flintlocks") else "")
+
+    opening_items = [dict(id=s["id"], name=s["name_zh"], search=relic_search(s),
                           group="纪念品", hero=s.get("only_hero"), icon=s.get("icon_url"),
                           effect=s.get("summary") or s.get("description", ""))
                      for s in souvenirs.values()]
@@ -83,7 +86,7 @@ def import_catalog(source, release):
         items.append(dict(id=aug["id"], name=aug["name"], group="纪念品强化",
                           kind="souvenir_augment", hero=target.get("only_hero"), target=target["id"],
                           effect=aug["effect"], icon=target.get("icon_url"),
-                          search=target.get("name_en", ""), eldritch=False))
+                          search=relic_search(target), eldritch=False))
 
     all_items = items + opening_items
     with ThreadPoolExecutor(max_workers=12) as pool:

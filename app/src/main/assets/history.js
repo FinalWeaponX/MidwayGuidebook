@@ -2,6 +2,16 @@
 
 // Local calendar days are UTC+8. Each revision opens its own public diff.
 const eventHistory = [
+    {build: 7037, day: 17, sha: "ba87ffd5ee59a7e744ad700e259c3902a7032c6b",
+     title: tr("百戏大王模型更新，未见平衡改动","Ringmaster model update, no new balance changes found"), notes: [
+        [tr("说明","Tooltips"),tr("百戏大王 · 护甲模型","Ringmaster · Armor model"),
+         tr("更新了百戏大王的护甲模型以及客户端和服务器文件。公开配置中未发现新的英雄、纪念品或强化数值改动，录像统计沿用各自的起算版本。","The update changed Ringmaster’s armor model and client and server files. No further hero, souvenir or augment balance changes were found in the public data. Replay windows stay unchanged."),"Ringmaster Cursed Cogliacci"]]},
+    {build: 7035, day: 16, sha: "397eee03046d14317770b141a0281f5f0800d9a1",
+     title: tr("燧发枪冷却减半，凤凰余烬与复活调整","Flintlocks cooldown halved, Phoenix Ash and Respawn changes"), notes: [
+        ...changes7035.map(row=>[tr("强化","Augments"),row.label,row.text,row.aliases]),
+        [tr("英雄","Heroes"),tr("复活 · 沉默期间可用","Respawn · Usable while silenced"),
+         tr("沉默期间也能使用复活。落点仍须在友方英雄或自身复活点的 500 距离内。","You can now use Respawn while silenced. The target point must still be within 500 units of an allied hero or your own respawn point."),"Respawn silence"]]},
+
     {build: 7034, day: 15, sha: "515b8c96e5fa643afa442ce969f49e7e892f7a8e",
      title: tr("等待玩家阶段与本地化调整","Waiting for players and localization"), notes: [
         [tr("说明","Tooltips"), tr("迷乱奇境 · 开局等待","Midway of Madness · Waiting for players"),
@@ -11,8 +21,8 @@ const eventHistory = [
      title: tr("巨魔飞斧冷却调整、龙翼削弱、电台加强与首领真视","Whirling Axes cooldown, Dragon Wings nerf, Radio buff and boss True Sight"),
      notes: changes7033.map(row=>[row.kind,row.label,row.text,row.aliases,row.report])},
     {build: 7031, day: 14, sha: "2af36a014f495112bab67369f5230f57bb971aac",
-     title: tr("神射手燧发枪加强与两项社区修复反馈","Deadeye Flintlocks buff and two community-reported fixes"), notes: [
-        [tr("强化","Augments"), tr("琼英碧灵 · 神射手燧发枪","Muerta · Deadeye Flintlocks"), recentChanges.muerta[1], "奶绿 Muerta Deadeye Flintlocks"],
+     title: tr("神枪手燧发枪加强与两项社区修复反馈","Deadeye Flintlocks buff and two community-reported fixes"), notes: [
+        [tr("强化","Augments"), tr("琼英碧灵 · 神枪手燧发枪","Muerta · Deadeye Flintlocks"), recentChanges.muerta[1], "奶绿 Muerta Deadeye Flintlocks"],
         [tr("修复","Fixes"), tr("祈求者 · 属性异常","Invoker · Stat stacking"),
          tr("社区反馈已修复。此前祈求者的生命和魔法上限可能异常叠加。尚未见 Valve 公告确认。","Players report that Invoker’s maximum health and mana no longer stack abnormally. Valve has yet to confirm the fix."), "卡尔 Invoker BUG",
          "https://github.com/ValveSoftware/Dota2-Gameplay/issues/38282#issuecomment-7694302014"],
@@ -24,7 +34,7 @@ const eventHistory = [
      title: tr("激怒冷却与尖牙怪狂暴","Enrage cooldown and Toothy Toothums’ rage"), notes: [
         [tr("英雄","Heroes"), tr("熊战士 · 激怒","Ursa · Enrage"), recentChanges.ursa[1]],
         [tr("关卡","Encounters"), tr("尖牙怪 Mk2 · 狂暴","Toothy Toothums Mk2 · Rage"), tr("噬魂鬼机关的狂暴伤害阈值从最大生命的 35% 降至 30%。停止受击 1 秒后，怒气初始衰减从每秒 1% 提高到 4%，上限仍为每秒 10%。","The Lifestealer automaton’s damage threshold fell from 35% to 30% of max health. After 1 second without a hit, the initial rage drain rose from 1% to 4% per second. The cap remains 10% per second.")],
-        [tr("说明","Tooltips"), tr("琼英碧灵 · 神射手燧发枪","Muerta · Deadeye Flintlocks"), flintlocksTooltip7030, "奶绿 Muerta Deadeye Flintlocks"],
+        [tr("说明","Tooltips"), tr("琼英碧灵 · 神枪手燧发枪","Muerta · Deadeye Flintlocks"), flintlocksTooltip7030, "奶绿 Muerta Deadeye Flintlocks"],
     ]},
     {build: 7029, day: 12, sha: "36a7355f7275e2cde0d4a96a35a610b21ade9af8",
      title: tr("蛇棒加强，幸运胫骨刷新削弱","Stronger wards and fewer Lucky Tibia refreshes"), notes: [
@@ -182,7 +192,7 @@ function showHistory(info) {
     };
     const normalize=text=>isEnglish ? text.toLowerCase().replace(/['’]/g,"").replace(/\bgyro\b/g,"gyrocopter").replace(/\s+/g,"") : text.toLowerCase().replace(/\s+/g,"").replaceAll("马尔斯","玛尔斯")
         .replaceAll("飞机","矮人直升机").replaceAll("船轮","船长舵轮").replaceAll("火女","莉娜")
-        .replaceAll("拍拍熊","熊战士").replaceAll("老奶奶","电炎绝手");
+        .replaceAll("神射手燧发枪","神枪手燧发枪").replaceAll("拍拍熊","熊战士").replaceAll("老奶奶","电炎绝手");
     function paint() {
         const words=query.value.toLowerCase().trim().split(/\s+/).map(normalize);
         const filtered=!!(words[0]||kind.value);
@@ -206,7 +216,7 @@ function showHistory(info) {
                 ${report?sourceLink(tr("社区反馈","Community report"),report):""}
             </article>`).join("");
             const full=rows.length===notes.length;
-            const expand=words[0] || (filtered ? patches===1 : build===7033);
+            const expand=words[0] || (filtered ? patches===1 : build===7035);
             const sameHero=rows.length>1 && rows.every(row=>row[1].split(" · ")[0]===rows[0][1].split(" · ")[0]);
             const heading=full || (rows.length>1 && !sameHero) ? title : rows[0][1];
             return `<details class="event" data-build="${build}" ${expand?"open":""}>

@@ -3,7 +3,7 @@ import json
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
-from replay_dates import PATCH_7033
+from replay_dates import PATCH_7033, PATCH_7035, PATCH_7037
 
 START = int(datetime.fromisoformat("2026-12-14T15:02:06+08:00").timestamp())
 HERO = "npc_dota_hero_muerta"
@@ -91,6 +91,8 @@ class Screening:
         self.by_hero = defaultdict(Counter)
         self.latest = Counter()
         self.latest_hero = defaultdict(Counter)
+        self.after35, self.after37 = Counter(), Counter()
+        self.heroes35 = defaultdict(Counter)
         self.mu_last = self.last = self.mu_raw = 0
 
     def omit(self, row, start):
@@ -119,6 +121,10 @@ class Screening:
             self.tiers[tier] += 1
             if start >= PATCH_7033:
                 self.latest[tier] += 1
+            if start >= PATCH_7035:
+                self.after35[tier] += 1
+            if start >= PATCH_7037:
+                self.after37[tier] += 1
             if mu:
                 self.mu_last = max(self.mu_last, start)
             for key, n in Counter(p.get("hero") for p in players).items():
@@ -126,6 +132,8 @@ class Screening:
                     self.by_hero[key.removeprefix("npc_dota_hero_")][tier] += 1
                     if start >= PATCH_7033:
                         self.latest_hero[key.removeprefix("npc_dota_hero_")][tier] += 1
+                    if start >= PATCH_7035:
+                        self.heroes35[key.removeprefix("npc_dota_hero_")][tier] += 1
         return False
 
     def metadata(self, snapshot):
@@ -133,7 +141,10 @@ class Screening:
         assert self.post == self.tiers.total() + self.post_excluded.total()
         assert self.candidates == mu.total() + self.mu_excluded.total()
         return dict(
-            latest=dict(build=7033, start=PATCH_7033, games=self.latest.total(),
+            patch7037=dict(build=7037, start=PATCH_7037, games=self.after37.total(), high=self.after37[5]),
+            latest=dict(build=7035, start=PATCH_7035, games=self.after35.total(),
+                        high=self.after35[5], byHero=self.heroes35),
+            patch7033=dict(build=7033, start=PATCH_7033, games=self.latest.total(),
                         high=self.latest[5], byHero=self.latest_hero),
             refresh=dict(checked=self.checked, raw=self.raw, rejected=dict(self.excluded),
                          postChecked=self.post, postRaw=self.post_raw, postRejected=dict(self.post_excluded),

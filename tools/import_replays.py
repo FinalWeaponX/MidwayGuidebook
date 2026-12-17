@@ -11,7 +11,7 @@ import requests
 from collections import Counter
 from player_builds import PlayerBuilds
 from replay_screen import Screening, START
-from replay_windows import PATCH_7033, PatchWindows
+from replay_windows import PatchWindows
 try:
     from orjson import loads as read_row
 except ImportError:
@@ -130,7 +130,7 @@ def build(index, paths, ids, starts, undated):
     playstyles = json.loads((ASSETS / "relic-playstyles.json").read_bytes())
     community = json.loads((ASSETS / "community-builds.json").read_bytes())
     builds = PlayerBuilds(catalog, glossary, augment_ids, relic_ids, atlas, playstyles, community)
-    windows7033 = PatchWindows(catalog)
+    patches = PatchWindows(catalog)
     builds.replay_builds.templates = list(templates())
     # Retain the named guide and core gear when no new run has formed yet.
     # This file contains no performance data or match IDs.
@@ -197,13 +197,13 @@ def build(index, paths, ids, starts, undated):
                         continue
                     older_muerta = hero == "muerta" and start_epoch < START
                     pick = first_pick(player, relic_ids)
-                    if pick and (not windows7033.eligible(hero, pick[0], start_epoch) or
+                    if pick and (not patches.eligible(hero, pick[0], start_epoch) or
                                  (older_muerta and relic_names[pick[0]] in muerta_exclusive)):
                         pick = None
                     if pick:
                         holdings.add((relic_names[pick[0]], hero))
                     for held in (player.get("final") or {}).get("relics") or []:
-                        if (windows7033.eligible(hero, relic_ids.get(held.get("relic")), start_epoch)
+                        if (patches.eligible(hero, relic_ids.get(held.get("relic")), start_epoch)
                                 and not (older_muerta and held["relic"] in muerta_exclusive)):
                             holdings.add((held["relic"], hero))
                     if not older_muerta and hero_counts[player["hero"]] == 1:
@@ -214,7 +214,7 @@ def build(index, paths, ids, starts, undated):
                     relic, start = pick
                     terms = cohorts.setdefault((hero, relic), set())
                     terms.update((scope, index) for scope, index in observations(player, start, scroll_ids, augment_ids)
-                                 if start_epoch >= PATCH_7033 or index not in windows7033.terms)
+                                 if patches.term_eligible(index, start_epoch))
                 matched += bool(cohorts)
                 for relic, hero in holdings:
                     relic_heroes.setdefault(relic, Counter())[hero] += 1
@@ -239,7 +239,8 @@ def build(index, paths, ids, starts, undated):
     target.mkdir(exist_ok=True)
     guides = builds.summarize()
     meta = checks.metadata(index["generated"])
-    meta["latest"].update(windows7033.metadata())
+    meta["patch7033"].update(patches.metadata())
+    meta["latest"].update(patches.metadata35())
     if checks.checked != valid + checks.excluded.total():
         raise ValueError("Mismatched screening totals")
     if guides["muerta"]["all"]["games"] != meta["heroUpdates"]["muerta"]["games"]:
