@@ -1,0 +1,1109 @@
+[
+  {
+    "id": "replay-executioners_whetstone",
+    "hero": "axe",
+    "branch": false,
+    "title": "淘汰之刃蓄力",
+    "relics": [
+      "item_dark_carnival_relic_executioners_whetstone"
+    ],
+    "gear": [
+      "item_ristuls_devotion",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_executioners_whetstone_damage_per_creep",
+      "item_dark_carnival_affix_axe_culling_blade_dc_damage",
+      "item_dark_carnival_affix_axe_culling_blade_dc_leap_distance"
+    ]
+  },
+  {
+    "id": "replay-red_mist_war_drum",
+    "hero": "axe",
+    "branch": false,
+    "title": "持续嘲讽",
+    "relics": [
+      "item_dark_carnival_relic_red_mist_war_drum"
+    ],
+    "gear": [
+      "item_ristuls_devotion",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_red_mist_war_drum_active_duration",
+      "item_dark_carnival_affix_axe_counter_helix_dc_damage",
+      "item_dark_carnival_affix_axe_counter_helix_dc_radius"
+    ]
+  },
+  {
+    "id": "replay-fertile_wraps",
+    "hero": "bex",
+    "branch": false,
+    "title": "邪异之握孵魔物",
+    "relics": [
+      "item_dark_carnival_relic_fertile_wraps"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_fertile_wraps_spawn_chance",
+      "item_dark_carnival_affix_bex_cosmic_horrors_horror_stats",
+      "item_dark_carnival_affix_bex_cosmic_horrors_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-frosty_locket",
+    "hero": "crystal_maiden",
+    "branch": false,
+    "title": "全图冰盾",
+    "relics": [
+      "item_dark_carnival_relic_frosty_locket"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_frosty_locket_damage",
+      "item_dark_carnival_affix_crystal_maiden_crystal_nova_damage",
+      "item_dark_carnival_affix_crystal_maiden_crystal_nova_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-miniature_igloo",
+    "hero": "crystal_maiden",
+    "branch": false,
+    "title": "冰封反击治疗",
+    "relics": [
+      "item_dark_carnival_relic_miniature_igloo"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_miniature_igloo_duration_heal",
+      "item_dark_carnival_affix_crystal_maiden_frostbite_duration",
+      "item_dark_carnival_affix_crystal_maiden_frostbite_damage_per_second"
+    ]
+  },
+  {
+    "id": "replay-quantum_knuckles",
+    "hero": "dark_seer",
+    "branch": false,
+    "title": "真空分裂拳",
+    "relics": [
+      "item_dark_carnival_relic_quantum_knuckles"
+    ],
+    "gear": [
+      "item_ristuls_devotion",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_quantum_knuckles_int",
+      "item_dark_carnival_affix_dark_seer_vacuum_dc_damage",
+      "item_dark_carnival_affix_dark_seer_vacuum_dc_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-gleaming_hammer",
+    "hero": "dawnbreaker",
+    "branch": false,
+    "title": "留锤治疗",
+    "relics": [
+      "item_dark_carnival_relic_gleaming_hammer"
+    ],
+    "gear": [
+      "item_ristuls_devotion",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_gleaming_hammer_solar_guardian_pct",
+      "item_dark_carnival_affix_dawnbreaker_solar_guardian_pulse",
+      "item_dark_carnival_affix_dawnbreaker_solar_guardian_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-pulsar_explosion",
+    "hero": "dawnbreaker",
+    "branch": false,
+    "title": "天光散锤",
+    "relics": [
+      "item_dark_carnival_relic_pulsar_explosion"
+    ],
+    "gear": [
+      "item_ristuls_devotion",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_pulsar_explosion_break_of_dawn_duration",
+      "item_dark_carnival_affix_dawnbreaker_solar_guardian_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_dawnbreaker_solar_guardian_pulse"
+    ]
+  },
+  {
+    "id": "replay-aviators_radio",
+    "hero": "gyrocopter",
+    "branch": false,
+    "title": "导弹引导轰炸",
+    "relics": [
+      "item_dark_carnival_relic_aviators_radio"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_spell_prism"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_aviators_radio_power",
+      "item_dark_carnival_affix_gyrocopter_call_down_total_strikes",
+      "item_dark_carnival_affix_gyrocopter_homing_missile_AbilityChargeRestoreTime_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-rocket_rig",
+    "hero": "gyrocopter",
+    "branch": false,
+    "title": "火箭炮台",
+    "relics": [
+      "item_dark_carnival_relic_rocket_rig"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_spell_prism"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_rocket_rig_duration",
+      "item_dark_carnival_affix_gyrocopter_rocket_barrage_rockets_per_second",
+      "item_dark_carnival_affix_gyrocopter_rocket_barrage_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-bandits_net",
+    "hero": "hoodwink",
+    "branch": false,
+    "title": "树网地雷",
+    "relics": [
+      "item_dark_carnival_relic_bandits_net"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_bandits_net_duration_interval",
+      "item_dark_carnival_affix_hoodwink_bushwack_total_damage",
+      "item_dark_carnival_affix_hoodwink_bushwack_trap_radius"
+    ]
+  },
+  {
+    "id": "replay-squirrel_scope",
+    "hero": "hoodwink",
+    "branch": false,
+    "title": "狙击法强成长",
+    "relics": [
+      "item_dark_carnival_relic_squirrel_scope"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_squirrel_scope_spell_amp",
+      "item_dark_carnival_affix_hoodwink_sharpshooter_max_damage",
+      "item_dark_carnival_affix_hoodwink_sharpshooter_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-frostbound_compass",
+    "hero": "invoker",
+    "branch": false,
+    "title": "冷却冰锥",
+    "relics": [
+      "item_dark_carnival_relic_frostbound_compass"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_frostbound_compass_damage_distance",
+      "item_dark_carnival_affix_invoker_ice_wall_damage_per_second_duration",
+      "item_dark_carnival_affix_invoker_cold_snap_dc_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-kraws_old_faithful",
+    "hero": "kez",
+    "branch": false,
+    "title": "钩爪镜像",
+    "relics": [
+      "item_dark_carnival_relic_kraws_old_faithful"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_satanic"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_kraws_old_faithful_slash",
+      "item_dark_carnival_affix_kez_grappling_claw_cast_range_speed",
+      "item_dark_carnival_affix_kez_raptor_dance_strikes"
+    ]
+  },
+  {
+    "id": "replay-blade_dance",
+    "hero": "kez",
+    "branch": false,
+    "title": "迅风斩暴击",
+    "relics": [
+      "item_dark_carnival_relic_blade_dance"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_treads_of_ermacor"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_blade_dance_swiftslash",
+      "item_dark_carnival_affix_relic_blade_dance_chance",
+      "item_dark_carnival_affix_kez_grappling_claw_talon_toss_AbilityCooldown_AbilityManaCost"
+    ],
+    "play": "在迅风斩就绪时用制敌爪钩接近队长，接普攻触发连续暴击。用下一轮技能填补冷却。"
+  },
+  {
+    "id": "replay-juxtapose",
+    "hero": "kez",
+    "branch": false,
+    "title": "双刀幻象围攻",
+    "relics": [
+      "item_dark_carnival_relic_juxtapose"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_satanic"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_juxtapose_damage",
+      "item_dark_carnival_affix_relic_juxtapose_illusions",
+      "item_dark_carnival_affix_kez_grappling_claw_talon_toss_AbilityCooldown_AbilityManaCost"
+    ],
+    "play": "抓住队长停留的时间持续普攻，制造跟着打同一目标的幻象。用制敌爪钩重新贴近。"
+  },
+  {
+    "id": "replay-sea_legs",
+    "hero": "kunkka",
+    "branch": false,
+    "title": "标记跑洪流",
+    "relics": [
+      "item_dark_carnival_relic_sea_legs"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_sea_legs_power",
+      "item_dark_carnival_affix_kunkka_torrent_torrent_damage",
+      "item_dark_carnival_affix_kunkka_x_marks_the_spot_ally_ms_armor"
+    ]
+  },
+  {
+    "id": "replay-bottomless_gullet",
+    "hero": "largo",
+    "branch": false,
+    "title": "巨颚叠力量",
+    "relics": [
+      "item_dark_carnival_relic_bottomless_gullet"
+    ],
+    "gear": [
+      "item_ristuls_devotion",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_bottomless_gullet_strength_per_kill_barrier_strength_multiplier",
+      "item_dark_carnival_affix_largo_catchy_lick_pull_cast_range",
+      "item_dark_carnival_affix_largo_catchy_lick_damage"
+    ]
+  },
+  {
+    "id": "replay-frogling_flippers",
+    "hero": "largo",
+    "branch": false,
+    "title": "力量蛙震",
+    "relics": [
+      "item_dark_carnival_relic_frogling_flippers"
+    ],
+    "gear": [
+      "item_kaya_and_sange",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_frogling_flippers_damage_pct_per_strength_step",
+      "item_dark_carnival_affix_largo_frogstomp_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_largo_frogstomp_total_ticks"
+    ]
+  },
+  {
+    "id": "replay-stomping_metronome",
+    "hero": "largo",
+    "branch": false,
+    "title": "踩拍蛙震",
+    "relics": [
+      "item_dark_carnival_relic_stomping_metronome"
+    ],
+    "gear": [
+      "item_kaya_and_sange",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_stomping_metronome_frogstomp_damage_pct",
+      "item_dark_carnival_affix_largo_frogstomp_total_ticks",
+      "item_dark_carnival_affix_largo_frogstomp_radius"
+    ]
+  },
+  {
+    "id": "replay-gorgons_gem",
+    "hero": "largo",
+    "branch": false,
+    "title": "回蓝护盾蛙震",
+    "relics": [
+      "item_dark_carnival_relic_gorgons_gem"
+    ],
+    "gear": [
+      "item_kaya_and_sange",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_gorgons_gem_mana_leech",
+      "item_dark_carnival_affix_largo_frogstomp_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_largo_frogstomp_radius"
+    ],
+    "play": "护盾靠魔法承伤。把蛙力千钧留给密集怪群，用技能伤害补回魔法。"
+  },
+  {
+    "id": "replay-dancing_dragon",
+    "hero": "lina",
+    "branch": true,
+    "title": "龙翼光击阵 · 玲珑心",
+    "relics": [
+      "item_dark_carnival_relic_dancing_dragon"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_dancing_dragon_cast_range",
+      "item_dark_carnival_affix_lina_dragon_slave_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_lina_light_strike_array_damage"
+    ],
+    "play": "沿怪群纵向放龙破斩，每飞行 250 距离就落一次光击阵。先把龙翼专属强化升到 3 级。基础、单条 3 级、单条 4 级分别加 100／350／600 施法距离，光击阵半径和伤害分别为原技能的 50%／60%／70%。要位移时开启多样施法骑龙。"
+  },
+  {
+    "id": "replay-brightest_core",
+    "hero": "lina",
+    "branch": false,
+    "title": "光击阵火球",
+    "relics": [
+      "item_dark_carnival_relic_brightest_core"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_brightest_core_fireballs",
+      "item_dark_carnival_affix_lina_light_strike_array_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_lina_light_strike_array_damage"
+    ]
+  },
+  {
+    "id": "replay-porters_gauntlets",
+    "hero": "marci",
+    "branch": false,
+    "title": "群体过肩摔",
+    "relics": [
+      "item_dark_carnival_relic_porters_gauntlets"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_porters_gauntlets_grab_radius_throw_range",
+      "item_dark_carnival_affix_marci_grapple_debuff_duration_movement_slow_pct_landing_radius",
+      "item_dark_carnival_affix_marci_grapple_impact_damage"
+    ]
+  },
+  {
+    "id": "replay-springstep_boots",
+    "hero": "marci",
+    "branch": false,
+    "title": "回身踢连拳",
+    "relics": [
+      "item_dark_carnival_relic_springstep_boots"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_springstep_boots_fury_hits_duration",
+      "item_dark_carnival_affix_marci_unleash_duration_charges_per_flurry",
+      "item_dark_carnival_affix_marci_unleash_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-legion_standard",
+    "hero": "mars",
+    "branch": false,
+    "title": "护盾士兵阵",
+    "relics": [
+      "item_dark_carnival_relic_legion_standard"
+    ],
+    "gear": [
+      "item_ristuls_devotion",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_legion_standard_scepter_bonus_damage",
+      "item_dark_carnival_affix_mars_bulwark_dc_physical_damage_reduction",
+      "item_dark_carnival_affix_mars_bulwark_dc_redirect_speed_penatly"
+    ]
+  },
+  {
+    "id": "replay-total_rebuke",
+    "hero": "mars",
+    "branch": false,
+    "title": "闪烁双向谴戒",
+    "relics": [
+      "item_dark_carnival_relic_total_rebuke"
+    ],
+    "gear": [
+      "item_ristuls_devotion",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_total_rebuke_bonus_knockback_distance",
+      "item_dark_carnival_affix_mars_gods_rebuke_dc_crit_mult",
+      "item_dark_carnival_affix_mars_gods_rebuke_dc_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-bristleback",
+    "hero": "mars",
+    "branch": false,
+    "title": "背甲刺针守场",
+    "relics": [
+      "item_dark_carnival_relic_bristleback"
+    ],
+    "gear": [
+      "item_ristuls_devotion",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_bristleback_quills",
+      "item_dark_carnival_affix_relic_bristleback_reduction",
+      "item_dark_carnival_affix_mars_bulwark_dc_physical_damage_reduction"
+    ],
+    "play": "在竞技场里把敌人聚到身边。正面用护身甲盾，背后受击让刺针更快叠伤。"
+  },
+  {
+    "id": "replay-moonlit_fletching",
+    "hero": "mirana",
+    "branch": false,
+    "title": "月神箭成长",
+    "relics": [
+      "item_dark_carnival_relic_moonlit_fletching"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_moonlit_fletching_chance",
+      "item_dark_carnival_affix_mirana_arrow_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_mirana_arrow_arrow_bonus_damage"
+    ]
+  },
+  {
+    "id": "replay-starcallers_sight",
+    "hero": "mirana",
+    "branch": false,
+    "title": "引导流星雨",
+    "relics": [
+      "item_dark_carnival_relic_starcallers_sight"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_starcallers_sight_cast_range",
+      "item_dark_carnival_affix_mirana_starfall_damage",
+      "item_dark_carnival_affix_mirana_starfall_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-restless_round",
+    "hero": "muerta",
+    "branch": false,
+    "title": "亡魂回旋",
+    "relics": [
+      "item_dark_carnival_relic_restless_round"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_restless_round_duration",
+      "item_dark_carnival_affix_muerta_dead_shot_damage",
+      "item_dark_carnival_affix_muerta_the_calling_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-revenant_charm",
+    "hero": "muerta",
+    "branch": false,
+    "title": "追击亡魂",
+    "relics": [
+      "item_dark_carnival_relic_revenant_charm"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_spell_prism"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_revenant_charm_base_attack_time",
+      "item_dark_carnival_affix_muerta_the_calling_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_muerta_the_calling_damage"
+    ]
+  },
+  {
+    "id": "replay-pyromancers_flint",
+    "hero": "oracle",
+    "branch": false,
+    "title": "连施涤罪之焰",
+    "relics": [
+      "item_dark_carnival_relic_pyromancers_flint"
+    ],
+    "gear": [
+      "item_guardian_greaves",
+      "item_octarine_core"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_pyromancers_flint_efficacy_pct",
+      "item_dark_carnival_affix_oracle_purifying_flames_dc_heal_per_second",
+      "item_dark_carnival_affix_oracle_purifying_flames_dc_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-wheel_of_fortune",
+    "hero": "oracle",
+    "branch": false,
+    "title": "气运暴击",
+    "relics": [
+      "item_dark_carnival_relic_wheel_of_fortune"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_spell_prism"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_wheel_of_fortune_crit_multiplier",
+      "item_dark_carnival_affix_oracle_fortunes_end_dc_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_oracle_fortunes_end_dc_damage"
+    ]
+  },
+  {
+    "id": "replay-purification",
+    "hero": "oracle",
+    "branch": false,
+    "title": "涤罪治疗转伤",
+    "relics": [
+      "item_dark_carnival_relic_purification"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_spell_prism"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_purification_damage",
+      "item_dark_carnival_affix_relic_purification_radius",
+      "item_dark_carnival_affix_oracle_purifying_flames_dc_AbilityCooldown_AbilityManaCost"
+    ],
+    "play": "给靠近怪群的友军施放命运敕令和涤罪之焰，利用头环把治疗转成周围的魔法伤害。"
+  },
+  {
+    "id": "replay-barbed_plate",
+    "hero": "shredder",
+    "branch": false,
+    "title": "活甲飞轮",
+    "relics": [
+      "item_dark_carnival_relic_barbed_plate"
+    ],
+    "gear": [
+      "item_guardian_greaves",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_barbed_plate_damage",
+      "item_dark_carnival_affix_shredder_chakram_damage",
+      "item_dark_carnival_affix_shredder_chakram_radius"
+    ]
+  },
+  {
+    "id": "replay-lifeline_chain",
+    "hero": "shredder",
+    "branch": false,
+    "title": "锯链救援",
+    "relics": [
+      "item_dark_carnival_relic_lifeline_chain"
+    ],
+    "gear": [
+      "item_guardian_greaves",
+      "item_kaya_and_sange"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_lifeline_chain_barrier",
+      "item_dark_carnival_affix_shredder_timber_chain_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_shredder_timber_chain_radius_damage"
+    ]
+  },
+  {
+    "id": "replay-warped_saw",
+    "hero": "shredder",
+    "branch": false,
+    "title": "双飞轮",
+    "relics": [
+      "item_dark_carnival_relic_warped_saw"
+    ],
+    "gear": [
+      "item_guardian_greaves",
+      "item_kaya_and_sange"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_shredder_twisted_chakram_range",
+      "item_dark_carnival_affix_shredder_chakram_damage",
+      "item_dark_carnival_affix_shredder_chakram_radius"
+    ]
+  },
+  {
+    "id": "replay-whirlwind_rig",
+    "hero": "shredder",
+    "branch": false,
+    "title": "锯链双旋风",
+    "relics": [
+      "item_dark_carnival_relic_whirlwind_rig"
+    ],
+    "gear": [
+      "item_guardian_greaves",
+      "item_kaya_and_sange"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_whirlwind_rig_whirling_death_pct",
+      "item_dark_carnival_affix_shredder_whirling_death_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_shredder_whirling_death_damage_tree_damage_scale"
+    ]
+  },
+  {
+    "id": "replay-autocannon",
+    "hero": "snapfire",
+    "branch": false,
+    "title": "绝吻自动炮",
+    "relics": [
+      "item_dark_carnival_relic_autocannon"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_autocannon_interval",
+      "item_dark_carnival_affix_snapfire_scatterblast_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_snapfire_scatterblast_AbilityCastRange"
+    ]
+  },
+  {
+    "id": "replay-dragon_shells",
+    "hero": "snapfire",
+    "branch": false,
+    "title": "击退灼烧",
+    "relics": [
+      "item_dark_carnival_relic_dragon_shells"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_dragon_shells_charges",
+      "item_dark_carnival_affix_snapfire_scatterblast_AbilityCastRange",
+      "item_dark_carnival_affix_snapfire_scatterblast_damage"
+    ]
+  },
+  {
+    "id": "replay-sugarsnaps",
+    "hero": "snapfire",
+    "branch": false,
+    "title": "饼干治疗",
+    "relics": [
+      "item_dark_carnival_relic_sugarsnaps"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_sugarsnaps_movement_speed_duration",
+      "item_dark_carnival_affix_snapfire_firesnap_cookie_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_snapfire_firesnap_cookie_impact_damage_target_heal"
+    ]
+  },
+  {
+    "id": "replay-sawed_off_barrel",
+    "hero": "sniper",
+    "branch": false,
+    "title": "锥形爆头",
+    "relics": [
+      "item_dark_carnival_relic_sawed_off_barrel"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_sawed_off_barrel_multiplier_distance",
+      "item_dark_carnival_affix_sniper_headshot_damage_knockback_distance",
+      "item_dark_carnival_affix_sniper_headshot_proc_chance"
+    ]
+  },
+  {
+    "id": "replay-flak_bombs",
+    "hero": "sniper",
+    "branch": false,
+    "title": "榴霰弹连爆",
+    "relics": [
+      "item_dark_carnival_relic_flak_bombs"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_flak_bombs_damage_pct_stun_duration",
+      "item_dark_carnival_affix_sniper_shrapnel_AbilityChargeRestoreTime_AbilityManaCost",
+      "item_dark_carnival_affix_sniper_shrapnel_radius"
+    ]
+  },
+  {
+    "id": "replay-heavy_dice",
+    "hero": "spirit_breaker",
+    "branch": false,
+    "title": "连锁重击",
+    "relics": [
+      "item_dark_carnival_relic_heavy_dice"
+    ],
+    "gear": [
+      "item_trident",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_heavy_dice_chance",
+      "item_dark_carnival_affix_spirit_breaker_greater_bash_chance_pct",
+      "item_dark_carnival_affix_spirit_breaker_greater_bash_damage"
+    ]
+  },
+  {
+    "id": "replay-planeshifting_gauntlets",
+    "hero": "spirit_breaker",
+    "branch": false,
+    "title": "虚无普攻",
+    "relics": [
+      "item_dark_carnival_relic_planeshifting_gauntlets"
+    ],
+    "gear": [
+      "item_trident",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_planeshifting_gauntlets_attack_speed",
+      "item_dark_carnival_affix_spirit_breaker_nether_strike_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_spirit_breaker_nether_strike_AbilityCastRange"
+    ]
+  },
+  {
+    "id": "replay-medic_spring",
+    "hero": "techies",
+    "branch": false,
+    "title": "搭载救援",
+    "relics": [
+      "item_dark_carnival_relic_medic_spring"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_spell_prism"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_medic_spring_heal",
+      "item_dark_carnival_affix_techies_suicide_damage",
+      "item_dark_carnival_affix_techies_suicide_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-berserkers_kit",
+    "hero": "troll_warlord",
+    "branch": false,
+    "title": "飞斧控制",
+    "relics": [
+      "item_dark_carnival_relic_berserkers_kit"
+    ],
+    "gear": [
+      "item_spell_prism",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_berserkers_kit_rage_effect_pct",
+      "item_dark_carnival_affix_troll_warlord_whirling_axes_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_troll_warlord_whirling_axes_damage"
+    ]
+  },
+  {
+    "id": "replay-trick_hatchets",
+    "hero": "troll_warlord",
+    "branch": false,
+    "title": "切形态飞斧",
+    "relics": [
+      "item_dark_carnival_relic_trick_hatchets"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_satanic"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_trick_hatchets_radius_bonus_pct_axe_count",
+      "item_dark_carnival_affix_troll_warlord_whirling_axes_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_troll_warlord_whirling_axes_damage"
+    ]
+  },
+  {
+    "id": "replay-bear_scouts_sash",
+    "hero": "ursa",
+    "branch": false,
+    "title": "熊崽叠怒意",
+    "relics": [
+      "item_dark_carnival_relic_bear_scouts_sash"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_satanic"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_bear_scouts_sash_cub_swipes_modifier",
+      "item_dark_carnival_affix_ursa_fury_swipes_dc_max_swipe_stack",
+      "item_dark_carnival_affix_ursa_fury_swipes_dc_damage_per_stack"
+    ]
+  },
+  {
+    "id": "replay-dirty_claws",
+    "hero": "ursa",
+    "branch": false,
+    "title": "震撼叠怒意",
+    "relics": [
+      "item_dark_carnival_relic_dirty_claws"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_satanic"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_dirty_claws_stacks_applied",
+      "item_dark_carnival_affix_ursa_fury_swipes_dc_max_swipe_stack",
+      "item_dark_carnival_affix_ursa_fury_swipes_dc_damage_per_stack"
+    ]
+  },
+  {
+    "id": "replay-rampage_paws",
+    "hero": "ursa",
+    "branch": false,
+    "title": "激怒连续震地",
+    "relics": [
+      "item_dark_carnival_relic_rampage_paws"
+    ],
+    "gear": [
+      "item_spell_prism",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_rampage_paws_interval",
+      "item_dark_carnival_affix_ursa_enrage_AbilityCooldown",
+      "item_dark_carnival_affix_ursa_enrage_duration"
+    ]
+  },
+  {
+    "id": "replay-sharp_shredders",
+    "hero": "ursa",
+    "branch": false,
+    "title": "击杀续超强力量",
+    "relics": [
+      "item_dark_carnival_relic_sharp_shredders"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_satanic"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_sharp_shredders_base_stacks",
+      "item_dark_carnival_affix_ursa_overpower_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_ursa_overpower_attack_speed_bonus_pct"
+    ]
+  },
+  {
+    "id": "replay-blade_dance",
+    "hero": "ursa",
+    "branch": false,
+    "title": "迅风斩连拍",
+    "relics": [
+      "item_dark_carnival_relic_blade_dance"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_satanic"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_blade_dance_swiftslash",
+      "item_dark_carnival_affix_relic_blade_dance_chance",
+      "item_dark_carnival_affix_ursa_fury_swipes_dc_max_swipe_stack"
+    ],
+    "play": "迅风斩就绪时贴近首领，用连续暴击叠起怒意狂击。超强力量留给持续贴身的窗口。"
+  },
+  {
+    "id": "replay-miasma_fang",
+    "hero": "venomancer",
+    "branch": false,
+    "title": "毒雾传染",
+    "relics": [
+      "item_dark_carnival_relic_miasma_fang"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_miasma_fang_magic_resist_reduction",
+      "item_dark_carnival_affix_venomancer_venomous_gale_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_venomancer_venomous_gale_strike_damage_tick_damage"
+    ]
+  },
+  {
+    "id": "replay-nesting_urn",
+    "hero": "venomancer",
+    "branch": false,
+    "title": "合并蛇棒",
+    "relics": [
+      "item_dark_carnival_relic_nesting_urn"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_nesting_urn_health_pct_damage_pct",
+      "item_dark_carnival_affix_venomancer_plague_ward_ward_base_damage",
+      "item_dark_carnival_affix_venomancer_plague_ward_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-caustic_finale",
+    "hero": "venomancer",
+    "branch": false,
+    "title": "瘴气挂毒引爆",
+    "relics": [
+      "item_dark_carnival_relic_caustic_finale"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_caustic_finale_damage",
+      "item_dark_carnival_affix_relic_caustic_finale_radius",
+      "item_dark_carnival_affix_venomancer_venomous_gale_cast_range_speed"
+    ],
+    "play": "先用瘴气给整群小怪挂减益，优先击杀残血目标，让巨钳的爆炸覆盖其余敌人。"
+  },
+  {
+    "id": "replay-fatal_bonds",
+    "hero": "venomancer",
+    "branch": false,
+    "title": "毒刺连锁分伤",
+    "relics": [
+      "item_dark_carnival_relic_fatal_bonds"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_fatal_bonds_share",
+      "item_dark_carnival_affix_relic_fatal_bonds_duration",
+      "item_dark_carnival_affix_venomancer_venomous_gale_strike_damage_tick_damage"
+    ],
+    "play": "用瘴气和毒刺给多个敌人挂上致命连接，再集火其中一个，让伤害传给其余目标。"
+  },
+  {
+    "id": "replay-rift_aid_kit",
+    "hero": "void_spirit",
+    "branch": false,
+    "title": "异化救援",
+    "relics": [
+      "item_dark_carnival_relic_rift_aid_kit"
+    ],
+    "gear": [
+      "item_trident",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_rift_aid_kit_heal_pct",
+      "item_dark_carnival_affix_void_spirit_dissimilate_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_void_spirit_dissimilate_damage"
+    ]
+  },
+  {
+    "id": "replay-behemoths_sinew",
+    "hero": "windrunner",
+    "branch": false,
+    "title": "强力击成长",
+    "relics": [
+      "item_dark_carnival_relic_behemoths_sinew"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_trident"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_behemoths_sinew_damage_per_marked_kill",
+      "item_dark_carnival_affix_windrunner_powershot_dc_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_windrunner_powershot_dc_slow_slow_duration"
+    ]
+  },
+  {
+    "id": "replay-sunbreeze_twine",
+    "hero": "windrunner",
+    "branch": false,
+    "title": "束缚增益",
+    "relics": [
+      "item_dark_carnival_relic_sunbreeze_twine"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_sunbreeze_twine_buff_duration",
+      "item_dark_carnival_affix_windrunner_windrun_dc_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_windrunner_windrun_dc_AbilityDuration"
+    ]
+  }
+]

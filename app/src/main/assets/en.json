@@ -598,7 +598,7 @@
   ],
   "item_force_field": [
    "Arcanist's Armor",
-   "Active: Mega Shield. Grants nearby allied units a barrier that absorbs 425 pure damage and reflects 25% of damage taken back to the attacker. Lasts 8 seconds. Radius: 1200 Passive: Shield. Grants nearby allies +5 armor and +10% magic resistance. Radius: 1200 Passive: Consecrated. When you take damage, consumes all stacks to grant a barrier that absorbs 120 damage per stack for 5 seconds. Stacks restore one at a time every 4 seconds after you last took damage, up to 3. Each restored stack grants 15% movement speed for 5 seconds.",
+   "Active: Mega Shield. Grants nearby allied units a barrier that absorbs 425 pure damage and reflects 25% of damage taken back to the attacker. Lasts 8 seconds. Radius: 1200 Passive: Shield. Grants nearby allies +5 armor and +10% magic resistance. Radius: 1200 Passive: Consecrated. When you take damage, consumes all stacks to grant a barrier that absorbs 120 damage per stack for 5 seconds. Stacks restore one at a time every 4 seconds after you last took damage, up to 3. Each restored stack grants 15% movement speed for 5 seconds. The barrier bug was fixed in 7038.",
    []
   ],
   "item_force_staff": [
@@ -802,7 +802,7 @@
   ],
   "item_kaya_and_sange": [
    "Kaya and Sange",
-   "",
+   "Item stat upgrades now also improve mana cost reduction.",
    [
     "+16 Strength",
     "+16 Intelligence",
@@ -1856,11 +1856,11 @@
   ],
   "item_dark_carnival_relic_autocannon": [
    "Autocannon",
-   "Mortimer Kisses can be learned at level 1 and gains +1 max level. While Mortimer Kisses is active, Snapfire blasts the closest enemy within 450 range with Scatterblast every 1.0s."
+   "Mortimer Kisses can be learned at level 1 and gains +1 max level. While channeling, Snapfire fires Scatterblast every 0.75 seconds at the closest enemy within 565 range."
   ],
   "item_dark_carnival_relic_aviators_radio": [
    "Aviator's Radio",
-   "Call Down can be learned at level 1. When Homing Missile hits, one Call Down strike lands at the target’s position with 60% of its usual damage and slow duration."
+   "Call Down can be learned at level 1. When Homing Missile hits, one Call Down strike lands at the target’s position with 75% of its usual damage and slow duration."
   ],
   "item_dark_carnival_relic_bandits_net": [
    "Bandit's Net",
@@ -1884,7 +1884,7 @@
   ],
   "item_dark_carnival_relic_berserkers_kit": [
    "Berserker's Kit",
-   "Whirling Axes always apply Berserker's Rage effects. Whirling Axes (Ranged) always Maim, and Whirling Axes (Melee) always Ensnare, at 50% of their normal damage and duration."
+   "Each enemy hit by Whirling Axes takes an instant attack at 50% damage. Ranged axes always maim and melee axes always ensnare. The same multiplier applies to damage and effect duration."
   ],
   "item_dark_carnival_relic_blade_dance": [
    "Yurnero's Katana",
@@ -1916,11 +1916,11 @@
   ],
   "item_dark_carnival_relic_bottomless_gullet": [
    "Bottomless Gullet",
-   "When Catchy Lick kills its primary target, Largo permanently gains 0.5 Strength (3x from Captains) and gains a barrier that blocks damage of all types equal to 5x his Strength for 10 seconds."
+   "When Catchy Lick kills its primary target, Largo permanently gains 0.7 Strength (4x from Captains) and gains a barrier that blocks damage of all types equal to 5x his Strength for 10 seconds."
   ],
   "item_dark_carnival_relic_brightest_core": [
    "Brightest Core",
-   "When Light Strike Array lands, it shoots out 5 fireballs toward the closest enemies within Lina's attack range. Each fireball flies at her attack projectile speed and attacks every enemy it passes through."
+   "When Light Strike Array lands, it shoots out 7 fireballs toward the closest enemies within Lina's attack range. Each fireball flies at her attack projectile speed and attacks every enemy it passes through."
   ],
   "item_dark_carnival_relic_bristleback": [
    "Rigwarl's Backplate",
@@ -2016,7 +2016,7 @@
   ],
   "item_dark_carnival_relic_dirty_claws": [
    "Dirty Claws",
-   "Earthshock applies 1 Fury Swipes stack(s) to each enemy it damages, then deals bonus magical damage equal to the enemy's Fury Swipes bonus damage. Earthshock has 30% spell lifesteal."
+   "Earthshock applies 2 stacks of Fury Swipes to each enemy hit, then deals their Fury Swipes bonus damage as magic damage. Earthshock gains 50% spell lifesteal."
   ],
   "item_dark_carnival_relic_double_bubble": [
    "Double Bubble",
@@ -2040,11 +2040,11 @@
   ],
   "item_dark_carnival_relic_executioners_whetstone": [
    "Executioner's Whetstone",
-   "Each creep Axe kills with Culling Blade adds 20 pure damage to his next Culling Blade that lands near a Captain or Boss. That Culling Blade deals the bonus damage to every enemy it hits."
+   "Each creep Axe kills with Culling Blade adds 25 pure damage to his next Culling Blade that lands near a Captain or Boss. That Culling Blade deals the bonus damage to every enemy it hits."
   ],
   "item_dark_carnival_relic_false_prophets_manuscripts": [
    "False Prophet's Manuscripts",
-   "False Promise can be learned at level 1. After False Promise ends on a hero or whenever an allied hero dies and is revived, they gain 15% movement speed and 20% damage amplification for the rest of the stage, stacking. Oracle receives 1.5x the bonuses."
+   "False Promise can be learned at level 1. After False Promise ends on a hero or whenever an allied hero dies and is revived, they gain 15% movement speed and 15% damage amplification for the rest of the stage, stacking. Oracle receives 1.5x the bonuses."
   ],
   "item_dark_carnival_relic_fatal_bonds": [
    "Ultimyr Hellchains",
@@ -2084,11 +2084,11 @@
   ],
   "item_dark_carnival_relic_frostbound_compass": [
    "Sadron's Fourfold Splinter",
-   "Cold Snap causes icicles to fly out of its target, dealing 100% of the freeze damage to enemies they pass through and applying 50% of Ice Wall's damage and slow. If the target dies, Cold Snap bounces to the nearest enemy within 500 units."
+   "Cold Snap causes icicles to fly out of its target, dealing 125% of the freeze damage to enemies they pass through and applying 65% of Ice Wall's damage and slow. If the target dies, Cold Snap bounces to the nearest enemy within 625 units."
   ],
   "item_dark_carnival_relic_frosty_locket": [
    "Frosty Locket",
-   "Crystal Nova has global cast range. Allies in Crystal Nova's area receive the Glacial Guard barrier from the cast plus 50% of Crystal Nova's damage."
+   "Crystal Nova has global cast range. Allies in Crystal Nova's area receive the Glacial Guard barrier from the cast plus 65% of Crystal Nova's damage."
   ],
   "item_dark_carnival_relic_gatling_core": [
    "Gatling Core",
@@ -2120,7 +2120,7 @@
   ],
   "item_dark_carnival_relic_heavy_dice": [
    "Heavy Dice",
-   "Greater Bash heals you for 50% of its damage. When a bash ends, it can bash the same enemy again at 60% of your Greater Bash proc chance. This can chain indefinitely."
+   "Greater Bash heals you for 65% of its damage. When a bash ends, it can bash the same enemy again at 75% of your Greater Bash proc chance. This can chain indefinitely."
   ],
   "item_dark_carnival_relic_hexbloom_orchid": [
    "Hexbloom Orchid",
@@ -2136,7 +2136,7 @@
   ],
   "item_dark_carnival_relic_imperators_regalia": [
    "Imperator's Regalia",
-   "For every 600 units traveled while affected by Bulldoze, Spirit Breaker leaves a Spirit Clone behind. The first time an enemy comes within 150 units of a clone, it applies a Greater Bash with 50% effectiveness to all enemies within 400 units, then dies. Clones last up to 30s."
+   "While Bulldoze is active, Spirit Breaker leaves a clone every 480 units. When an enemy comes within 190 range, the clone applies Greater Bash at 65% power to all enemies within 500 range, then vanishes. Clones last up to 40 seconds."
   ],
   "item_dark_carnival_relic_ishkafels_kaleidoscope": [
    "Ishkafel's Kaleidoscope",
@@ -2168,7 +2168,7 @@
   ],
   "item_dark_carnival_relic_lifeline_chain": [
    "Lifeline Chain",
-   "Casting Timber Chain grants Timbersaw a barrier equal to 100% of Timber Chain's damage for 10 seconds. Additionally Timber Chain can target allied heroes, also granting them the barrier."
+   "Casting Timber Chain grants a barrier equal to 125% of its damage for 13 seconds. You can target an allied hero to give them the same barrier."
   ],
   "item_dark_carnival_relic_lightning_hands": [
    "Olympian Gauntlets",
@@ -2192,7 +2192,7 @@
   ],
   "item_dark_carnival_relic_miniature_igloo": [
    "Miniature Igloo",
-   "Frostbite lasts 1 seconds longer and can target Crystal Maiden or allies. Friendly Frostbite does not root, heals for 50% of its damage, and enemies that attack the target are Frostbitten for 50% of the duration."
+   "Frostbite lasts 1 second longer and can target allies. Casting it on an enemy also affects allies in its path. Friendly Frostbite heals for 100% of the damage and applies Frostbite to attackers for 50% of the normal duration."
   ],
   "item_dark_carnival_relic_moon_glaive": [
    "Nightsilver Glaive",
@@ -2200,7 +2200,7 @@
   ],
   "item_dark_carnival_relic_moonlit_fletching": [
    "Moonlit Fletching",
-   "Killing a Captain or Boss with Sacred Arrow permanently increases Sacred Arrow's damage by 3%."
+   "Killing a Captain or Boss with Sacred Arrow permanently increases Sacred Arrow's damage by 4%."
   ],
   "item_dark_carnival_relic_moonstrider_saddle": [
    "Moonstrider Saddle",
@@ -2212,7 +2212,7 @@
   ],
   "item_dark_carnival_relic_nesting_urn": [
    "Nesting Urn",
-   "Casting Plague Ward absorbs your other Plague Wards within 200 units into a greater Plague Ward with a refreshed duration, 85% of their combined max health and 85% of their combined damage."
+   "Casting Plague Ward absorbs your other Plague Wards within 200 units into a greater Plague Ward with a refreshed duration, 110% of their combined max health and 110% of their combined damage."
   ],
   "item_dark_carnival_relic_nishai_totem": [
    "Nishai Totem",
@@ -2236,7 +2236,7 @@
   ],
   "item_dark_carnival_relic_planeshifting_gauntlets": [
    "Planeshifting Gauntlets",
-   "Nether Strike can be learned at level 1 and gains +1 max level. After casting it, Spirit Breaker becomes ethereal for 6 seconds but can still attack. He gains 75 to both attack and movement speed and a 25% boost to the chance of random effects triggering."
+   "Nether Strike can be learned at level 1 and gains +1 max level. After casting it, Spirit Breaker becomes ethereal for 6 seconds but can still attack. He gains 95 to both attack and movement speed and a 35% boost to the chance of random effects triggering."
   ],
   "item_dark_carnival_relic_pocket_mirror": [
    "Pocket Mirror",
@@ -2268,7 +2268,7 @@
   ],
   "item_dark_carnival_relic_quantum_knuckles": [
    "Quantum Knuckles",
-   "Each enemy pulled by Vacuum grants 3 Intelligence for 12s. While active, your attacks cleave for 30% of their damage in an area 100% the size of Vacuum's radius."
+   "Each enemy pulled by Vacuum grants 4 Intelligence for 15s. While active, your attacks cleave for 40% of their damage in an area 125% the size of Vacuum's radius."
   ],
   "item_dark_carnival_relic_rage_band": [
    "Rage Band",
@@ -2296,11 +2296,11 @@
   ],
   "item_dark_carnival_relic_restless_round": [
    "Restless Round",
-   "When Dead Shot hits an enemy, a revenant rises and circles where it was struck for up to 4 seconds. It vanishes after one full circle or after striking 1 time(s), dealing The Calling's damage and silence to the enemies it touches. Each enemy can only be struck once per revenant. Hitting a Captain raises 2 revenants. Requires The Calling to be learned."
+   "When Dead Shot hits an enemy, a revenant rises and circles where it was struck for up to 5 seconds. It vanishes after one full circle or after striking 2 time(s), dealing The Calling's damage and silence to the enemies it touches. Each enemy can only be struck once per revenant. Hitting a Captain raises 3 revenants. Requires The Calling to be learned."
   ],
   "item_dark_carnival_relic_revenant_charm": [
    "Revenant Charm",
-   "The Calling no longer forms a ring. Instead, its revenants rise as invulnerable spirits that hunt nearby enemies, moving at a speed equal to The Calling's radius. Each revenant attack deals The Calling's damage and applies its silence and slow. Revenants last as long as The Calling and attack every 2.25 seconds."
+   "The Calling no longer forms a ring. Instead, its revenants rise as invulnerable spirits that hunt nearby enemies, moving at a speed equal to The Calling's radius. Each revenant attack deals The Calling's damage and applies its silence and slow. Revenants last as long as The Calling and attack every 1.75 seconds."
   ],
   "item_dark_carnival_relic_reverberating_gloves": [
    "Reverberating Gloves",
@@ -2308,11 +2308,11 @@
   ],
   "item_dark_carnival_relic_rift_aid_kit": [
    "Rift Aid Kit",
-   "Increases Dissimilate's phase duration to 1.5 seconds. Void Spirit can load allied units into Dissimilate who are within 350 units. Additionally opens a portal next to every allied hero not nearby. Loaded allies travel with him to the exit portal and upon exiting, all receive a heal for 50% of Dissimilate's damage."
+   "Increases Dissimilate's phase duration to 1.5 seconds. Void Spirit can load allied units into Dissimilate who are within 350 units. Additionally opens a portal next to every allied hero not nearby. Loaded allies travel with him to the exit portal and upon exiting, all receive a heal for 65% of Dissimilate's damage."
   ],
   "item_dark_carnival_relic_rocket_rig": [
    "Rocket Rig",
-   "Rocket Barrage lasts 1 second(s) longer. Rocket Barrage becomes ally or ground targeted with 650 cast range. Targeting an ally makes them fire the barrage. Targeting the ground deploys a turret that fires the barrage and is invulnerable to enemies."
+   "Rocket Barrage lasts an extra 1.5 seconds. Cast it within 815 range on an ally to fire rockets from them or on the ground to deploy an invulnerable rocket turret."
   ],
   "item_dark_carnival_relic_royal_escort_sash": [
    "Royal Escort Sash",
@@ -2328,7 +2328,7 @@
   ],
   "item_dark_carnival_relic_sawed_off_barrel": [
    "Sawed-off Barrel",
-   "Cast Headshot to attack every enemy in a 600-unit cone. Each hit guarantees a Headshot with 2× Headshot damage and 10× slow. The knockback multiplier is 50% of the slow multiplier. Costs 40 mana. Cooldown 8 seconds."
+   "Cast Headshot to attack every enemy in a 750-unit cone. Each hit guarantees a Headshot with 2.5× Headshot damage and 13× slow. The knockback multiplier is 65% of the slow multiplier. Cooldown 6 seconds. Costs 30 mana."
   ],
   "item_dark_carnival_relic_scattering_prism": [
    "Scattering Prism",
@@ -2336,7 +2336,7 @@
   ],
   "item_dark_carnival_relic_sea_legs": [
    "Sea Legs",
-   "While affected by X Marks the Spot, every 300 distance you move summons a Torrent at your location that deals 60% of its damage."
+   "While affected by X Marks the Spot, every 300 distance you move summons a Torrent at your location that deals 75% of its damage."
   ],
   "item_dark_carnival_relic_seed_repeater": [
    "Seed Repeater",
@@ -2352,7 +2352,7 @@
   ],
   "item_dark_carnival_relic_shadowhawks_charm": [
    "Shadowhawk's Charm",
-   "Raven's Veil can be learned at level 1 and gains +1 max level. Raven's Veil also grants its buff to allies as it spreads. Triggering a mark reduces the cooldown of Kez's ability with the longest cooldown and its paired ability by 3s, and grants 3s of Raven's Veil invisibility."
+   "Raven's Veil can be learned at level 1 and gains +1 max level. Raven's Veil also grants its buff to allies as it spreads. Triggering a mark reduces the cooldown of Kez's ability with the longest cooldown and its paired ability by 4s, and grants 4s of Raven's Veil invisibility."
   ],
   "item_dark_carnival_relic_sharp_shredders": [
    "Sharp Shredders",
@@ -2404,7 +2404,7 @@
   ],
   "item_dark_carnival_relic_squirrel_scope": [
    "Squirrel Scope",
-   "Sharpshooter can be learned at level 1 and gains +1 max level. Killing an enemy Captain with Sharpshooter refreshes its cooldown and permanently grants 1% Spell Amplification, up to 5% per stage."
+   "Sharpshooter can be learned at level 1, gains +1 max level and costs 50% less mana. Killing a captain with it resets the cooldown and grants 2% permanent spell amplification. Up to 5 captains count per stage."
   ],
   "item_dark_carnival_relic_starcallers_sight": [
    "Starcaller's Sight",
@@ -2428,7 +2428,7 @@
   ],
   "item_dark_carnival_relic_sugarsnaps": [
    "Sugarsnaps",
-   "Firesnap Cookie heals its target for the cookie's impact damage. After landing, the target gains 40% movement speed for 2s."
+   "Firesnap Cookie adds 50% of Snapfire’s strength to its impact damage and heals the target for the damage dealt. After landing, the target gains 40% movement speed for 2 seconds."
   ],
   "item_dark_carnival_relic_sun_beam": [
    "Bright Feather",
@@ -2444,7 +2444,7 @@
   ],
   "item_dark_carnival_relic_supernova": [
    "Phoenix Ash",
-   "Upon dying, turn into a burning sun that burns nearby enemies for 40 + 100% of your Strength as magical damage per second. After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities. The sun can take 8 hits. Phoenix Ash can trigger once per round, even while your items are muted."
+   "Upon dying, turn into a burning sun that burns nearby enemies for 40 + 100% of your Strength as magical damage per second. After 6 seconds the sun explodes, stunning nearby enemies for 1.5 seconds and reviving you with full health and mana and refreshed abilities. The sun can take 10 hits. Phoenix Ash can trigger once per round, even while your items are muted."
   ],
   "item_dark_carnival_relic_swan_song_score": [
    "Swan Song Score",
@@ -2484,7 +2484,7 @@
   ],
   "item_dark_carnival_relic_trick_hatchets": [
    "Trick Hatchets",
-   "After switching to Ranged Form, Troll Warlord's first attack also throws a Whirling Axe (Ranged) at each of up to 1 different random enemies within 700 range. After switching to Melee Form, his first attack releases a single Whirling Axe (Melee) that whirls around him. Cooldown: 3s"
+   "After switching to ranged form, your first attack throws a ranged Whirling Axe at each of up to 2 different random enemies within 875 range. After switching to melee form, your first attack releases a single melee axe that spins around you. Cooldown 2.25 seconds."
   ],
   "item_dark_carnival_relic_unicycle": [
    "Unicycle",
@@ -2512,11 +2512,11 @@
   ],
   "item_dark_carnival_relic_whirlwind_rig": [
    "Whirlwind Rig",
-   "Timber Chain triggers Whirling Death at 40% power when it latches and again when Timbersaw arrives."
+   "Timber Chain triggers Whirling Death at 65% power when it latches and again when Timbersaw arrives."
   ],
   "item_dark_carnival_relic_wild_raptors": [
    "Slom Whistle",
-   "Summons 2 raptors that circle you. They dive at nearby enemies, dealing 5 plus 75% of your strength as damage and rooting them for 0.8 seconds."
+   "Summons 2 raptors that circle you. Every 3 seconds they dive at nearby enemies, dealing 5 plus 75% of your strength as damage and rooting them for 0.8 seconds."
   ],
   "item_dark_carnival_relic_wingmans_badge": [
    "Wingman's Badge",
@@ -2544,7 +2544,7 @@
   ],
   "item_dark_carnival_relic_fertile_wraps": [
    "Fertile Wraps",
-   "Enemies that die while under the effects of Eldritch Grasp have a 50% chance to spawn a Cosmic Horror. Requires Cosmic Horrors to be learned."
+   "Enemies that die while under the effects of Eldritch Grasp have a 65% chance to spawn a Cosmic Horror. Requires Cosmic Horrors to be learned."
   ],
   "item_dark_carnival_relic_gleaming_hammer": [
    "Gleaming Hammer",
@@ -3033,36 +3033,36 @@
   ],
   "item_dark_carnival_affix_hoodwink_bushwack_trap_radius": [
    "Bushwhack · Area of effect",
-   "Area of effect 50/75/100/125.",
+   "Area of effect 65/100/135/170.",
    [
-    "Area of effect 50",
-    "Area of effect 75",
+    "Area of effect 65",
     "Area of effect 100",
-    "Area of effect 125"
+    "Area of effect 135",
+    "Area of effect 170"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_hoodwink_bushwack_total_damage": [
    "Bushwhack · Total damage",
-   "Total damage 100/150/200/250.",
+   "Total damage 125/190/255/320.",
    [
-    "Total damage 100",
-    "Total damage 150",
-    "Total damage 200",
-    "Total damage 250"
+    "Total damage 125",
+    "Total damage 190",
+    "Total damage 255",
+    "Total damage 320"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_hoodwink_bushwack_AbilityCooldown_AbilityManaCost": [
    "Bushwhack · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -3117,24 +3117,24 @@
   ],
   "item_dark_carnival_affix_hoodwink_sharpshooter_max_damage": [
    "Sharpshooter · Max damage",
-   "Max damage 350/525/700/875.",
+   "Max damage 440/660/880/1100.",
    [
-    "Max damage 350",
-    "Max damage 525",
-    "Max damage 700",
-    "Max damage 875"
+    "Max damage 440",
+    "Max damage 660",
+    "Max damage 880",
+    "Max damage 1100"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_hoodwink_sharpshooter_AbilityCooldown_AbilityManaCost": [
    "Sharpshooter · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -3189,24 +3189,24 @@
   ],
   "item_dark_carnival_affix_hoodwink_decoy_AbilityCooldown_AbilityManaCost": [
    "Decoy · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_hoodwink_decoy_sharpshooter_damage_pct_detonate_radius": [
    "Decoy · Sharpshooter damage, Bushwhack radius",
-   "Sharpshooter damage 20%/25%/30%/35%. Bushwhack radius 50/75/100/125.",
+   "Sharpshooter damage 26%/32%/38%/44%. Bushwhack radius 65/100/135/170.",
    [
-    "Sharpshooter damage 20%, Bushwhack radius 50",
-    "Sharpshooter damage 25%, Bushwhack radius 75",
-    "Sharpshooter damage 30%, Bushwhack radius 100",
-    "Sharpshooter damage 35%, Bushwhack radius 125"
+    "Sharpshooter damage 26%, Bushwhack radius 65",
+    "Sharpshooter damage 32%, Bushwhack radius 100",
+    "Sharpshooter damage 38%, Bushwhack radius 135",
+    "Sharpshooter damage 44%, Bushwhack radius 170"
    ],
    "",
    []
@@ -3549,36 +3549,36 @@
   ],
   "item_dark_carnival_affix_techies_suicide_radius": [
    "Blast Off! · Explosion radius",
-   "Explosion radius 50/75/100/125.",
+   "Explosion radius 65/100/135/170.",
    [
-    "Explosion radius 50",
-    "Explosion radius 75",
+    "Explosion radius 65",
     "Explosion radius 100",
-    "Explosion radius 125"
+    "Explosion radius 135",
+    "Explosion radius 170"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_techies_suicide_damage": [
    "Blast Off! · Full damage",
-   "Full damage 175/250/325/400.",
+   "Full damage 220/315/410/505.",
    [
-    "Full damage 175",
-    "Full damage 250",
-    "Full damage 325",
-    "Full damage 400"
+    "Full damage 220",
+    "Full damage 315",
+    "Full damage 410",
+    "Full damage 505"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_techies_suicide_AbilityCooldown_AbilityManaCost": [
    "Blast Off! · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -3957,12 +3957,12 @@
   ],
   "item_dark_carnival_affix_kez_grappling_claw_talon_toss_AbilityCooldown_AbilityManaCost": [
    "Grappling Claw / Talon Toss · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%. Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%. Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%, Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%, Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%, Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%, Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%, Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%, Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%, Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%, Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -4125,36 +4125,36 @@
   ],
   "item_dark_carnival_affix_venomancer_venomous_gale_AbilityCooldown_AbilityManaCost": [
    "Venomous Gale · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_venomancer_venomous_gale_cast_range_speed": [
    "Venomous Gale · Cast range, Projectile speed",
-   "Cast range 250/300/350/400. Projectile speed 325/450/525/600.",
+   "Cast range 315/380/445/510. Projectile speed 410/565/660/750.",
    [
-    "Cast range 250, Projectile speed 325",
-    "Cast range 300, Projectile speed 450",
-    "Cast range 350, Projectile speed 525",
-    "Cast range 400, Projectile speed 600"
+    "Cast range 315, Projectile speed 410",
+    "Cast range 380, Projectile speed 565",
+    "Cast range 445, Projectile speed 660",
+    "Cast range 510, Projectile speed 750"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_venomancer_venomous_gale_strike_damage_tick_damage": [
    "Venomous Gale · Initial damage, Damage per tick",
-   "Initial damage 75/100/125/150. Damage per tick 30/45/60/75.",
+   "Initial damage 100/130/160/190. Damage per tick 40/60/80/100.",
    [
-    "Initial damage 75, Damage per tick 30",
-    "Initial damage 100, Damage per tick 45",
-    "Initial damage 125, Damage per tick 60",
-    "Initial damage 150, Damage per tick 75"
+    "Initial damage 100, Damage per tick 40",
+    "Initial damage 130, Damage per tick 60",
+    "Initial damage 160, Damage per tick 80",
+    "Initial damage 190, Damage per tick 100"
    ],
    "",
    []
@@ -4221,24 +4221,24 @@
   ],
   "item_dark_carnival_affix_venomancer_plague_ward_AbilityCooldown_AbilityManaCost": [
    "Plague Ward · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_venomancer_plague_ward_ward_base_damage": [
    "Plague Ward · Ward damage, Ward hp",
-   "Ward damage 20/30/40/50. Ward hp 50/100/150/200.",
+   "Ward damage 25/40/55/70. Ward hp 65/130/195/260.",
    [
-    "Ward damage 20, Ward hp 50",
-    "Ward damage 30, Ward hp 100",
-    "Ward damage 40, Ward hp 150",
-    "Ward damage 50, Ward hp 200"
+    "Ward damage 25, Ward hp 65",
+    "Ward damage 40, Ward hp 130",
+    "Ward damage 55, Ward hp 195",
+    "Ward damage 70, Ward hp 260"
    ],
    "",
    []
@@ -4329,36 +4329,36 @@
   ],
   "item_dark_carnival_affix_largo_catchy_lick_damage": [
    "Catchy Lick · Bonus hp regen, Damage",
-   "Bonus hp regen 3/4/5/6. Damage 100/150/200/250.",
+   "Bonus hp regen 5/6/7/8. Damage 125/190/255/320.",
    [
-    "Bonus hp regen 3, Damage 100",
-    "Bonus hp regen 4, Damage 150",
-    "Bonus hp regen 5, Damage 200",
-    "Bonus hp regen 6, Damage 250"
+    "Bonus hp regen 5, Damage 125",
+    "Bonus hp regen 6, Damage 190",
+    "Bonus hp regen 7, Damage 255",
+    "Bonus hp regen 8, Damage 320"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_largo_catchy_lick_AbilityCooldown_AbilityManaCost": [
    "Catchy Lick · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_largo_catchy_lick_pull_cast_range": [
    "Catchy Lick · Cast range, Enemy pull distance, Ally pull distance",
-   "Cast range 100/150/200/250. Enemy pull distance 50/75/100/125. Ally pull distance 50/75/100/125.",
+   "Cast range 125/190/255/320. Enemy pull distance 65/100/135/170. Ally pull distance 65/100/135/170.",
    [
-    "Cast range 100, Enemy pull distance 50, Ally pull distance 50",
-    "Cast range 150, Enemy pull distance 75, Ally pull distance 75",
-    "Cast range 200, Enemy pull distance 100, Ally pull distance 100",
-    "Cast range 250, Enemy pull distance 125, Ally pull distance 125"
+    "Cast range 125, Enemy pull distance 65, Ally pull distance 65",
+    "Cast range 190, Enemy pull distance 100, Ally pull distance 100",
+    "Cast range 255, Enemy pull distance 135, Ally pull distance 135",
+    "Cast range 320, Enemy pull distance 170, Ally pull distance 170"
    ],
    "",
    []
@@ -4521,36 +4521,36 @@
   ],
   "item_dark_carnival_affix_snapfire_scatterblast_damage": [
    "Scatterblast · Damage",
-   "Damage 100/150/200/250.",
+   "Damage 125/190/255/320.",
    [
-    "Damage 100",
-    "Damage 150",
-    "Damage 200",
-    "Damage 250"
+    "Damage 125",
+    "Damage 190",
+    "Damage 255",
+    "Damage 320"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_snapfire_scatterblast_AbilityCastRange": [
    "Scatterblast · Cast range, Point-blank range, End width",
-   "Cast range 100/125/150/175. Point-blank range 50/75/100/125. End width 50/75/100/125.",
+   "Cast range 130/160/190/220. Point-blank range 65/100/135/170. End width 65/100/135/170.",
    [
-    "Cast range 100, Point-blank range 50, End width 50",
-    "Cast range 125, Point-blank range 75, End width 75",
-    "Cast range 150, Point-blank range 100, End width 100",
-    "Cast range 175, Point-blank range 125, End width 125"
+    "Cast range 130, Point-blank range 65, End width 65",
+    "Cast range 160, Point-blank range 100, End width 100",
+    "Cast range 190, Point-blank range 135, End width 135",
+    "Cast range 220, Point-blank range 170, End width 170"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_snapfire_scatterblast_AbilityCooldown_AbilityManaCost": [
    "Scatterblast · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -4569,36 +4569,36 @@
   ],
   "item_dark_carnival_affix_snapfire_firesnap_cookie_impact_damage_target_heal": [
    "Firesnap Cookie · Impact damage",
-   "Impact damage 100/150/200/250.",
+   "Impact damage 125/190/255/320.",
    [
-    "Impact damage 100",
-    "Impact damage 150",
-    "Impact damage 200",
-    "Impact damage 250"
+    "Impact damage 125",
+    "Impact damage 190",
+    "Impact damage 255",
+    "Impact damage 320"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_snapfire_firesnap_cookie_impact_radius": [
    "Firesnap Cookie · Impact radius",
-   "Impact radius 50/75/100/125.",
+   "Impact radius 65/100/135/170.",
    [
-    "Impact radius 50",
-    "Impact radius 75",
+    "Impact radius 65",
     "Impact radius 100",
-    "Impact radius 125"
+    "Impact radius 135",
+    "Impact radius 170"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_snapfire_firesnap_cookie_AbilityCooldown_AbilityManaCost": [
    "Firesnap Cookie · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -4665,48 +4665,48 @@
   ],
   "item_dark_carnival_affix_snapfire_mortimer_kisses_damage_per_impact_burn_damage": [
    "Mortimer Kisses · Damage per glob, Burn dps",
-   "Damage per glob 80/120/160/200. Burn dps 35/50/65/80.",
+   "Damage per glob 100/150/200/250. Burn dps 45/65/85/105.",
    [
-    "Damage per glob 80, Burn dps 35",
-    "Damage per glob 120, Burn dps 50",
-    "Damage per glob 160, Burn dps 65",
-    "Damage per glob 200, Burn dps 80"
+    "Damage per glob 100, Burn dps 45",
+    "Damage per glob 150, Burn dps 65",
+    "Damage per glob 200, Burn dps 85",
+    "Damage per glob 250, Burn dps 105"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_snapfire_mortimer_kisses_burn_ground_duration_impact_radius": [
    "Mortimer Kisses · Firespit pool duration, Impact radius",
-   "Firespit pool duration 1.25 s/1.5 s/1.75 s/2 s. Impact radius 30/60/90/120.",
+   "Firespit pool duration 1.75 s/2 s/2.25 s/2.5 s. Impact radius 40/80/120/160.",
    [
-    "Firespit pool duration 1.25 s, Impact radius 30",
-    "Firespit pool duration 1.5 s, Impact radius 60",
-    "Firespit pool duration 1.75 s, Impact radius 90",
-    "Firespit pool duration 2 s, Impact radius 120"
+    "Firespit pool duration 1.75 s, Impact radius 40",
+    "Firespit pool duration 2 s, Impact radius 80",
+    "Firespit pool duration 2.25 s, Impact radius 120",
+    "Firespit pool duration 2.5 s, Impact radius 160"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_snapfire_mortimer_kisses_projectile_count": [
    "Mortimer Kisses · Glob count",
-   "Glob count 1/2/3/4.",
+   "Glob count 2/3/4/5.",
    [
-    "Glob count 1",
     "Glob count 2",
     "Glob count 3",
-    "Glob count 4"
+    "Glob count 4",
+    "Glob count 5"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_snapfire_mortimer_kisses_AbilityCooldown_AbilityManaCost": [
    "Mortimer Kisses · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -4737,36 +4737,36 @@
   ],
   "item_dark_carnival_affix_mirana_starfall_damage": [
    "Starstorm · Damage",
-   "Damage 100/150/200/250.",
+   "Damage 125/190/255/320.",
    [
-    "Damage 100",
-    "Damage 150",
-    "Damage 200",
-    "Damage 250"
+    "Damage 125",
+    "Damage 190",
+    "Damage 255",
+    "Damage 320"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_mirana_starfall_radius": [
    "Starstorm · Radius, Secondary star radius",
-   "Radius 75/100/125/150. Secondary star radius 75/100/125/150.",
+   "Radius 100/130/160/190. Secondary star radius 100/130/160/190.",
    [
-    "Radius 75, Secondary star radius 75",
     "Radius 100, Secondary star radius 100",
-    "Radius 125, Secondary star radius 125",
-    "Radius 150, Secondary star radius 150"
+    "Radius 130, Secondary star radius 130",
+    "Radius 160, Secondary star radius 160",
+    "Radius 190, Secondary star radius 190"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_mirana_starfall_AbilityCooldown_AbilityManaCost": [
    "Starstorm · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -4785,24 +4785,24 @@
   ],
   "item_dark_carnival_affix_mirana_arrow_arrow_bonus_damage": [
    "Sacred Arrow · Maximum bonus damage",
-   "Maximum bonus damage 100/150/200/250.",
+   "Maximum bonus damage 125/190/255/320.",
    [
-    "Maximum bonus damage 100",
-    "Maximum bonus damage 150",
-    "Maximum bonus damage 200",
-    "Maximum bonus damage 250"
+    "Maximum bonus damage 125",
+    "Maximum bonus damage 190",
+    "Maximum bonus damage 255",
+    "Maximum bonus damage 320"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_mirana_arrow_AbilityCooldown_AbilityManaCost": [
    "Sacred Arrow · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -4917,36 +4917,36 @@
   ],
   "item_dark_carnival_affix_lina_dragon_slave_damage": [
    "Dragon Slave · Damage",
-   "Damage 100/150/200/250.",
+   "Damage 125/190/255/320.",
    [
-    "Damage 100",
-    "Damage 150",
-    "Damage 200",
-    "Damage 250"
+    "Damage 125",
+    "Damage 190",
+    "Damage 255",
+    "Damage 320"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_lina_dragon_slave_width": [
    "Dragon Slave · Width, Dragon Slave end width",
-   "Width 30/60/90/120. Dragon Slave end width 30/60/90/120.",
+   "Width 40/80/120/160. Dragon Slave end width 40/80/120/160.",
    [
-    "Width 30, Dragon Slave end width 30",
-    "Width 60, Dragon Slave end width 60",
-    "Width 90, Dragon Slave end width 90",
-    "Width 120, Dragon Slave end width 120"
+    "Width 40, Dragon Slave end width 40",
+    "Width 80, Dragon Slave end width 80",
+    "Width 120, Dragon Slave end width 120",
+    "Width 160, Dragon Slave end width 160"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_lina_dragon_slave_AbilityCooldown_AbilityManaCost": [
    "Dragon Slave · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -5313,36 +5313,36 @@
   ],
   "item_dark_carnival_affix_sniper_shrapnel_damage": [
    "Shrapnel · Damage",
-   "Damage 20/35/50/65.",
+   "Damage 25/45/65/85.",
    [
-    "Damage 20",
-    "Damage 35",
-    "Damage 50",
-    "Damage 65"
+    "Damage 25",
+    "Damage 45",
+    "Damage 65",
+    "Damage 85"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_sniper_shrapnel_radius": [
    "Shrapnel · Area of effect",
-   "Area of effect 50/75/100/125.",
+   "Area of effect 65/100/135/170.",
    [
-    "Area of effect 50",
-    "Area of effect 75",
+    "Area of effect 65",
     "Area of effect 100",
-    "Area of effect 125"
+    "Area of effect 135",
+    "Area of effect 170"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_sniper_shrapnel_AbilityChargeRestoreTime_AbilityManaCost": [
    "Shrapnel · Charge restore time, Mana cost",
-   "Charge restore time reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Charge restore time reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Charge restore time reduction 8%, Mana cost reduction 4%",
-    "Charge restore time reduction 12%, Mana cost reduction 6%",
-    "Charge restore time reduction 16%, Mana cost reduction 8%",
-    "Charge restore time reduction 20%, Mana cost reduction 10%"
+    "Charge restore time reduction 10%, Mana cost reduction 7%",
+    "Charge restore time reduction 15%, Mana cost reduction 10%",
+    "Charge restore time reduction 20%, Mana cost reduction 13%",
+    "Charge restore time reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -5505,36 +5505,36 @@
   ],
   "item_dark_carnival_affix_shredder_whirling_death_radius": [
    "Whirling Death · Radius, Attributes per unit hit",
-   "Radius 50/75/100/125. Attributes per unit hit 0.25/0.5/0.75/1.",
+   "Radius 65/100/135/170. Attributes per unit hit 0.35/0.65/0.95/1.25.",
    [
-    "Radius 50, Attributes per unit hit 0.25",
-    "Radius 75, Attributes per unit hit 0.5",
-    "Radius 100, Attributes per unit hit 0.75",
-    "Radius 125, Attributes per unit hit 1"
+    "Radius 65, Attributes per unit hit 0.35",
+    "Radius 100, Attributes per unit hit 0.65",
+    "Radius 135, Attributes per unit hit 0.95",
+    "Radius 170, Attributes per unit hit 1.25"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_shredder_whirling_death_damage_tree_damage_scale": [
    "Whirling Death · Damage, Tree bonus damage",
-   "Damage 80/120/160/200. Tree bonus damage 6/8/10/12.",
+   "Damage 100/150/200/250. Tree bonus damage 8/11/14/17.",
    [
-    "Damage 80, Tree bonus damage 6",
-    "Damage 120, Tree bonus damage 8",
-    "Damage 160, Tree bonus damage 10",
-    "Damage 200, Tree bonus damage 12"
+    "Damage 100, Tree bonus damage 8",
+    "Damage 150, Tree bonus damage 11",
+    "Damage 200, Tree bonus damage 14",
+    "Damage 250, Tree bonus damage 17"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_shredder_whirling_death_AbilityCooldown_AbilityManaCost": [
    "Whirling Death · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -5553,36 +5553,36 @@
   ],
   "item_dark_carnival_affix_shredder_timber_chain_AbilityCastRange_speed": [
    "Timber Chain · Cast range, Speed",
-   "Cast range 150/225/300/375. Speed 300/450/600/750.",
+   "Cast range 190/285/380/475. Speed 375/565/755/945.",
    [
-    "Cast range 150, Speed 300",
-    "Cast range 225, Speed 450",
-    "Cast range 300, Speed 600",
-    "Cast range 375, Speed 750"
+    "Cast range 190, Speed 375",
+    "Cast range 285, Speed 565",
+    "Cast range 380, Speed 755",
+    "Cast range 475, Speed 945"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_shredder_timber_chain_radius_damage": [
    "Timber Chain · Radius, Damage",
-   "Radius 40/60/80/100. Damage 80/120/160/200.",
+   "Radius 50/75/100/125. Damage 100/150/200/250.",
    [
-    "Radius 40, Damage 80",
-    "Radius 60, Damage 120",
-    "Radius 80, Damage 160",
-    "Radius 100, Damage 200"
+    "Radius 50, Damage 100",
+    "Radius 75, Damage 150",
+    "Radius 100, Damage 200",
+    "Radius 125, Damage 250"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_shredder_timber_chain_AbilityCooldown_AbilityManaCost": [
    "Timber Chain · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -5601,36 +5601,36 @@
   ],
   "item_dark_carnival_affix_shredder_reactive_armor_bonus_armor_bonus_hp_regen": [
    "Reactive Armor · Bonus armor, Bonus hp regen",
-   "Bonus armor 0.1/0.15/0.2/0.25. Bonus hp regen 0.1/0.15/0.2/0.25.",
+   "Bonus armor 0.15/0.25/0.35/0.45. Bonus hp regen 0.15/0.25/0.35/0.45.",
    [
-    "Bonus armor 0.1, Bonus hp regen 0.1",
     "Bonus armor 0.15, Bonus hp regen 0.15",
-    "Bonus armor 0.2, Bonus hp regen 0.2",
-    "Bonus armor 0.25, Bonus hp regen 0.25"
+    "Bonus armor 0.25, Bonus hp regen 0.25",
+    "Bonus armor 0.35, Bonus hp regen 0.35",
+    "Bonus armor 0.45, Bonus hp regen 0.45"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_shredder_reactive_armor_stack_limit": [
    "Reactive Armor · Max stacks",
-   "Max stacks 4/6/8/10.",
+   "Max stacks 5/8/11/14.",
    [
-    "Max stacks 4",
-    "Max stacks 6",
+    "Max stacks 5",
     "Max stacks 8",
-    "Max stacks 10"
+    "Max stacks 11",
+    "Max stacks 14"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_shredder_reactive_armor_stack_duration": [
    "Reactive Armor · Stack duration",
-   "Stack duration 1.25 s/1.5 s/1.75 s/2 s.",
+   "Stack duration 1.75 s/2 s/2.25 s/2.5 s.",
    [
-    "Stack duration 1.25 s",
-    "Stack duration 1.5 s",
     "Stack duration 1.75 s",
-    "Stack duration 2 s"
+    "Stack duration 2 s",
+    "Stack duration 2.25 s",
+    "Stack duration 2.5 s"
    ],
    "",
    []
@@ -6261,24 +6261,24 @@
   ],
   "item_dark_carnival_affix_kunkka_x_marks_the_spot_return_damage": [
    "X Marks the Spot · Return damage",
-   "Return damage 100/150/200/250.",
+   "Return damage 125/190/255/320.",
    [
-    "Return damage 100",
-    "Return damage 150",
-    "Return damage 200",
-    "Return damage 250"
+    "Return damage 125",
+    "Return damage 190",
+    "Return damage 255",
+    "Return damage 320"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_kunkka_x_marks_the_spot_ally_ms_armor": [
    "X Marks the Spot · Bonus movement speed, Bonus armor",
-   "Bonus movement speed 6%/9%/12%/15%. Bonus armor 3/4/5/6.",
+   "Bonus movement speed 8%/12%/16%/20%. Bonus armor 5/6/7/8.",
    [
-    "Bonus movement speed 6%, Bonus armor 3",
-    "Bonus movement speed 9%, Bonus armor 4",
-    "Bonus movement speed 12%, Bonus armor 5",
-    "Bonus movement speed 15%, Bonus armor 6"
+    "Bonus movement speed 8%, Bonus armor 5",
+    "Bonus movement speed 12%, Bonus armor 6",
+    "Bonus movement speed 16%, Bonus armor 7",
+    "Bonus movement speed 20%, Bonus armor 8"
    ],
    "",
    []
@@ -6645,36 +6645,36 @@
   ],
   "item_dark_carnival_affix_axe_berserkers_call_radius": [
    "Berserker's Call · Bonus armor, Bonus attack speed",
-   "Bonus armor 6/9/12/15. Bonus attack speed 15/30/45/60.",
+   "Bonus armor 8/12/16/20. Bonus attack speed 20/40/60/80.",
    [
-    "Bonus armor 6, Bonus attack speed 15",
-    "Bonus armor 9, Bonus attack speed 30",
-    "Bonus armor 12, Bonus attack speed 45",
-    "Bonus armor 15, Bonus attack speed 60"
+    "Bonus armor 8, Bonus attack speed 20",
+    "Bonus armor 12, Bonus attack speed 40",
+    "Bonus armor 16, Bonus attack speed 60",
+    "Bonus armor 20, Bonus attack speed 80"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_axe_berserkers_call_bonus_armor": [
    "Berserker's Call · Radius, Duration",
-   "Radius 50/75/100/125. Duration 0.5 s/0.75 s/1 s/1.25 s.",
+   "Radius 65/100/135/170. Duration 0.7 s/1 s/1.3 s/1.6 s.",
    [
-    "Radius 50, Duration 0.5 s",
-    "Radius 75, Duration 0.75 s",
+    "Radius 65, Duration 0.7 s",
     "Radius 100, Duration 1 s",
-    "Radius 125, Duration 1.25 s"
+    "Radius 135, Duration 1.3 s",
+    "Radius 170, Duration 1.6 s"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_axe_berserkers_call_AbilityCooldown_AbilityManaCost": [
    "Berserker's Call · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -6777,36 +6777,36 @@
   ],
   "item_dark_carnival_affix_axe_culling_blade_dc_leap_distance": [
    "Culling Blade · Leap distance, Cast range",
-   "Leap distance 100/175/250/325. Cast range 100/175/250/325.",
+   "Leap distance 125/220/315/410. Cast range 125/220/315/410.",
    [
-    "Leap distance 100, Cast range 100",
-    "Leap distance 175, Cast range 175",
-    "Leap distance 250, Cast range 250",
-    "Leap distance 325, Cast range 325"
+    "Leap distance 125, Cast range 125",
+    "Leap distance 220, Cast range 220",
+    "Leap distance 315, Cast range 315",
+    "Leap distance 410, Cast range 410"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_axe_culling_blade_dc_damage": [
    "Culling Blade · Damage",
-   "Damage 100/150/200/250.",
+   "Damage 125/190/255/320.",
    [
-    "Damage 100",
-    "Damage 150",
-    "Damage 200",
-    "Damage 250"
+    "Damage 125",
+    "Damage 190",
+    "Damage 255",
+    "Damage 320"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_axe_culling_blade_dc_speed_bonus_speed_duration": [
    "Culling Blade · Speed bonus, Movement duration",
-   "Speed bonus 9%/12%/15%/18%. Movement duration 1 s/2 s/3 s/4 s.",
+   "Speed bonus 12%/16%/20%/24%. Movement duration 2 s/3 s/4 s/5 s.",
    [
-    "Speed bonus 9%, Movement duration 1 s",
     "Speed bonus 12%, Movement duration 2 s",
-    "Speed bonus 15%, Movement duration 3 s",
-    "Speed bonus 18%, Movement duration 4 s"
+    "Speed bonus 16%, Movement duration 3 s",
+    "Speed bonus 20%, Movement duration 4 s",
+    "Speed bonus 24%, Movement duration 5 s"
    ],
    "",
    []
@@ -6897,24 +6897,24 @@
   ],
   "item_dark_carnival_affix_void_spirit_dissimilate_damage": [
    "Dissimilate · Damage",
-   "Damage 100/150/200/250.",
+   "Damage 125/190/255/320.",
    [
-    "Damage 100",
-    "Damage 150",
-    "Damage 200",
-    "Damage 250"
+    "Damage 125",
+    "Damage 190",
+    "Damage 255",
+    "Damage 320"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_void_spirit_dissimilate_AbilityCooldown_AbilityManaCost": [
    "Dissimilate · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -7089,72 +7089,72 @@
   ],
   "item_dark_carnival_affix_invoker_cold_snap_dc_AbilityCooldown_AbilityManaCost": [
    "Cold Snap · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 8%/12%/16%/20%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 8%/12%/16%/20%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 8%",
-    "Cooldown reduction 12%, Mana cost reduction 12%",
-    "Cooldown reduction 16%, Mana cost reduction 16%",
-    "Cooldown reduction 20%, Mana cost reduction 20%"
+    "Cooldown reduction 10%, Mana cost reduction 8%",
+    "Cooldown reduction 15%, Mana cost reduction 12%",
+    "Cooldown reduction 20%, Mana cost reduction 16%",
+    "Cooldown reduction 25%, Mana cost reduction 20%"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_invoker_cold_snap_dc_freeze_damage_duration": [
    "Cold Snap · Freeze damage (Quas), Cold Snap duration (Quas)",
-   "Freeze damage (Quas) 8/16/24/32. Cold Snap duration (Quas) 0.35 s/0.7 s/1.05 s/1.4 s.",
+   "Freeze damage (Quas) 10/20/30/40. Cold Snap duration (Quas) 0.5 s/1 s/1.5 s/2 s.",
    [
-    "Freeze damage (Quas) 8, Cold Snap duration (Quas) 0.35 s",
-    "Freeze damage (Quas) 16, Cold Snap duration (Quas) 0.7 s",
-    "Freeze damage (Quas) 24, Cold Snap duration (Quas) 1.05 s",
-    "Freeze damage (Quas) 32, Cold Snap duration (Quas) 1.4 s"
+    "Freeze damage (Quas) 10, Cold Snap duration (Quas) 0.5 s",
+    "Freeze damage (Quas) 20, Cold Snap duration (Quas) 1 s",
+    "Freeze damage (Quas) 30, Cold Snap duration (Quas) 1.5 s",
+    "Freeze damage (Quas) 40, Cold Snap duration (Quas) 2 s"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_invoker_ghost_walk_AbilityCooldown_AbilityManaCost": [
    "Ghost Walk · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 8%/12%/16%/20%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 8%/12%/16%/20%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 8%",
-    "Cooldown reduction 12%, Mana cost reduction 12%",
-    "Cooldown reduction 16%, Mana cost reduction 16%",
-    "Cooldown reduction 20%, Mana cost reduction 20%"
+    "Cooldown reduction 10%, Mana cost reduction 8%",
+    "Cooldown reduction 15%, Mana cost reduction 12%",
+    "Cooldown reduction 20%, Mana cost reduction 16%",
+    "Cooldown reduction 25%, Mana cost reduction 20%"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_invoker_ghost_walk_self_slow_health_regen": [
    "Ghost Walk · Self speed change (Wex), Health regeneration (Quas)",
-   "Self speed change (Wex) 4%/8%/12%/16%. Health regeneration (Quas) 4/6/8/10.",
+   "Self speed change (Wex) 5%/10%/15%/20%. Health regeneration (Quas) 5/8/11/14.",
    [
-    "Self speed change (Wex) 4%, Health regeneration (Quas) 4",
-    "Self speed change (Wex) 8%, Health regeneration (Quas) 6",
-    "Self speed change (Wex) 12%, Health regeneration (Quas) 8",
-    "Self speed change (Wex) 16%, Health regeneration (Quas) 10"
+    "Self speed change (Wex) 5%, Health regeneration (Quas) 5",
+    "Self speed change (Wex) 10%, Health regeneration (Quas) 8",
+    "Self speed change (Wex) 15%, Health regeneration (Quas) 11",
+    "Self speed change (Wex) 20%, Health regeneration (Quas) 14"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_invoker_tornado_dc_AbilityCooldown_AbilityManaCost": [
    "Tornado · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 8%/12%/16%/20%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 8%/12%/16%/20%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 8%",
-    "Cooldown reduction 12%, Mana cost reduction 12%",
-    "Cooldown reduction 16%, Mana cost reduction 16%",
-    "Cooldown reduction 20%, Mana cost reduction 20%"
+    "Cooldown reduction 10%, Mana cost reduction 8%",
+    "Cooldown reduction 15%, Mana cost reduction 12%",
+    "Cooldown reduction 20%, Mana cost reduction 16%",
+    "Cooldown reduction 25%, Mana cost reduction 20%"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_invoker_tornado_dc_base_damage_travel_distance": [
    "Tornado · Base damage, Travel distance (Wex)",
-   "Base damage 100/150/200/250. Travel distance (Wex) 135/255/375/495.",
+   "Base damage 125/190/255/320. Travel distance (Wex) 170/320/470/620.",
    [
-    "Base damage 100, Travel distance (Wex) 135",
-    "Base damage 150, Travel distance (Wex) 255",
-    "Base damage 200, Travel distance (Wex) 375",
-    "Base damage 250, Travel distance (Wex) 495"
+    "Base damage 125, Travel distance (Wex) 170",
+    "Base damage 190, Travel distance (Wex) 320",
+    "Base damage 255, Travel distance (Wex) 470",
+    "Base damage 320, Travel distance (Wex) 620"
    ],
    "",
    []
@@ -7305,24 +7305,24 @@
   ],
   "item_dark_carnival_affix_invoker_ice_wall_AbilityCooldown_AbilityManaCost": [
    "Ice Wall · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 8%/12%/16%/20%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 8%/12%/16%/20%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 8%",
-    "Cooldown reduction 12%, Mana cost reduction 12%",
-    "Cooldown reduction 16%, Mana cost reduction 16%",
-    "Cooldown reduction 20%, Mana cost reduction 20%"
+    "Cooldown reduction 10%, Mana cost reduction 8%",
+    "Cooldown reduction 15%, Mana cost reduction 12%",
+    "Cooldown reduction 20%, Mana cost reduction 16%",
+    "Cooldown reduction 25%, Mana cost reduction 20%"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_invoker_ice_wall_damage_per_second_duration": [
    "Ice Wall · Damage per second (Exort), Duration (Quas)",
-   "Damage per second (Exort) 16/24/32/40. Duration (Quas) 2.5 s/3 s/3.5 s/4 s.",
+   "Damage per second (Exort) 20/30/40/50. Duration (Quas) 3.5 s/4 s/4.5 s/5 s.",
    [
-    "Damage per second (Exort) 16, Duration (Quas) 2.5 s",
-    "Damage per second (Exort) 24, Duration (Quas) 3 s",
-    "Damage per second (Exort) 32, Duration (Quas) 3.5 s",
-    "Damage per second (Exort) 40, Duration (Quas) 4 s"
+    "Damage per second (Exort) 20, Duration (Quas) 3.5 s",
+    "Damage per second (Exort) 30, Duration (Quas) 4 s",
+    "Damage per second (Exort) 40, Duration (Quas) 4.5 s",
+    "Damage per second (Exort) 50, Duration (Quas) 5 s"
    ],
    "",
    []
@@ -7353,36 +7353,36 @@
   ],
   "item_dark_carnival_affix_marci_grapple_impact_damage": [
    "Dispose · Impact damage",
-   "Impact damage 100/150/200/250.",
+   "Impact damage 125/190/255/320.",
    [
-    "Impact damage 100",
-    "Impact damage 150",
-    "Impact damage 200",
-    "Impact damage 250"
+    "Impact damage 125",
+    "Impact damage 190",
+    "Impact damage 255",
+    "Impact damage 320"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_marci_grapple_debuff_duration_movement_slow_pct_landing_radius": [
    "Dispose · Slow duration, Movement slow, Radius",
-   "Slow duration 0.5 s/0.75 s/1 s/1.25 s. Movement slow 15%/20%/25%/30%. Radius 50/75/100/125.",
+   "Slow duration 0.7 s/1 s/1.3 s/1.6 s. Movement slow 20%/26%/32%/38%. Radius 65/100/135/170.",
    [
-    "Slow duration 0.5 s, Movement slow 15%, Radius 50",
-    "Slow duration 0.75 s, Movement slow 20%, Radius 75",
-    "Slow duration 1 s, Movement slow 25%, Radius 100",
-    "Slow duration 1.25 s, Movement slow 30%, Radius 125"
+    "Slow duration 0.7 s, Movement slow 20%, Radius 65",
+    "Slow duration 1 s, Movement slow 26%, Radius 100",
+    "Slow duration 1.3 s, Movement slow 32%, Radius 135",
+    "Slow duration 1.6 s, Movement slow 38%, Radius 170"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_marci_grapple_AbilityCooldown_AbilityManaCost": [
    "Dispose · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -7401,36 +7401,36 @@
   ],
   "item_dark_carnival_affix_marci_companion_run_impact_damage_debuff_duration": [
    "Rebound · Impact damage, Stun duration",
-   "Impact damage 100/150/200/250. Stun duration 0.5 s/0.75 s/1 s/1.25 s.",
+   "Impact damage 125/190/255/320. Stun duration 0.7 s/1 s/1.3 s/1.6 s.",
    [
-    "Impact damage 100, Stun duration 0.5 s",
-    "Impact damage 150, Stun duration 0.75 s",
-    "Impact damage 200, Stun duration 1 s",
-    "Impact damage 250, Stun duration 1.25 s"
+    "Impact damage 125, Stun duration 0.7 s",
+    "Impact damage 190, Stun duration 1 s",
+    "Impact damage 255, Stun duration 1.3 s",
+    "Impact damage 320, Stun duration 1.6 s"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_marci_companion_run_AbilityCastRange": [
    "Rebound · Cast range, Cast / jump range",
-   "Cast range 100/150/200/250. Cast / jump range 100/150/200/250.",
+   "Cast range 125/190/255/320. Cast / jump range 125/190/255/320.",
    [
-    "Cast range 100, Cast / jump range 100",
-    "Cast range 150, Cast / jump range 150",
-    "Cast range 200, Cast / jump range 200",
-    "Cast range 250, Cast / jump range 250"
+    "Cast range 125, Cast / jump range 125",
+    "Cast range 190, Cast / jump range 190",
+    "Cast range 255, Cast / jump range 255",
+    "Cast range 320, Cast / jump range 320"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_marci_companion_run_AbilityCooldown_AbilityManaCost": [
    "Rebound · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -7977,48 +7977,48 @@
   ],
   "item_dark_carnival_affix_ursa_earthshock_AbilityCooldown_AbilityManaCost": [
    "Earthshock · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_ursa_earthshock_shock_radius_hop_distance": [
    "Earthshock · Area of effect, Leap distance, Movement slow",
-   "Area of effect 50/75/100/125. Leap distance 50/75/100/125. Movement slow -4%/-6%/-8%/-10%.",
+   "Area of effect 65/100/135/170. Leap distance 65/100/135/170. Movement slow -5%/-8%/-11%/-14%.",
    [
-    "Area of effect 50, Leap distance 50, Movement slow -4%",
-    "Area of effect 75, Leap distance 75, Movement slow -6%",
+    "Area of effect 65, Leap distance 65, Movement slow -5%",
     "Area of effect 100, Leap distance 100, Movement slow -8%",
-    "Area of effect 125, Leap distance 125, Movement slow -10%"
+    "Area of effect 135, Leap distance 135, Movement slow -11%",
+    "Area of effect 170, Leap distance 170, Movement slow -14%"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_ursa_earthshock_AbilityDamage": [
    "Earthshock · Damage",
-   "Damage 100/150/200/250.",
+   "Damage 125/190/255/320.",
    [
-    "Damage 100",
-    "Damage 150",
-    "Damage 200",
-    "Damage 250"
+    "Damage 125",
+    "Damage 190",
+    "Damage 255",
+    "Damage 320"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_ursa_overpower_AbilityCooldown_AbilityManaCost": [
    "Overpower · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -8037,12 +8037,12 @@
   ],
   "item_dark_carnival_affix_ursa_overpower_attack_speed_bonus_pct": [
    "Overpower · Bonus attack speed",
-   "Bonus attack speed 30%/45%/60%/75%.",
+   "Bonus attack speed 40%/60%/80%/100%.",
    [
-    "Bonus attack speed 30%",
-    "Bonus attack speed 45%",
+    "Bonus attack speed 40%",
     "Bonus attack speed 60%",
-    "Bonus attack speed 75%"
+    "Bonus attack speed 80%",
+    "Bonus attack speed 100%"
    ],
    "",
    []
@@ -8060,25 +8060,13 @@
    []
   ],
   "item_dark_carnival_affix_ursa_fury_swipes_dc_max_swipe_stack": [
-   "Fury Swipes · Max stacks",
-   "Max stacks 1/2/3/4.",
+   "Fury Swipes · Stack cap and duration",
+   "Max stacks 1/2/3/4. Extra duration 1/1.5/2/2.5 s. Extra duration against bosses 1/1.5/2/2.5 s.",
    [
-    "Max stacks 1",
-    "Max stacks 2",
-    "Max stacks 3",
-    "Max stacks 4"
-   ],
-   "",
-   []
-  ],
-  "item_dark_carnival_affix_ursa_fury_swipes_dc_bonus_reset_time": [
-   "Fury Swipes · Reset time, Reset time (bosses)",
-   "Reset time 1/1.5/2/2.5. Reset time (bosses) 1/1.5/2/2.5.",
-   [
-    "Reset time 1, Reset time (bosses) 1",
-    "Reset time 1.5, Reset time (bosses) 1.5",
-    "Reset time 2, Reset time (bosses) 2",
-    "Reset time 2.5, Reset time (bosses) 2.5"
+    "Max stacks 1, Extra duration 1 s, Extra duration against bosses 1 s",
+    "Max stacks 2, Extra duration 1.5 s, Extra duration against bosses 1.5 s",
+    "Max stacks 3, Extra duration 2 s, Extra duration against bosses 2 s",
+    "Max stacks 4, Extra duration 2.5 s, Extra duration against bosses 2.5 s"
    ],
    "",
    []
@@ -8349,36 +8337,36 @@
   ],
   "item_dark_carnival_affix_oracle_fortunes_end_dc_damage": [
    "Fortune's End · Damage",
-   "Damage 50/100/150/200.",
+   "Damage 65/130/195/260.",
    [
-    "Damage 50",
-    "Damage 100",
-    "Damage 150",
-    "Damage 200"
+    "Damage 65",
+    "Damage 130",
+    "Damage 195",
+    "Damage 260"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_oracle_fortunes_end_dc_purge_duration_radius": [
    "Fortune's End · Min root duration, Max root duration, Radius",
-   "Min root duration 0.25 s/0.5 s/0.75 s/1 s. Max root duration 0.25 s/0.5 s/0.75 s/1 s. Radius 50/75/100/125.",
+   "Min root duration 0.35 s/0.65 s/0.95 s/1.25 s. Max root duration 0.35 s/0.65 s/0.95 s/1.25 s. Radius 65/100/135/170.",
    [
-    "Min root duration 0.25 s, Max root duration 0.25 s, Radius 50",
-    "Min root duration 0.5 s, Max root duration 0.5 s, Radius 75",
-    "Min root duration 0.75 s, Max root duration 0.75 s, Radius 100",
-    "Min root duration 1 s, Max root duration 1 s, Radius 125"
+    "Min root duration 0.35 s, Max root duration 0.35 s, Radius 65",
+    "Min root duration 0.65 s, Max root duration 0.65 s, Radius 100",
+    "Min root duration 0.95 s, Max root duration 0.95 s, Radius 135",
+    "Min root duration 1.25 s, Max root duration 1.25 s, Radius 170"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_oracle_fortunes_end_dc_AbilityCooldown_AbilityManaCost": [
    "Fortune's End · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -8445,36 +8433,36 @@
   ],
   "item_dark_carnival_affix_oracle_purifying_flames_dc_damage": [
    "Purifying Flames · Attack damage",
-   "Attack damage 100/150/200/250.",
+   "Attack damage 125/190/255/320.",
    [
-    "Attack damage 100",
-    "Attack damage 150",
-    "Attack damage 200",
-    "Attack damage 250"
+    "Attack damage 125",
+    "Attack damage 190",
+    "Attack damage 255",
+    "Attack damage 320"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_oracle_purifying_flames_dc_heal_per_second": [
    "Purifying Flames · Healing per second, Total health restored",
-   "Healing per second 12/16/20/24. Total health restored 120/160/200/240.",
+   "Healing per second 15/20/25/30. Total health restored 150/200/250/300.",
    [
-    "Healing per second 12, Total health restored 120",
-    "Healing per second 16, Total health restored 160",
+    "Healing per second 15, Total health restored 150",
     "Healing per second 20, Total health restored 200",
-    "Healing per second 24, Total health restored 240"
+    "Healing per second 25, Total health restored 250",
+    "Healing per second 30, Total health restored 300"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_oracle_purifying_flames_dc_AbilityCooldown_AbilityManaCost": [
    "Purifying Flames · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -8793,36 +8781,36 @@
   ],
   "item_dark_carnival_affix_windrunner_shackleshot_dc_stun_duration": [
    "Shackleshot · Shackle duration",
-   "Shackle duration 0.8 s/1.2 s/1.6 s/2 s.",
+   "Shackle duration 1 s/1.5 s/2 s/2.5 s.",
    [
-    "Shackle duration 0.8 s",
-    "Shackle duration 1.2 s",
-    "Shackle duration 1.6 s",
-    "Shackle duration 2 s"
+    "Shackle duration 1 s",
+    "Shackle duration 1.5 s",
+    "Shackle duration 2 s",
+    "Shackle duration 2.5 s"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_windrunner_shackleshot_dc_AbilityCooldown_AbilityManaCost": [
    "Shackleshot · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_windrunner_shackleshot_dc_damage_amplification": [
    "Shackleshot · Damage",
-   "Damage 80/120/160/200.",
+   "Damage 100/150/200/250.",
    [
-    "Damage 80",
-    "Damage 120",
-    "Damage 160",
-    "Damage 200"
+    "Damage 100",
+    "Damage 150",
+    "Damage 200",
+    "Damage 250"
    ],
    "",
    []
@@ -8841,36 +8829,36 @@
   ],
   "item_dark_carnival_affix_windrunner_powershot_dc_slow_slow_duration": [
    "Powershot · Bonus damage",
-   "Bonus damage 100/150/200/250.",
+   "Bonus damage 125/190/255/320.",
    [
-    "Bonus damage 100",
-    "Bonus damage 150",
-    "Bonus damage 200",
-    "Bonus damage 250"
+    "Bonus damage 125",
+    "Bonus damage 190",
+    "Bonus damage 255",
+    "Bonus damage 320"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_windrunner_powershot_dc_arrow_width_arrow_range_AbilityCastRange": [
    "Powershot · Arrow width, Movement slow, Slow duration",
-   "Arrow width 10/20/30/40. Movement slow 10%/15%/20%/25%. Slow duration 1 s/1.5 s/2 s/2.5 s.",
+   "Arrow width 13/26/39/52. Movement slow 13%/20%/27%/34%. Slow duration 1.25 s/2 s/2.75 s/3.5 s.",
    [
-    "Arrow width 10, Movement slow 10%, Slow duration 1 s",
-    "Arrow width 20, Movement slow 15%, Slow duration 1.5 s",
-    "Arrow width 30, Movement slow 20%, Slow duration 2 s",
-    "Arrow width 40, Movement slow 25%, Slow duration 2.5 s"
+    "Arrow width 13, Movement slow 13%, Slow duration 1.25 s",
+    "Arrow width 26, Movement slow 20%, Slow duration 2 s",
+    "Arrow width 39, Movement slow 27%, Slow duration 2.75 s",
+    "Arrow width 52, Movement slow 34%, Slow duration 3.5 s"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_windrunner_powershot_dc_AbilityCooldown_AbilityManaCost": [
    "Powershot · Cooldown, Mana cost",
-   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 10%, Mana cost reduction 4%",
-    "Cooldown reduction 15%, Mana cost reduction 6%",
-    "Cooldown reduction 20%, Mana cost reduction 8%",
-    "Cooldown reduction 25%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -9033,36 +9021,36 @@
   ],
   "item_dark_carnival_affix_mars_gods_rebuke_dc_crit_mult": [
    "God's Rebuke · Critical damage",
-   "Critical damage 40%/60%/80%/100%.",
+   "Critical damage 50%/75%/100%/125%.",
    [
-    "Critical damage 40%",
-    "Critical damage 60%",
-    "Critical damage 80%",
-    "Critical damage 100%"
+    "Critical damage 50%",
+    "Critical damage 75%",
+    "Critical damage 100%",
+    "Critical damage 125%"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_mars_gods_rebuke_dc_radius": [
    "God's Rebuke · Bonus damage vs captains and bosses",
-   "Bonus damage vs captains and bosses 25/50/75/100.",
+   "Bonus damage vs captains and bosses 35/65/95/125.",
    [
-    "Bonus damage vs captains and bosses 25",
-    "Bonus damage vs captains and bosses 50",
-    "Bonus damage vs captains and bosses 75",
-    "Bonus damage vs captains and bosses 100"
+    "Bonus damage vs captains and bosses 35",
+    "Bonus damage vs captains and bosses 65",
+    "Bonus damage vs captains and bosses 95",
+    "Bonus damage vs captains and bosses 125"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_mars_gods_rebuke_dc_AbilityCooldown_AbilityManaCost": [
    "God's Rebuke · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -9093,12 +9081,12 @@
   ],
   "item_dark_carnival_affix_mars_bulwark_dc_redirect_speed_penatly": [
    "Bulwark · Speed penalty when active, Bonus armor",
-   "Speed penalty when active -3%/-6%/-9%/-12%. Bonus armor 2/3/4/5.",
+   "Speed penalty when active -4%/-8%/-12%/-16%. Bonus armor 3/5/7/9.",
    [
-    "Speed penalty when active -3%, Bonus armor 2",
-    "Speed penalty when active -6%, Bonus armor 3",
-    "Speed penalty when active -9%, Bonus armor 4",
-    "Speed penalty when active -12%, Bonus armor 5"
+    "Speed penalty when active -4%, Bonus armor 3",
+    "Speed penalty when active -8%, Bonus armor 5",
+    "Speed penalty when active -12%, Bonus armor 7",
+    "Speed penalty when active -16%, Bonus armor 9"
    ],
    "",
    []
@@ -9249,36 +9237,36 @@
   ],
   "item_dark_carnival_affix_dawnbreaker_celestial_hammer_damage": [
    "Celestial Hammer · Hammer damage, Fire trail burn dps, Fire trail duration",
-   "Hammer damage 50/75/100/125. Fire trail burn dps 16/24/32/40. Fire trail duration 0.5 s/0.75 s/1 s/1.25 s.",
+   "Hammer damage 65/100/135/170. Fire trail burn dps 20/30/40/50. Fire trail duration 0.7 s/1 s/1.3 s/1.6 s.",
    [
-    "Hammer damage 50, Fire trail burn dps 16, Fire trail duration 0.5 s",
-    "Hammer damage 75, Fire trail burn dps 24, Fire trail duration 0.75 s",
-    "Hammer damage 100, Fire trail burn dps 32, Fire trail duration 1 s",
-    "Hammer damage 125, Fire trail burn dps 40, Fire trail duration 1.25 s"
+    "Hammer damage 65, Fire trail burn dps 20, Fire trail duration 0.7 s",
+    "Hammer damage 100, Fire trail burn dps 30, Fire trail duration 1 s",
+    "Hammer damage 135, Fire trail burn dps 40, Fire trail duration 1.3 s",
+    "Hammer damage 170, Fire trail burn dps 50, Fire trail duration 1.6 s"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_dawnbreaker_celestial_hammer_range_radius": [
    "Celestial Hammer · Cast range, Fire trail radius",
-   "Cast range 150/225/300/375. Fire trail radius 40/60/80/100.",
+   "Cast range 190/285/380/475. Fire trail radius 50/75/100/125.",
    [
-    "Cast range 150, Fire trail radius 40",
-    "Cast range 225, Fire trail radius 60",
-    "Cast range 300, Fire trail radius 80",
-    "Cast range 375, Fire trail radius 100"
+    "Cast range 190, Fire trail radius 50",
+    "Cast range 285, Fire trail radius 75",
+    "Cast range 380, Fire trail radius 100",
+    "Cast range 475, Fire trail radius 125"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_dawnbreaker_celestial_hammer_AbilityCooldown_AbilityManaCost": [
    "Celestial Hammer · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -9453,36 +9441,36 @@
   ],
   "item_dark_carnival_affix_bex_eldritch_grasp_damage": [
    "Eldritch Grasp · Damage per second, Damage on pull",
-   "Damage per second 10/15/20/25. Damage on pull 80/120/160/200.",
+   "Damage per second 13/20/27/34. Damage on pull 100/150/200/250.",
    [
-    "Damage per second 10, Damage on pull 80",
-    "Damage per second 15, Damage on pull 120",
-    "Damage per second 20, Damage on pull 160",
-    "Damage per second 25, Damage on pull 200"
+    "Damage per second 13, Damage on pull 100",
+    "Damage per second 20, Damage on pull 150",
+    "Damage per second 27, Damage on pull 200",
+    "Damage per second 34, Damage on pull 250"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_bex_eldritch_grasp_radius_slow_snap": [
    "Eldritch Grasp · Area of effect, Grab radius, Movement slow, Snap distance",
-   "Area of effect 50/75/100/125. Grab radius 50/75/100/125. Movement slow 8%/12%/16%/20%. Snap distance 50/175/100/125.",
+   "Area of effect 65/100/135/170. Grab radius 65/100/135/170. Movement slow 10%/15%/20%/25%. Snap distance 65/220/125/160.",
    [
-    "Area of effect 50, Grab radius 50, Movement slow 8%, Snap distance 50",
-    "Area of effect 75, Grab radius 75, Movement slow 12%, Snap distance 175",
-    "Area of effect 100, Grab radius 100, Movement slow 16%, Snap distance 100",
-    "Area of effect 125, Grab radius 125, Movement slow 20%, Snap distance 125"
+    "Area of effect 65, Grab radius 65, Movement slow 10%, Snap distance 65",
+    "Area of effect 100, Grab radius 100, Movement slow 15%, Snap distance 220",
+    "Area of effect 135, Grab radius 135, Movement slow 20%, Snap distance 125",
+    "Area of effect 170, Grab radius 170, Movement slow 25%, Snap distance 160"
    ],
    "",
    []
   ],
   "item_dark_carnival_affix_bex_eldritch_grasp_AbilityCooldown_AbilityManaCost": [
    "Eldritch Grasp · Cooldown, Mana cost",
-   "Cooldown reduction 8%/12%/16%/20%. Mana cost reduction 4%/6%/8%/10%.",
+   "Cooldown reduction 10%/15%/20%/25%. Mana cost reduction 7%/10%/13%/16%.",
    [
-    "Cooldown reduction 8%, Mana cost reduction 4%",
-    "Cooldown reduction 12%, Mana cost reduction 6%",
-    "Cooldown reduction 16%, Mana cost reduction 8%",
-    "Cooldown reduction 20%, Mana cost reduction 10%"
+    "Cooldown reduction 10%, Mana cost reduction 7%",
+    "Cooldown reduction 15%, Mana cost reduction 10%",
+    "Cooldown reduction 20%, Mana cost reduction 13%",
+    "Cooldown reduction 25%, Mana cost reduction 16%"
    ],
    "",
    []
@@ -9733,12 +9721,12 @@
   ],
   "item_dark_carnival_affix_relic_strygwyrs_tooth_heal": [
    "Strygwyr's Tooth · Max health restored on kill",
-   "Max health restored on kill 0%/0%/0.75%/1%.",
+   "Max health restored on kill 0%/0%/1%/1.25%.",
    [
     "Max health restored on kill 0%",
     "Max health restored on kill 0%",
-    "Max health restored on kill 0.75%",
-    "Max health restored on kill 1%"
+    "Max health restored on kill 1%",
+    "Max health restored on kill 1.25%"
    ],
    "",
    [
@@ -9747,12 +9735,12 @@
   ],
   "item_dark_carnival_affix_relic_strygwyrs_tooth_blood_rite": [
    "Strygwyr's Tooth · Blood rite damage, Cooldown",
-   "Blood rite damage 0/0/70/100. Cooldown reduction 0%/0%/14%/20%.",
+   "Blood rite damage 0/0/90/125. Cooldown reduction 0%/0%/18%/25%.",
    [
     "Blood rite damage 0, Cooldown reduction 0%",
     "Blood rite damage 0, Cooldown reduction 0%",
-    "Blood rite damage 70, Cooldown reduction 14%",
-    "Blood rite damage 100, Cooldown reduction 20%"
+    "Blood rite damage 90, Cooldown reduction 18%",
+    "Blood rite damage 125, Cooldown reduction 25%"
    ],
    "",
    [
@@ -10117,12 +10105,12 @@
   ],
   "item_dark_carnival_affix_relic_holy_persuasion_health": [
    "Aiushtha's Pendant · Health bonus",
-   "Health bonus 0%/0%/20%/25%.",
+   "Health bonus 0%/0%/25%/35%.",
    [
     "Health bonus 0%",
     "Health bonus 0%",
-    "Health bonus 20%",
-    "Health bonus 25%"
+    "Health bonus 25%",
+    "Health bonus 35%"
    ],
    "",
    [
@@ -10131,12 +10119,12 @@
   ],
   "item_dark_carnival_affix_relic_holy_persuasion_speed": [
    "Aiushtha's Pendant · Bonus movement speed, Ally duration",
-   "Bonus movement speed 0/0/20/25. Ally duration 0 s/0 s/3 s/4 s.",
+   "Bonus movement speed 0/0/25/35. Ally duration 0 s/0 s/4 s/5 s.",
    [
     "Bonus movement speed 0, Ally duration 0 s",
     "Bonus movement speed 0, Ally duration 0 s",
-    "Bonus movement speed 20, Ally duration 3 s",
-    "Bonus movement speed 25, Ally duration 4 s"
+    "Bonus movement speed 25, Ally duration 4 s",
+    "Bonus movement speed 35, Ally duration 5 s"
    ],
    "",
    [
@@ -10394,12 +10382,12 @@
   ],
   "item_dark_carnival_affix_relic_supernova_burn": [
    "Phoenix Ash · Damage per second",
-   "Damage per second 0/0/20/40.",
+   "Damage per second 0/0/25/50.",
    [
     "Damage per second 0",
     "Damage per second 0",
-    "Damage per second 20",
-    "Damage per second 40"
+    "Damage per second 25",
+    "Damage per second 50"
    ],
    "",
    [
@@ -10700,18 +10688,17 @@
    ]
   ],
   "item_dark_carnival_affix_relic_squirrel_scope_spell_amp": [
-   "Squirrel Scope · Spell amp per captain, Max spell amp per stage",
-   "Spell amp per captain 0%/0%/0.5%/1%. Max spell amp per stage 0%/0%/1%/2%.",
+   "Squirrel Scope · Spell amp per captain",
+   "Spell amp per captain 0%/0%/1%/2%.",
    [
-    "Spell amp per captain 0%, Max spell amp per stage 0%",
-    "Spell amp per captain 0%, Max spell amp per stage 0%",
-    "Spell amp per captain 0.5%, Max spell amp per stage 1%",
-    "Spell amp per captain 1%, Max spell amp per stage 2%"
+    "Spell amp per captain 2%",
+    "Spell amp per captain 2%",
+    "Spell amp per captain 3%",
+    "Spell amp per captain 4%"
    ],
    "",
    [
-    "Spell amp per captain",
-    "Max spell amp per stage"
+    "Spell amp per captain"
    ]
   ],
   "item_dark_carnival_affix_relic_frosty_locket_damage": [
@@ -10836,10 +10823,10 @@
    "Aviator's Radio · Call Down power",
    "Call Down power 0%/0%/30%/40%.",
    [
-    "Call Down power 60%",
-    "Call Down power 60%",
-    "Call Down power 90%",
-    "Call Down power 100%"
+    "Call Down power 75%",
+    "Call Down power 75%",
+    "Call Down power 105%",
+    "Call Down power 115%"
    ],
    "",
    [
@@ -11620,12 +11607,12 @@
   ],
   "item_dark_carnival_affix_relic_sawed_off_barrel_multiplier_distance": [
    "Sawed-off Barrel · Slow multiplier, Headshot damage multiplier, Range",
-   "Slow multiplier 0/0/4/6. Headshot damage multiplier 0/0/0.25/0.5. Range 0/0/150/225.",
+   "Slow multiplier 0/0/5/8. Headshot damage multiplier 0/0/0.35/0.65. Range 0/0/190/285.",
    [
-    "Slow multiplier 10, Headshot damage multiplier 2, Range 600",
-    "Slow multiplier 10, Headshot damage multiplier 2, Range 600",
-    "Slow multiplier 14, Headshot damage multiplier 2.25, Range 750",
-    "Slow multiplier 16, Headshot damage multiplier 2.5, Range 825"
+    "Slow multiplier 13, Headshot damage multiplier 2.5, Range 750",
+    "Slow multiplier 13, Headshot damage multiplier 2.5, Range 750",
+    "Slow multiplier 18, Headshot damage multiplier 2.85, Range 940",
+    "Slow multiplier 21, Headshot damage multiplier 3.15, Range 1035"
    ],
    "",
    [
@@ -11653,12 +11640,12 @@
   ],
   "item_dark_carnival_affix_relic_flak_bombs_damage_pct_stun_duration": [
    "Flak Bombs · Shrapnel damage dealt, Stun duration",
-   "Shrapnel damage dealt 0%/0%/35%/50%. Stun duration 0 s/0 s/0.75 s/1 s.",
+   "Shrapnel damage dealt 0%/0%/45%/65%. Stun duration 0 s/0 s/1 s/1.25 s.",
    [
     "Shrapnel damage dealt 0%, Stun duration 0 s",
     "Shrapnel damage dealt 0%, Stun duration 0 s",
-    "Shrapnel damage dealt 35%, Stun duration 0.75 s",
-    "Shrapnel damage dealt 50%, Stun duration 1 s"
+    "Shrapnel damage dealt 45%, Stun duration 1 s",
+    "Shrapnel damage dealt 65%, Stun duration 1.25 s"
    ],
    "",
    [
@@ -11681,28 +11668,29 @@
    ]
   ],
   "item_dark_carnival_affix_relic_sugarsnaps_movement_speed_duration": [
-   "Sugarsnaps · Bonus movement speed, Duration",
-   "Bonus movement speed 0%/0%/20%/30%. Duration 0 s/0 s/1 s/1.5 s.",
+   "Sugarsnaps · Speed, duration and strength scaling",
+   "Movement speed 0%/0%/20%/30%. Duration 0/0/1/1.5 s. Strength as damage and healing 0%/0%/25%/50%.",
    [
-    "Bonus movement speed 0%, Duration 0 s",
-    "Bonus movement speed 0%, Duration 0 s",
-    "Bonus movement speed 20%, Duration 1 s",
-    "Bonus movement speed 30%, Duration 1.5 s"
+    "Movement speed 40%, Duration 2 s, Strength as damage and healing 50%",
+    "Movement speed 40%, Duration 2 s, Strength as damage and healing 50%",
+    "Movement speed 60%, Duration 3 s, Strength as damage and healing 75%",
+    "Movement speed 70%, Duration 3.5 s, Strength as damage and healing 100%"
    ],
    "",
    [
-    "Bonus movement speed",
-    "Duration"
+    "Movement speed",
+    "Duration",
+    "Strength as damage and healing"
    ]
   ],
   "item_dark_carnival_affix_relic_autocannon_interval": [
    "Autocannon · Cooldown",
-   "Cooldown reduction 0%/0%/20%/30%.",
+   "Cooldown reduction 0%/0%/25%/40%.",
    [
     "Cooldown reduction 0%",
     "Cooldown reduction 0%",
-    "Cooldown reduction 20%",
-    "Cooldown reduction 30%"
+    "Cooldown reduction 25%",
+    "Cooldown reduction 40%"
    ],
    "",
    [
@@ -11710,17 +11698,17 @@
    ]
   ],
   "item_dark_carnival_affix_relic_dragon_shells_charges": [
-   "Dragon Shells · Attacks",
-   "Attacks 0/0/1/2.",
+   "Dragon Shells · Extra charges",
+   "Extra charges 0/0/2/3.",
    [
-    "Attacks 0",
-    "Attacks 0",
-    "Attacks 1",
-    "Attacks 2"
+    "Extra charges 0",
+    "Extra charges 0",
+    "Extra charges 2",
+    "Extra charges 3"
    ],
    "",
    [
-    "Attacks"
+    "Extra charges"
    ]
   ],
   "item_dark_carnival_affix_relic_dimensional_blade_cleave_size": [
@@ -11741,12 +11729,12 @@
   ],
   "item_dark_carnival_affix_relic_rift_aid_kit_heal_pct": [
    "Rift Aid Kit · Healing from Dissimilate damage",
-   "Healing from Dissimilate damage 0%/0%/30%/45%.",
+   "Healing from Dissimilate damage 0%/0%/40%/60%.",
    [
     "Healing from Dissimilate damage 0%",
     "Healing from Dissimilate damage 0%",
-    "Healing from Dissimilate damage 30%",
-    "Healing from Dissimilate damage 45%"
+    "Healing from Dissimilate damage 40%",
+    "Healing from Dissimilate damage 60%"
    ],
    "",
    [
@@ -11985,17 +11973,17 @@
    ]
   ],
   "item_dark_carnival_affix_relic_berserkers_kit_rage_effect_pct": [
-   "Berserker's Kit · Maim/ensnare effect",
-   "Maim/ensnare effect 0%/0%/30%/45%.",
+   "Berserker's Kit · Instant attack, maim and ensnare",
+   "Instant attack, maim and ensnare 0%/0%/25%/50%.",
    [
-    "Maim/ensnare effect 0%",
-    "Maim/ensnare effect 0%",
-    "Maim/ensnare effect 30%",
-    "Maim/ensnare effect 45%"
+    "Instant attack, maim and ensnare 50%",
+    "Instant attack, maim and ensnare 50%",
+    "Instant attack, maim and ensnare 75%",
+    "Instant attack, maim and ensnare 100%"
    ],
    "",
    [
-    "Maim/ensnare effect"
+    "Instant attack, maim and ensnare"
    ]
   ],
   "item_dark_carnival_affix_relic_rage_band_rage_attack_damage_pct": [
@@ -12478,10 +12466,10 @@
    "Heavy Dice · Rebash chance relative to Greater Bash, Bash lifesteal",
    "Rebash chance relative to Greater Bash 0%/0%/15%/20%. Bash lifesteal 0%/0%/10%/20%.",
    [
-    "Rebash chance relative to Greater Bash 60%, Bash lifesteal 50%",
-    "Rebash chance relative to Greater Bash 60%, Bash lifesteal 50%",
-    "Rebash chance relative to Greater Bash 75%, Bash lifesteal 60%",
-    "Rebash chance relative to Greater Bash 80%, Bash lifesteal 70%"
+    "Rebash chance relative to Greater Bash 75%, Bash lifesteal 65%",
+    "Rebash chance relative to Greater Bash 75%, Bash lifesteal 65%",
+    "Rebash chance relative to Greater Bash 90%, Bash lifesteal 75%",
+    "Rebash chance relative to Greater Bash 95%, Bash lifesteal 85%"
    ],
    "",
    [
@@ -12493,10 +12481,10 @@
    "Planeshifting Gauntlets · Ethereal duration, Attack speed, Movement speed",
    "Ethereal duration 0 s/0 s/0.5 s/1 s. Attack speed 0/0/50/75. Movement speed 0/0/50/75.",
    [
-    "Ethereal duration 6 s, Attack speed 75, Movement speed 75",
-    "Ethereal duration 6 s, Attack speed 75, Movement speed 75",
-    "Ethereal duration 6.5 s, Attack speed 125, Movement speed 125",
-    "Ethereal duration 7 s, Attack speed 150, Movement speed 150"
+    "Ethereal duration 6 s, Attack speed 95, Movement speed 95",
+    "Ethereal duration 6 s, Attack speed 95, Movement speed 95",
+    "Ethereal duration 6.5 s, Attack speed 145, Movement speed 145",
+    "Ethereal duration 7 s, Attack speed 170, Movement speed 170"
    ],
    "",
    [
@@ -12535,12 +12523,12 @@
   ],
   "item_dark_carnival_affix_relic_dirty_claws_stacks_applied": [
    "Dirty Claws · Fury swipes stacks, Earthshock spell lifesteal",
-   "Fury swipes stacks 0/0/1/2. Earthshock spell lifesteal 0%/0%/6%/12%.",
+   "Fury swipes stacks 0/0/1/2. Earthshock spell lifesteal 0%/0%/20%/30%.",
    [
-    "Fury swipes stacks 0, Earthshock spell lifesteal 0%",
-    "Fury swipes stacks 0, Earthshock spell lifesteal 0%",
-    "Fury swipes stacks 1, Earthshock spell lifesteal 6%",
-    "Fury swipes stacks 2, Earthshock spell lifesteal 12%"
+    "Fury swipes stacks 2, Earthshock spell lifesteal 50%",
+    "Fury swipes stacks 2, Earthshock spell lifesteal 50%",
+    "Fury swipes stacks 3, Earthshock spell lifesteal 70%",
+    "Fury swipes stacks 4, Earthshock spell lifesteal 80%"
    ],
    "",
    [
@@ -12564,12 +12552,12 @@
   ],
   "item_dark_carnival_affix_relic_shukuchi_damage": [
    "Loomkeeper's Chausses · Damage",
-   "Damage 0/0/100/150.",
+   "Damage 0/0/150/300.",
    [
     "Damage 0",
     "Damage 0",
-    "Damage 100",
-    "Damage 150"
+    "Damage 150",
+    "Damage 300"
    ],
    "",
    [
@@ -12955,12 +12943,12 @@
   ],
   "item_dark_carnival_affix_relic_total_rebuke_bonus_knockback_distance": [
    "Total Rebuke · Range bonus",
-   "Range bonus 0/0/75/100.",
+   "Range bonus 0/0/95/125.",
    [
     "Range bonus 0",
     "Range bonus 0",
-    "Range bonus 75",
-    "Range bonus 100"
+    "Range bonus 95",
+    "Range bonus 125"
    ],
    "",
    [
@@ -13109,6 +13097,18 @@
    [
     "Aoe bonus per kill"
    ]
+  ],
+  "item_dark_carnival_affix_kez_raptor_dance_damage": [
+   "Raptor Dance · Base damage",
+   "Base damage 60/80/100/120.",
+   [
+    "Base damage 60",
+    "Base damage 80",
+    "Base damage 100",
+    "Base damage 120"
+   ],
+   "",
+   []
   ]
  },
  "skills": {
@@ -13455,7 +13455,7 @@
  "plans": {
   "巨颚叠力量": [
    "Gullet Strength stacks",
-   "Finish enemies with Catchy Lick. Swallow Captains first to turn permanent Strength into a bigger barrier next round."
+   "Prioritize strength per kill and shield scaling. Finish a wounded captain as the primary target of Catchy Lick for 2.8 permanent strength before upgrades. Add damage to secure later kills."
   ],
   "力量蛙震": [
    "Strength Frogstomp",
@@ -13491,7 +13491,7 @@
   ],
   "锯链救援": [
    "Timber Chain rescue",
-   "Chain to an ally under pressure. Pass through enemies on the way and share armor with your ally."
+   "Build Timber Chain damage, then barrier strength and duration. Chain directly to an ally before a big hit to give both of you a 13 s barrier."
   ],
   "双飞轮": [
    "Twin Chakrams",
@@ -13499,11 +13499,11 @@
   ],
   "锯链双旋风": [
    "Double Whirling Death",
-   "Chain across the pack so Whirling Death hits both when the chain connects and when you arrive."
+   "Upgrade the rig’s power and Whirling Death damage. Chain to a tree at the edge of the pack so both the latch and arrival spins hit the captain."
   ],
   "导弹引导轰炸": [
    "Missile-guided bombardment",
-   "Aim Homing Missile at the center of the pack to trigger a Call Down strike. Prioritize the Radio augment. Its damage and slow duration start at 60% and reach 90% or 100% with one level 3 or 4 augment. Then reduce Homing Missile’s cooldown."
+   "Learn Call Down and upgrade Radio power first for 105%/115% at tier 3/4. Aim Homing Missile into the pack and reduce its cooldown. Add more wingmen if combining the two builds."
   ],
   "高射火路": [
    "Flak fire trails",
@@ -13511,7 +13511,7 @@
   ],
   "火箭炮台": [
    "Rocket turrets",
-   "Place the barrage turret where enemies will stay. An ally who can stick to the target can carry it into the fight."
+   "Extend the barrage first, then raise rocket damage. Use the 815 cast range to place the turret under stationary bosses. Cast on a melee ally when chasing."
   ],
   "法系僚机": [
    "Spell damage wingmen",
@@ -13519,11 +13519,11 @@
   ],
   "毒雾传染": [
    "Spreading Poison Nova",
-   "Apply Venomous Gale to a dying creep in the middle of the pack so its death spreads Poison Nova."
+   "Prioritize magic resistance reduction and cooldown, then Gale damage. Max-level Gale has an 11 s base cooldown. Hit several enemies to seed the spread."
   ],
   "合并蛇棒": [
    "Merged Plague Wards",
-   "Set up wards, then plant one in the center to merge them. Prioritize Nesting Urn’s combined health and damage, then stack Plague Ward damage and health. Keep the boss in range."
+   "Raise the merge ratios first, then ward damage and health. Place a new ward within 200 of existing wards to refresh the timer and inherit 110% of their combined health and damage."
   ],
   "蛇吻驱散": [
    "Snakekiss dispels",
@@ -13539,11 +13539,11 @@
   ],
   "榴霰弹连爆": [
    "Shrapnel chain explosions",
-   "Cover dense packs with Shrapnel and finish low-health enemies inside it first. The explosions stun nearby targets."
+   "Upgrade bomb damage and stun first, then Shrapnel damage, radius and charge recovery. Cover the captain with Shrapnel and kill weaker enemies in the area to start a chain reaction."
   ],
   "锥形爆头": [
    "Headshot cone",
-   "Cast Headshot into a tightly packed group for 40 mana on an 8-second cooldown. Prioritize the Barrel augment. A single level 3 or 4 copy takes Headshot damage from 2× to 2.25× or 2.5× and extends the cone to 750 or 825 units."
+   "Take the barrel upgrade first. Tier 3/4 brings Headshot to 2.85×/3.15× damage and 940/1035 reach. Step to one side and cast down the line of enemies. Add attack damage next."
   ],
   "暗杀成长": [
    "Scaling Assassinate",
@@ -13555,11 +13555,11 @@
   ],
   "亡魂回旋": [
    "Orbiting revenants",
-   "Aim Dead Shot at the center of the pack so the lingering revenant sweeps through more enemies and silences them."
+   "Learn The Calling first. Add revenant strikes and duration. Hit a captain with Dead Shot for 3 revenants and draw adds into their orbit. Each revenant can hit a given enemy only once."
   ],
   "追击亡魂": [
    "Hunting revenants",
-   "Cast The Calling beside a pack so the roaming revenants pursue enemies and keep them silenced and slowed."
+   "Reduce revenant attack interval first, then extend The Calling. With a base interval of 1.75 s, wait for captains to come close so revenants spend less time chasing."
   ],
   "越界续时": [
    "Extend Pierce the Veil",
@@ -13579,11 +13579,11 @@
   ],
   "真空分裂拳": [
    "Vacuum cleave",
-   "Pull a dense pack together with Vacuum to stack Intelligence, then cleave through it while the buff lasts."
+   "Prioritize intelligence and cleave, then Vacuum radius. Pull adds onto the captain and keep attacking throughout the 15 s buff."
   ],
   "光击阵火球": [
    "Light Strike fireballs",
-   "Keep enemies in attack range as Light Strike Array lands. Line up the resulting fireballs to pass through the pack."
+   "Stack fireball count first, then attack damage and Light Strike Array cooldown reduction. Keep enemies in attack range and line up the wave so the 7 fireballs pierce multiple targets."
   ],
   "龙翼连环光击阵": [
    "Dragon Wings stun chain",
@@ -13611,11 +13611,11 @@
   ],
   "狙击法强成长": [
    "Sharpshooter spell scaling",
-   "Finish Captains with Sharpshooter for a cooldown reset and permanent spell amplification."
+   "Upgrade spell amp per captain first and save Sharpshooter for last hits. The first 5 qualifying kills each stage give 10% in total, or 15%/20% with one tier 3/4 upgrade. Add charged shot damage next."
   ],
   "飞斧控制": [
    "Whirling Axes control",
-   "Both casts have a cooldown. Use ranged axes to maim and melee axes to ensnare. Stagger them to cover gaps in control. Each takes 9 seconds, or 4.5 with Scepter."
+   "Upgrade instant attack damage and control together to reach 75%/100% at tier 3/4. Maim from range and ensnare up close. Each cast has a 9 s cooldown, or 4.5 s with Scepter."
   ],
   "战斗专注续时": [
    "Extended Battle Trance",
@@ -13627,7 +13627,7 @@
   ],
   "切形态飞斧": [
    "Stance-switch axes",
-   "Trick Hatchets has its own 3-second cooldown. Wait for it, then switch forms and attack. Both active casts take 9 seconds each, or 4.5 with Scepter. Switching cannot sustain endless casts."
+   "Prioritize extra axes and reduced cooldown on Trick Hatchets. Attack once at range to hit stragglers, then switch and attack in melee. The 2.25 s cooldown belongs to the souvenir. Cast axes still take 4.5 s with Scepter."
   ],
   "战斗饥渴群疗": [
    "Battle Hunger team healing",
@@ -13635,7 +13635,7 @@
   ],
   "淘汰之刃蓄力": [
    "Charge Culling Blade",
-   "Execute creeps with Culling Blade first to build damage for the next strike near a Captain or boss."
+   "Upgrade damage stored per creep. Cull small enemies away from captains for 25 pure damage apiece before upgrades. Spend the charge on a captain or boss."
   ],
   "主动反击螺旋": [
    "Active Counter Helix",
@@ -13655,7 +13655,7 @@
   ],
   "标记跑洪流": [
    "X Marks the Torrent",
-   "Cast X Marks the Spot on yourself and move through enemies to trigger Torrents underfoot as you travel."
+   "Upgrade Torrent damage, then extend X Marks the Spot. Mark yourself and loop through the pack, leaving a Torrent every 300 units before circling back to the boss."
   ],
   "洪流召小船": [
    "Torrent mini-ships",
@@ -13663,7 +13663,7 @@
   ],
   "月神箭成长": [
    "Scaling Sacred Arrow",
-   "Finish Captains or bosses with Sacred Arrow to build permanent bonuses for later shots."
+   "Upgrade damage gained per kill, then Sacred Arrow damage. Let allies soften a captain or boss and find a clear line for the last hit to secure the permanent 4% bonus."
   ],
   "跳跃团辅": [
    "Team Leap",
@@ -13703,11 +13703,11 @@
   ],
   "全图冰盾": [
    "Global ice barriers",
-   "Cast Crystal Nova where allies and enemies overlap so the damage also shields your team."
+   "Raise barrier conversion, then Crystal Nova damage and radius. Use the global cast range to protect a distant frontliner and hit enemies in the same cast."
   ],
   "冰封反击治疗": [
    "Frostbite counter",
-   "Cast Frostbite on a surrounded ally to heal them and freeze attackers in return."
+   "Prioritize the igloo’s duration, healing and retaliation upgrade, then Frostbite damage. Line up a frontliner between you and the enemy to heal them as you freeze the target."
   ],
   "招架吸血": [
    "Parry and recover",
@@ -13723,7 +13723,7 @@
   ],
   "渡鸦标记回转": [
    "Raven’s Veil resets",
-   "Trigger marks to reduce cooldowns and go invisible again. Switch disciplines to set up the next combo."
+   "Upgrade the mark’s cooldown reduction and invisibility first. Spend a long cooldown, then trigger the Raven’s Veil mark to cut 4 s from the longest cooldown and its paired skill. Reposition while invisible."
   ],
   "踏雷击退": [
    "Mine jumps",
@@ -13755,15 +13755,15 @@
   ],
   "异化救援": [
    "Dissimilate rescue",
-   "Cast Dissimilate near an ally under pressure and pick a safe exit to bring them out of danger."
+   "Upgrade healing to 105%/125% at tier 3/4. Move next to a wounded ally before casting Dissimilate, choose a safe exit and add damage to scale healing."
   ],
   "绝吻自动炮": [
    "Mortimer’s autocannon",
-   "Keep some enemies nearby during Mortimer’s Kisses so automatic Scatterblasts cover close range."
+   "Shorten the firing interval, then build Scatterblast damage. Channel Mortimer Kisses behind your frontline with your intended target the nearest enemy within 565 range."
   ],
   "击退灼烧": [
    "Burning knockback",
-   "Use Scatterblast to push enemies back and burn them. Manage your charges to control where the next wave gathers."
+   "Take extra charges first for 2/3 additional casts at tier 3/4. Learn Mortimer Kisses and push enemies back into the magma. Save a Scatterblast for pursuers."
   ],
   "铁手多目标": [
    "Multi-target Shredder",
@@ -13771,7 +13771,7 @@
   ],
   "饼干治疗": [
    "Cookie heals",
-   "Use Firesnap Cookie to heal an ally on landing and help them escape with the following burst of movement speed."
+   "Take the souvenir upgrade for 75%/100% strength scaling at tier 3/4. Add strength and Firesnap Cookie damage. Launch a wounded frontliner into the pack to heal and deal damage together."
   ],
   "灵动火球": [
    "Alacrity fireballs",
@@ -13779,7 +13779,7 @@
   ],
   "冷却冰锥": [
    "Cold Snap shards",
-   "Cast Cold Snap on a weak enemy in a pack. Let the icicles spread the effect and the spell bounce when the target dies."
+   "Upgrade icicle damage and travel distance, then Cold Snap damage. Start on a low-health creep so Cold Snap jumps to the next enemy within 625 range."
   ],
   "多重陨石": [
    "Meteor shower",
@@ -13835,15 +13835,15 @@
   ],
   "护盾士兵阵": [
    "Bulwark formation",
-   "Activate Bulwark and adjust your soldiers’ formation to face incoming enemies so they keep attacking."
+   "Activate Bulwark for 1/2/3/4 extra armor. Prioritize soldier damage and face the pack to keep the standard’s soldiers firing."
   ],
   "闪烁双向谴戒": [
    "Blink and rebuke",
-   "Blink into the middle of the pack with God’s Rebuke so the strikes in front and behind both connect."
+   "Prioritize God’s Rebuke crit and bonus damage to captains and bosses, then extend the reach of Total Rebuke. Blink between packs to hit in both directions."
   ],
   "虚妄成长": [
    "False Promise scaling",
-   "Prioritize your main damage dealer for False Promise. You can still stack damage for the stage after it ends, but each level 4 Manuscripts upgrade now gives only 10%. Secure another cast first."
+   "Improve damage per stack and reduce False Promise cooldown. Give your carry the first 15% bonus early and cast again after it ends. Stacks last for the stage."
   ],
   "命运敕令反伤": [
    "Edict reflection",
@@ -13875,11 +13875,11 @@
   ],
   "熊崽叠怒意": [
    "Cub-assisted Fury Swipes",
-   "Activate Fury Swipes to summon cubs. Stay on your target and keep attacking to build stacks."
+   "Upgrade cub damage, then stack cap and duration. Max-level Fury Swipes starts with a cap of 9. Keep the cubs attacking the same boss as you."
   ],
   "震撼叠怒意": [
    "Earthshock lifesteal",
-   "Land Earthshock in a crowd to apply Fury Swipes in an area and heal from the damage."
+   "Start with the claw upgrade for 3/4 stacks and 70%/80% spell lifesteal at tier 3/4. Open with Earthshock, build stacks with Overpower, then raise the cap and duration together."
   ],
   "激怒连续震地": [
    "Enraged Earthshocks",
@@ -13911,15 +13911,15 @@
   ],
   "连锁重击": [
    "Chain bashes",
-   "Raise Greater Bash chance, then stack the Dice augment. Bashes heal you for 50% of damage dealt, or 60% or 70% with one level 3 or 4 augment. The chance to bash again scales with your Greater Bash proc chance."
+   "Upgrade Heavy Dice, then bash chance and attack speed. At tier 4 the repeat chance is 95% of the base bash chance and lifesteal is 85%. Stay on one target."
   ],
   "移动残像": [
    "Bulldoze trails",
-   "Activate Bulldoze and run through enemies. Your travel distance determines where you leave clones that trigger as enemies approach."
+   "Prioritize clone bash power, then Bulldoze duration. Leave a clone every 480 units along the wave’s path so enemies step within the 190 trigger radius."
   ],
   "虚无普攻": [
    "Ethereal attacks",
-   "Open with Nether Strike and keep attacking during the ethereal window. Prioritize the Gauntlets augment. One level 3 or 4 copy extends the window to 6.5 or 7 seconds and grants 125 or 150 to both attack speed and movement speed."
+   "Extend the ethereal window and increase both speeds, then add bash chance. Attack as soon as Nether Strike lands to exploit the 35% proc bonus throughout the base 6 s window."
   ],
   "留锤治疗": [
    "Healing hammer",
@@ -13951,7 +13951,7 @@
   ],
   "邪异之握孵魔物": [
    "Grasp hatchlings",
-   "Learn Cosmic Horrors first. Cover dying enemies with Eldritch Grasp to replenish your summons with kills."
+   "Learn Cosmic Horrors, then increase spawn chance and Grasp coverage. Apply Eldritch Grasp to weakened packs before finishing them for a base 65% chance per enemy."
   ],
   "信标炮塔": [
    "Beacon turrets",
@@ -13991,7 +13991,7 @@
   ],
   "蛇棒与炮台守点": [
    "Wards and turrets",
-   "Increase Beacon turret count first, then stack Plague Ward attack damage and health. Place wards within turret range and keep casting to maintain fire."
+   "Increase turret count, then raise Plague Ward damage and health. Max-level wards now start with 80 attack damage. Place them in turret range and keep casting to maintain fire."
   ],
   "飞轮压场落炮塔": [
    "Chakram and turrets",
@@ -14043,7 +14043,7 @@
   ],
   "怒意叠层打首领": [
    "Fury Swipes boss damage",
-   "Fury Swipes now stacks up to 8 times at max level. Keep attacking one target. Raise the Fury Swipes stack cap first, then damage per attack. Satanic sustains you in melee. Add critical strikes later."
+   "Max-level Fury Swipes starts with a cap of 9 stacks. Upgrade the cap and duration together, then damage per hit. Focus attacks on the boss, sustain with Satanic and add critical strikes."
   ],
   "神杖双形态飞斧": [
    "Scepter axes in both forms",
@@ -14055,7 +14055,7 @@
   ],
   "威吓影子重击": [
    "Bulldoze shadow bashes",
-   "Activate Bulldoze and leave shadows along the enemy path. They bash when enemies approach. Raise shadow bash potency first, then Bulldoze duration. Leave shadows beside stationary bosses."
+   "Prioritize clone bash power and extend Bulldoze. Leave a clone every 480 units along enemy paths. Circle a stationary boss to keep it in trigger range."
   ],
   "怒拳共享护盾": [
    "Shared Unleash barrier",
@@ -14115,7 +14115,7 @@
   ],
   "影隼切式连招": [
    "Shadowhawk stance combos",
-   "Switch weapons around Raven’s Veil marks. Triggering a mark reduces the longest remaining cooldown and that of its paired ability. Prioritize the Charm’s cooldown reduction, then Raven’s Veil duration."
+   "Prioritize cooldown reduction and invisibility. Use a long cooldown, then trigger the mark to shave 4 s off the longest cooldown and its paired ability. Reposition under cover and switch weapons."
   ],
   "榴霰控场接暗杀": [
    "Shrapnel into Assassinate",
@@ -14139,7 +14139,7 @@
   ],
   "虚妄之诺叠增伤": [
    "Stacking False Promise",
-   "Cast False Promise on the stage’s main damage dealer. Each cast that ends adds a damage bonus until the stage ends. The Manuscripts now grant less per stack, so use Octarine Core to cast more often."
+   "Each completed False Promise grants 15% base damage amplification for the stage. Cast on your carry, raise the bonus per stack and build Octarine Core for more casts."
   ],
   "敕令反伤接涤罪": [
    "Edict reflection into Flames",

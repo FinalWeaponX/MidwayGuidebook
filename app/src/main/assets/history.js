@@ -2,6 +2,9 @@
 
 // Local calendar days are UTC+8. Each revision opens its own public diff.
 const eventHistory = [
+    {build: 7038, day: 18, sha: "15d26bba686c7c9de9f02a3ead5484dd23653fd7",
+     title: tr("隐藏关、净化降价与 38 件纪念品","Hidden stage, cheaper cleansers and 38 souvenir changes"),
+     notes: changes7038.map(row=>row.slice(0,4))},
     {build: 7037, day: 17, sha: "ba87ffd5ee59a7e744ad700e259c3902a7032c6b",
      title: tr("百戏大王模型更新，未见平衡改动","Ringmaster model update, no new balance changes found"), notes: [
         [tr("说明","Tooltips"),tr("百戏大王 · 护甲模型","Ringmaster · Armor model"),
@@ -216,7 +219,7 @@ function showHistory(info) {
                 ${report?sourceLink(tr("社区反馈","Community report"),report):""}
             </article>`).join("");
             const full=rows.length===notes.length;
-            const expand=words[0] || (filtered ? patches===1 : build===7035);
+            const expand=words[0] || (filtered ? patches===1 : build===7038);
             const sameHero=rows.length>1 && rows.every(row=>row[1].split(" · ")[0]===rows[0][1].split(" · ")[0]);
             const heading=full || (rows.length>1 && !sameHero) ? title : rows[0][1];
             return `<details class="event" data-build="${build}" ${expand?"open":""}>

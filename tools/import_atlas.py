@@ -213,6 +213,10 @@ def import_atlas(source, release, cache):
             effects.append(f"迷乱奇境中冷却 10 秒。弹道沿途对 150 范围内的敌人造成 {damage} 点伤害，伤害和范围可受装备主动技能强化。")
         if key == "item_princes_knife":
             effects.append("法师克星持续期间还会降低目标 40% 技能增强。")
+        if key == "item_force_field":
+            effects.append("7038 已修复护盾异常。")
+        if key == "item_kaya_and_sange":
+            effects.append("装备属性强化现在也会提高魔法消耗降低。")
         if key == "item_tranquil_boots":
             effects = ["主动 · 回春。8 秒内治疗目标 400 点生命，冷却 30 秒。", "被动 · 宁静。提供 6 点每秒生命恢复和 65 移动速度。"]
             stats = []

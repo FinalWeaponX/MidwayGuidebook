@@ -1,5 +1,17 @@
 """Windows for Midway balance changes. IDs, never translations or sheet positions."""
-from replay_dates import PATCH_7033, PATCH_7035
+import json
+from pathlib import Path
+
+from replay_dates import PATCH_7033, PATCH_7035, PATCH_7038
+
+RULES_7038 = json.loads(Path(__file__).with_name("patch-7038.json").read_bytes())
+RESET_7038 = frozenset(RULES_7038["direct"] + RULES_7038["linked"])
+CORE_7038 = frozenset(RULES_7038["lockedPlans"])
+SKILLS_7038 = frozenset(RULES_7038["skills"])
+# All augments targeting an ability whose underlying mechanics changed.
+BASE_7038 = tuple("item_dark_carnival_affix_" + s for s in (
+    "crystal_maiden_frostbite", "ursa_fury_swipes", "mars_bulwark",
+    "venomancer_venomous_gale", "venomancer_plague_ward"))
 
 # 11 direct changes, plus four hero souvenirs built around changed skills.
 RESET_RELICS = frozenset("item_dark_carnival_relic_" + s for s in (
@@ -31,6 +43,13 @@ class PatchWindows:
         self.terms35 = {i for i, t in enumerate(catalog["items"]) if t.get("target") in RESET_7035}
         self.ids35 = {catalog["items"][i]["id"] for i in self.terms35}
         assert len(self.changed35) == len(RESET_7035)
+        self.changed38 = {i for i, name in enumerate(self.names) if name in RESET_7038}
+        self.terms38 = {i for i,t in enumerate(catalog["items"]) if t.get("target") in RESET_7038
+                        or t["id"] in SKILLS_7038 or t["id"].startswith(BASE_7038)}
+        self.ids38 = {catalog["items"][i]["id"] for i in self.terms38}
+        self.focus38 = {(t["hero"], t["ability"]) for i,t in enumerate(catalog["items"])
+                        if i in self.terms38 and t.get("ability")}
+        assert len(self.changed38) == len(RESET_7038) and SKILLS_7038 <= self.ids38
         self.removed = {hero: self.names.index(name) for hero, name in REMOVED_FROM_POOL.items()}
         self.terms = {i for i, t in enumerate(catalog["items"])
                       if t.get("target") in RESET_RELICS or t["id"].startswith(SKILLS)}
@@ -41,13 +60,20 @@ class PatchWindows:
     def eligible(self, hero, relic, start):
         return (relic is not None and self.removed.get(hero) != relic
                 and (start >= PATCH_7033 or relic not in self.changed)
-                and (start >= PATCH_7035 or relic not in self.changed35))
+                and (start >= PATCH_7035 or relic not in self.changed35)
+                and (start >= PATCH_7038 or relic not in self.changed38))
 
     def term_eligible(self, index, start):
         return ((start >= PATCH_7033 or index not in self.terms)
-                and (start >= PATCH_7035 or index not in self.terms35))
+                and (start >= PATCH_7035 or index not in self.terms35)
+                and (start >= PATCH_7038 or index not in self.terms38))
 
     def plan_build(self, p):
+        # Include core skill or gear dependencies even when the souvenir itself is unchanged.
+        if (RESET_7038.intersection(p["relics"]) or self.ids38.intersection(p["terms"])
+                or p["hero"] + "/" + p["id"] in CORE_7038
+                or {"item_force_field", "item_kaya_and_sange"}.intersection(p.get("gear", []))):
+            return 7038
         if RESET_7035.intersection(p["relics"]) or p["terms"][0] in self.ids35:
             return 7035
         if (RESET_RELICS.intersection(p["relics"]) or p["terms"][0].startswith(SKILLS)
@@ -57,6 +83,9 @@ class PatchWindows:
 
     def reset_plan(self, p):
         return self.plan_build(p) is not None
+
+    def metadata38(self):
+        return dict(relics=sorted(RESET_7038), terms=sorted(self.terms38))
 
     def metadata35(self):
         return dict(relics=sorted(RESET_7035), terms=sorted(self.terms35))

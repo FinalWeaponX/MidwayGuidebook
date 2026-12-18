@@ -134,7 +134,8 @@ def build(index, paths, ids, starts, undated):
     builds.replay_builds.templates = list(templates())
     # Retain the named guide and core gear when no new run has formed yet.
     # This file contains no performance data or match IDs.
-    for p in json.loads(Path(__file__).with_name("patch-7033-templates.json").read_bytes()):
+    for p in [plan for number in (7033, 7038) for plan in
+              json.loads(Path(__file__).with_name(f"patch-{number}-templates.json").read_bytes())]:
         if "play" not in p:
             p["play"] = playstyles[p["relics"][0]]["play"]
         builds.replay_builds.templates.append(dict(p, sources=[]))
@@ -240,7 +241,8 @@ def build(index, paths, ids, starts, undated):
     guides = builds.summarize()
     meta = checks.metadata(index["generated"])
     meta["patch7033"].update(patches.metadata())
-    meta["latest"].update(patches.metadata35())
+    meta["patch7035"].update(patches.metadata35())
+    meta["latest"].update(patches.metadata38())
     if checks.checked != valid + checks.excluded.total():
         raise ValueError("Mismatched screening totals")
     if guides["muerta"]["all"]["games"] != meta["heroUpdates"]["muerta"]["games"]:

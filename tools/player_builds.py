@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from statistics import median_low
 from replay_builds import ReplayBuilds
 from replay_dates import BALANCE_START, LIVE_START
-from replay_windows import PATCH_7033, PATCH_7035, PatchWindows
+from replay_windows import PATCH_7033, PATCH_7038, PatchWindows
 
 # Removed from the hero's regular shop. Do not recommend buying a removed
 # component independently. Antique recipes still reference those components.
@@ -87,7 +87,7 @@ class PlayerBuilds:
             opening = None
         held = {i for i in held if self.windows.eligible(hero, i, start)}
         original_levels = levels
-        if start < PATCH_7035:
+        if start < PATCH_7038:
             levels = {i:v for i,v in levels.items() if self.windows.term_eligible(i, start)}
             active_copies = Counter({i:v for i,v in active_copies.items() if self.windows.term_eligible(i, start)})
         if start < LIVE_START:
@@ -115,7 +115,8 @@ class PlayerBuilds:
             if a and a["hero"] == hero:
                 investment[a["ability"]] += level
         leaders = investment.most_common(2)
-        if start < PATCH_7033 and leaders and (hero, leaders[0][0]) in self.windows.focus:
+        if leaders and ((start < PATCH_7033 and (hero, leaders[0][0]) in self.windows.focus)
+                        or (start < PATCH_7038 and (hero, leaders[0][0]) in self.windows.focus38)):
             return
         if not gear or not leaders or leaders[0][1] < 2 or (len(leaders) == 2 and leaders[0][1] == leaders[1][1]):
             return

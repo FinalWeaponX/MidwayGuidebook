@@ -11,11 +11,11 @@ from pathlib import Path
 import struct
 
 ASSETS = Path(__file__).resolve().parents[1] / "app/src/main/assets"
-BUILD = 7037
+BUILD = 7038
 BASE = "scripts/dark_carnival_game_mode"
 FILES = {
     BASE + "_item_pool.vdata_c": "8bd10b995d280916ba64b2d797625698b043b60de7d8b2a336829f757bd5624e",
-    BASE + ".vdata_c": "1632366681c5d2558560414a7c6e41383257fe6e2fa6788dfbac051c20abc92e",
+    BASE + ".vdata_c": "ae7d5580a3862a7705f6262ed7127f20417357fff63dfc67f0fcebe8641b9121",
 }
 
 

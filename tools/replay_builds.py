@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from itertools import combinations
 from statistics import median_low
 from replay_dates import BALANCE_START, SECOND_START, LIVE_START
-from replay_windows import PATCH_7033, PATCH_7035, PatchWindows, RESET_PLANS
+from replay_windows import PATCH_7033, PATCH_7035, PATCH_7038, PatchWindows, RESET_PLANS
 
 
 # For spell-led variants, require both pieces to support casting. Otherwise a
@@ -238,6 +238,11 @@ class ReplayBuilds:
             candidates = {p["id"]:dict(p, historical=True) for p in self.templates if p["hero"] == hero}
             candidates.update({p["id"]:dict(p, historical=True) for p in self.discover(hero, runs, existing)})
             candidates.update({p["id"]:p for p in self.discover(hero, live, existing)})
+            # A filtered pre-patch run must never rewrite a reset build into a
+            # different pairing simply because its primary sockets disappeared.
+            for p in self.templates:
+                if p["hero"] == hero and self.windows.plan_build(p) == 7038:
+                    candidates[p["id"]] = dict(p, historical=True)
             plans = list(candidates.values())
             for scope in ("all",1,2,3,4,5):
                 by_hero[hero].setdefault(scope, {"games":0, "routes":[]})
@@ -247,7 +252,8 @@ class ReplayBuilds:
                     return rows if scope == "all" else [r for r in rows if min(r.difficulty,5)==scope]
                 selected = at_tier(live)
                 periods = {None: selected, 7033: [r for r in selected if r.start >= PATCH_7033],
-                           7035: [r for r in selected if r.start >= PATCH_7035]}
+                           7035: [r for r in selected if r.start >= PATCH_7035],
+                           7038: [r for r in selected if r.start >= PATCH_7038]}
                 data["community"] = {}
                 for p in existing + plans:
                     build = self.windows.plan_build(p)

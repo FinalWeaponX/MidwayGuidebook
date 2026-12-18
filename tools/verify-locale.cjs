@@ -66,8 +66,11 @@ const server=http.createServer((req,res)=>{
  console.log(findings);
  await el("#about").click();
  await capture("en-history");
- assert.doesNotMatch(await el("dialog").textContent(),/[\u3400-\u9fff]|undefined/);
- assert.equal(await el(".event article").count(),99);
+ const notesText=await el("dialog").textContent();
+ assert.deepEqual(notesText.match(/.{0,38}(?:[\u3400-\u9fff]|undefined).{0,45}/g),null);
+ assert.equal(await el(".event article").count(),250);
+ await el("#history-search").fill("7038");assert.equal(await el(".event article").count(),151);
+ await el("#history-search").fill("7038 Raptor Dance");assert.match(await el("#event-list").innerText(),/60\/80\/100\/120/);
  await el("#history-search").fill("7037");assert.match(await el("#event-list").innerText(),/Ringmaster/);
  await el("#history-search").fill("7035");assert.match(await el("#event-list").innerText(),/4 seconds to 2/);
  assert.match(await el("#event-list").innerText(),/items are muted/);

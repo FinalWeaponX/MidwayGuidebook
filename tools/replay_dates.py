@@ -16,6 +16,7 @@ LIVE_START = int(datetime.fromisoformat("2026-12-13T07:19:59+08:00").timestamp()
 PATCH_7033 = int(datetime.fromisoformat("2026-12-15T07:53:57+08:00").timestamp())
 PATCH_7035 = int(datetime.fromisoformat("2026-12-16T08:57:15+08:00").timestamp())
 PATCH_7037 = int(datetime.fromisoformat("2026-12-17T07:09:16+08:00").timestamp())
+PATCH_7038 = int(datetime.fromisoformat("2026-12-18T07:02:52+08:00").timestamp())
 EXPLORER = "https://api.opendota.com/api/explorer"
 MATCH_ID = re.compile(rb'"match_id"\s*:\s*"?(\d+)')
 

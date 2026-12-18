@@ -1,7 +1,7 @@
 {
   "item_dark_carnival_relic_bottomless_gullet": {
     "title": "巨颚叠力量",
-    "play": "用动人之舐收尾，优先吃掉队长，把永久力量转为下一轮的护盾。"
+    "play": "先叠每次击杀力量和护盾倍率。用动人之舐点残血队长收尾，一次基础收益 2.8 点永久力量，再叠伤害保证下次斩杀。"
   },
   "item_dark_carnival_relic_frogling_flippers": {
     "title": "力量蛙震",
@@ -37,7 +37,7 @@
   },
   "item_dark_carnival_relic_lifeline_chain": {
     "title": "锯链救援",
-    "play": "向身处压力下的队友施放伐木锯链，让链路经过敌群并把护甲带给队友。"
+    "play": "先叠锯链伤害，再拿护盾强度和持续时间。预判队友吃伤害的位置，直接钩队友，让双方都拿到持续 13 秒的盾。"
   },
   "item_dark_carnival_relic_warped_saw": {
     "title": "双飞轮",
@@ -45,11 +45,11 @@
   },
   "item_dark_carnival_relic_whirlwind_rig": {
     "title": "锯链双旋风",
-    "play": "从怪群一侧钩向另一侧，把钩中和到达两次死亡旋风都打进怪群。"
+    "play": "先叠旋风装置威力和死亡旋风伤害。钩向怪群边缘的树，让钩中和到达时的两次旋风都覆盖队长。"
   },
   "item_dark_carnival_relic_aviators_radio": {
     "title": "导弹引导轰炸",
-    "play": "追踪导弹瞄准怪群中央，命中后触发一次召唤飞弹。先叠电台威力，伤害和减速持续时间从原技能的 60% 提高到单条 3 级的 90%、4 级的 100%，再补追踪导弹冷却。"
+    "play": "学召唤飞弹，先叠电台威力，单条 3/4 级达到 105%/115%。用追踪导弹点怪群中心，补导弹冷却。兼走僚机时再拿僚机数量。"
   },
   "item_dark_carnival_relic_napalm_array": {
     "title": "高射火路",
@@ -57,7 +57,7 @@
   },
   "item_dark_carnival_relic_rocket_rig": {
     "title": "火箭炮台",
-    "play": "在敌人停留的位置放置弹幕炮塔。队友能贴住目标时，也可让他携带弹幕移动输出。"
+    "play": "先叠炮架额外持续时间，再叠火箭弹幕伤害。利用 815 施法距离把炮台放在首领脚下，追怪时把弹幕挂给近战队友。"
   },
   "item_dark_carnival_relic_wingmans_badge": {
     "title": "法系僚机",
@@ -65,11 +65,11 @@
   },
   "item_dark_carnival_relic_miasma_fang": {
     "title": "毒雾传染",
-    "play": "先给快死的小怪挂瘴气，让它在怪群中阵亡，把剧毒新星向外扩散。"
+    "play": "先拿毒牙的减魔抗和冷却，再加瘴气伤害。满级瘴气基础冷却 11 秒，让第一波毒覆盖更多敌人，方便后续传染。"
   },
   "item_dark_carnival_relic_nesting_urn": {
     "title": "合并蛇棒",
-    "play": "先铺瘟疫守卫，再往中间插一根把蛇棒合并。先加叠巢瓮的总生命与攻击，再叠瘟疫守卫攻击力和生命值，把蛇棒放到能持续打中首领的位置。"
+    "play": "先叠合并比例，再补蛇棒攻击与生命。把新蛇棒插在旧蛇棒 200 范围内，继承总生命和总攻击的 110%，在首领身边续时。"
   },
   "item_dark_carnival_relic_serpent_locket": {
     "title": "蛇吻驱散",
@@ -85,11 +85,11 @@
   },
   "item_dark_carnival_relic_flak_bombs": {
     "title": "榴霰弹连爆",
-    "play": "把榴霰弹铺在小怪密集处，优先击杀圈内残血怪，让爆炸连带眩晕周围目标。"
+    "play": "先叠炮弹的伤害和眩晕，再拿榴霰弹伤害、范围和充能恢复。先在队长脚下铺榴霰弹，击杀圈内小怪引发连爆。"
   },
   "item_dark_carnival_relic_sawed_off_barrel": {
     "title": "锥形爆头",
-    "play": "对准密集怪群主动放爆头，每次消耗 40 魔法，冷却 8 秒。优先升枪管专属强化，单条 3／4 级把爆头伤害从 2 倍提到 2.25／2.5 倍，射程增至 750／825。"
+    "play": "先叠枪管的爆头伤害和距离，单条 3/4 级可达 2.85/3.15 倍和 940/1035 距离。退到怪群一侧，对准整排敌人主动施放爆头，再补攻击力。"
   },
   "item_dark_carnival_relic_training_scope": {
     "title": "暗杀成长",
@@ -101,11 +101,11 @@
   },
   "item_dark_carnival_relic_restless_round": {
     "title": "亡魂回旋",
-    "play": "用弹无虚发命中敌群中央，让留下的亡魂绕过更多目标并施加沉默。"
+    "play": "先学唤魂，优先叠亡魂打击次数和持续时间。用弹无虚发命中队长召出 3 个亡魂，让周围小怪也进入回旋路线。每个亡魂对同一目标只打一次。"
   },
   "item_dark_carnival_relic_revenant_charm": {
     "title": "追击亡魂",
-    "play": "在怪群旁施放唤魂，让能移动的亡魂持续追击目标并施加沉默和减速。"
+    "play": "先缩短亡魂攻击间隔，再叠唤魂持续时间。基础间隔已是 1.75 秒，把唤魂留到队长靠近，减少追击耗时。"
   },
   "item_dark_carnival_relic_veilwalkers_shroud": {
     "title": "越界续时",
@@ -125,11 +125,11 @@
   },
   "item_dark_carnival_relic_quantum_knuckles": {
     "title": "真空分裂拳",
-    "play": "先用真空拉起密集怪群叠智力，趁增益持续用普攻分裂清场。"
+    "play": "先叠指虎的智力和分裂，再补真空范围。把队长与小怪一起拉进来，利用 15 秒增益连续普攻。"
   },
   "item_dark_carnival_relic_brightest_core": {
     "title": "光击阵火球",
-    "play": "让光击阵落下时攻击距离内有目标，调整站位让射出的火球穿过敌群。"
+    "play": "先叠火球数量，再补攻击力和光击阵回转。让怪群处在普攻射程内，沿怪群长轴放光击阵，让 7 个火球穿过更多目标。"
   },
   "item_dark_carnival_relic_dancing_dragon": {
     "title": "龙翼连环光击阵",
@@ -157,11 +157,11 @@
   },
   "item_dark_carnival_relic_squirrel_scope": {
     "title": "狙击法强成长",
-    "play": "留一箭穿心收掉队长，把刷新和永久法术加成留给下一波。"
+    "play": "先拿每名队长的技能增强，预留一箭穿心收尾。每关前 5 次有效击杀，基础合计 10%，单条 3/4 级合计 15%/20%。再补蓄力伤害。"
   },
   "item_dark_carnival_relic_berserkers_kit": {
     "title": "飞斧控制",
-    "play": "主动飞斧有冷却。远程挂残废、近战挂诱捕，别同时交完。两种飞斧各 9 秒，神杖后各 4.5 秒，等控场间隙再交另一种。"
+    "play": "先升套件的即时攻击和控制倍率，单条 3/4 级达到 75%/100%。远斧残废，贴身再用近斧诱捕。两招各冷却 9 秒，神杖后各 4.5 秒。"
   },
   "item_dark_carnival_relic_hypnotic_salts": {
     "title": "战斗专注续时",
@@ -173,7 +173,7 @@
   },
   "item_dark_carnival_relic_trick_hatchets": {
     "title": "切形态飞斧",
-    "play": "戏法短斧的切形态首击有独立的 3 秒冷却。等它转好再切形态接普攻。主动飞斧各 9 秒，神杖后各 4.5 秒，不能靠切形态无限连放。"
+    "play": "先叠短斧的飞斧数量和冷却。切远程后普攻打散怪，贴近再切近战普攻。2.25 秒是短斧冷却，主动飞斧有神杖仍要 4.5 秒。"
   },
   "item_dark_carnival_relic_bloody_stew": {
     "title": "战斗饥渴群疗",
@@ -181,7 +181,7 @@
   },
   "item_dark_carnival_relic_executioners_whetstone": {
     "title": "淘汰之刃蓄力",
-    "play": "先用淘汰之刃收小兵，为靠近队长或首领的下一次斩击蓄伤害。"
+    "play": "先叠每个小兵的蓄力伤害。远离队长时用淘汰之刃收小怪，每只先存 25 点纯粹伤害，把蓄力留给队长或首领。"
   },
   "item_dark_carnival_relic_raging_rotor": {
     "title": "主动反击螺旋",
@@ -201,7 +201,7 @@
   },
   "item_dark_carnival_relic_sea_legs": {
     "title": "标记跑洪流",
-    "play": "给自己挂 X 标记后穿过怪群移动，按路程在脚下连续触发洪流。"
+    "play": "先叠水手步洪流伤害，再加 X 标记持续时间。标记自己后沿怪群移动，每走 300 距离留一次洪流，绕回首领身边。"
   },
   "item_dark_carnival_relic_tiny_boat": {
     "title": "洪流召小船",
@@ -209,7 +209,7 @@
   },
   "item_dark_carnival_relic_moonlit_fletching": {
     "title": "月神箭成长",
-    "play": "用月神之箭收掉队长或首领，把永久加成叠进后续每一箭。"
+    "play": "先叠每次击杀的成长，再加月神之箭伤害。让队友压低血线，找没有小怪挡箭的角度收尾，每次基础永久增伤 4%。"
   },
   "item_dark_carnival_relic_moonstrider_saddle": {
     "title": "跳跃团辅",
@@ -249,11 +249,11 @@
   },
   "item_dark_carnival_relic_frosty_locket": {
     "title": "全图冰盾",
-    "play": "把冰霜新星落在队友与敌人重叠的位置，让伤害同时转成友方护盾。"
+    "play": "先叠护盾转化，再补冰霜新星伤害和范围。用全图施法距离照顾远处的前排，尽量同时圈到队友和怪群。"
   },
   "item_dark_carnival_relic_miniature_igloo": {
     "title": "冰封反击治疗",
-    "play": "把冰封禁制施放给正在被围攻的友军，让治疗和反击冰封同时生效。"
+    "play": "优先强化冰屋的持续时间、治疗和反击，再补冰封禁制伤害。让前排站在你与敌人之间，冻住敌人时顺路治疗前排。"
   },
   "item_dark_carnival_relic_adepts_talon": {
     "title": "招架吸血",
@@ -269,7 +269,7 @@
   },
   "item_dark_carnival_relic_shadowhawks_charm": {
     "title": "渡鸦标记回转",
-    "play": "触发标记来缩短冷却并再次隐身，配合技能切换衔接下一轮。"
+    "play": "先拿标记减冷却和隐身。先用长冷却技能，再触发渡鸦之纱标记，让冷却最长的技能和对应招式各减 4 秒，隐身期间换位。"
   },
   "item_dark_carnival_relic_bombastic_ordnance": {
     "title": "踏雷击退",
@@ -301,15 +301,15 @@
   },
   "item_dark_carnival_relic_rift_aid_kit": {
     "title": "异化救援",
-    "play": "在受压队友附近开异化，选好安全出口，把队友带出危险区域。"
+    "play": "先叠异化治疗，单条 3/4 级达到 105%/125%。靠近残血队友再进异化，选安全出口，补异化伤害同时提高治疗。"
   },
   "item_dark_carnival_relic_autocannon": {
     "title": "绝吻自动炮",
-    "play": "开蜥蜴绝吻时让近处也有敌人，利用自动电光石火补近身伤害。"
+    "play": "先拿自动火炮的间隔缩减，再加电光石火伤害。开蜥蜴绝吻时站在队友身后，确保想打的敌人在 565 距离内且离你最近。"
   },
   "item_dark_carnival_relic_dragon_shells": {
     "title": "击退灼烧",
-    "play": "用电光石火把敌人击退并灼烧，利用充能控制下一波怪的位置。"
+    "play": "先拿额外充能，3/4 级多 2/3 次电光石火。先学蜥蜴绝吻，再把怪推回炎洼。留一发打断贴身追击。"
   },
   "item_dark_carnival_relic_spread_shooter": {
     "title": "铁手多目标",
@@ -317,7 +317,7 @@
   },
   "item_dark_carnival_relic_sugarsnaps": {
     "title": "饼干治疗",
-    "play": "用龙炎饼干帮队友落地回血，并利用随后的移速加成脱险。"
+    "play": "先拿甜脆豆专属强化，单条 3/4 级把力量系数推到 75%/100%。再叠力量和龙炎饼干伤害，瞄准血量低的前排，让他落进怪群。"
   },
   "item_dark_carnival_relic_emberfall_gauntlets": {
     "title": "灵动火球",
@@ -325,7 +325,7 @@
   },
   "item_dark_carnival_relic_frostbound_compass": {
     "title": "冷却冰锥",
-    "play": "把急速冷却给怪群中易击杀的单位，靠飞出的冰锥和死亡后弹跳扩散效果。"
+    "play": "先拿冰锥的冻结伤害与距离，再加急速冷却伤害。优先点残血小怪，让急速冷却弹到 625 范围内的下一名敌人。"
   },
   "item_dark_carnival_relic_meteoric_lodestone": {
     "title": "多重陨石",
@@ -381,15 +381,15 @@
   },
   "item_dark_carnival_relic_legion_standard": {
     "title": "护盾士兵阵",
-    "play": "开启护身甲盾后按敌人方向切换士兵阵形，让士兵持续攻击。"
+    "play": "开启护身甲盾时额外获得 1/2/3/4 点护甲。先叠战旗士兵伤害，转身让士兵持续朝怪群攻击。"
   },
   "item_dark_carnival_relic_total_rebuke": {
     "title": "闪烁双向谴戒",
-    "play": "用神之谴戒闪到怪群中间，让前后两侧的打击都能命中。"
+    "play": "先叠神之谴戒暴击和对队长、首领的额外伤害，再补全向谴戒距离。闪到两组怪之间再打，利用前后两次谴戒。"
   },
   "item_dark_carnival_relic_false_prophets_manuscripts": {
     "title": "虚妄成长",
-    "play": "虚妄之诺优先给主输出。结束后仍可叠本关增伤，但手稿的单条 4 级增幅降到 10%，先保证能再次施法。"
+    "play": "先叠手稿的每层增伤，再压低虚妄之诺冷却。尽早给主输出第一层 15% 增伤，效果结束后再续，层数只保留到本关结束。"
   },
   "item_dark_carnival_relic_fatespinners_threads": {
     "title": "命运敕令反伤",
@@ -421,11 +421,11 @@
   },
   "item_dark_carnival_relic_bear_scouts_sash": {
     "title": "熊崽叠怒意",
-    "play": "主动施放怒意狂击召出熊崽，在目标身边持续攻击并叠加怒意。"
+    "play": "先叠熊崽怒意伤害，再拿层数与重置时间。满级怒意基础上限 9 层，召出熊崽后让它们和你一起盯住首领。"
   },
   "item_dark_carnival_relic_dirty_claws": {
     "title": "震撼叠怒意",
-    "play": "把震撼大地打进怪群，用范围技能叠怒意狂击并从伤害中吸血。"
+    "play": "先拿利爪的叠层和吸血，单条 3/4 级可到 3/4 层、70%/80% 技能吸血。震撼大地起手，接超强力量打满怒意，再补层数上限与重置时间。"
   },
   "item_dark_carnival_relic_rampage_paws": {
     "title": "激怒连续震地",
@@ -457,15 +457,15 @@
   },
   "item_dark_carnival_relic_heavy_dice": {
     "title": "连锁重击",
-    "play": "先补巨力重击触发几率，再叠骰子专属强化。重击本身按伤害回复 50% 生命，单条 3／4 级升至 60%／70%。再击几率按巨力重击触发率折算。"
+    "play": "先拿重铅骰子专属强化，再叠基础重击几率和攻速。4 级后连击几率是基础重击几率的 95%，吸血 85%。持续贴身打同一目标。"
   },
   "item_dark_carnival_relic_imperators_regalia": {
     "title": "移动残像",
-    "play": "开威吓后穿过敌群，以行进距离布下克隆体，让敌人经过时触发。"
+    "play": "先叠克隆重击威力，再延长威吓。每跑 480 距离留下一个克隆，沿怪群路径布置，让敌人走进 190 触发范围。"
   },
   "item_dark_carnival_relic_planeshifting_gauntlets": {
     "title": "虚无普攻",
-    "play": "用幽冥一击进场，虚无期间追着目标普攻。优先升护手专属强化，单条 3／4 级后虚无持续 6.5／7 秒，攻速和移速各加 125／150。"
+    "play": "先叠虚无时间与双速，再补重击几率。幽冥一击落地就普攻，基础 6 秒虚无期间仍可攻击，抓住 35% 触发加成。"
   },
   "item_dark_carnival_relic_gleaming_hammer": {
     "title": "留锤治疗",
@@ -497,7 +497,7 @@
   },
   "item_dark_carnival_relic_fertile_wraps": {
     "title": "邪异之握孵魔物",
-    "play": "先学寰宇魔物，再用邪异之握覆盖将死的敌人，靠击杀不断补召唤物。"
+    "play": "先学寰宇魔物，再叠裹布生成几率和邪异之握覆盖。给残血怪群挂上邪异之握再集中击杀，基础每只 65% 几率生成魔物。"
   },
   "item_dark_carnival_relic_deploy_turrets": {
     "title": "信标炮塔",
