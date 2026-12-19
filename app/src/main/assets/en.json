@@ -2212,7 +2212,7 @@
   ],
   "item_dark_carnival_relic_nesting_urn": [
    "Nesting Urn",
-   "Casting Plague Ward absorbs your other Plague Wards within 200 units into a greater Plague Ward with a refreshed duration, 110% of their combined max health and 110% of their combined damage."
+   "Casting Plague Ward absorbs your other Plague Wards within 200 units into a greater Plague Ward with a refreshed duration, 85% of their combined max health and 85% of their combined damage."
   ],
   "item_dark_carnival_relic_nishai_totem": [
    "Nishai Totem",
@@ -13523,7 +13523,7 @@
   ],
   "合并蛇棒": [
    "Merged Plague Wards",
-   "Raise the merge ratios first, then ward damage and health. Place a new ward within 200 of existing wards to refresh the timer and inherit 110% of their combined health and damage."
+   "Prioritize the Nesting Urn augment for combined health and damage, then Plague Ward damage and health. A new ward absorbs wards within 200 units and refreshes the duration, but inherits only 85% of their combined max health and attack damage. Space wards apart when defending and merge them just before they expire."
   ],
   "蛇吻驱散": [
    "Snakekiss dispels",

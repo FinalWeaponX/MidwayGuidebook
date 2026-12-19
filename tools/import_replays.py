@@ -132,6 +132,10 @@ def build(index, paths, ids, starts, undated):
     builds = PlayerBuilds(catalog, glossary, augment_ids, relic_ids, atlas, playstyles, community)
     patches = PatchWindows(catalog)
     builds.replay_builds.templates = list(templates())
+    # Keep the published pair and primary socket when discovery changes its
+    # favorite. Recompute every count, item timing and example from the rows.
+    builds.replay_builds.pinned = json.loads(
+        Path(__file__).with_name("patch-7041-templates.json").read_bytes())
     # Retain the named guide and core gear when no new run has formed yet.
     # This file contains no performance data or match IDs.
     for p in [plan for number in (7033, 7038) for plan in
@@ -242,7 +246,8 @@ def build(index, paths, ids, starts, undated):
     meta = checks.metadata(index["generated"])
     meta["patch7033"].update(patches.metadata())
     meta["patch7035"].update(patches.metadata35())
-    meta["latest"].update(patches.metadata38())
+    meta["patch7038"].update(patches.metadata38())
+    meta["latest"].update(patches.metadata41())
     if checks.checked != valid + checks.excluded.total():
         raise ValueError("Mismatched screening totals")
     if guides["muerta"]["all"]["games"] != meta["heroUpdates"]["muerta"]["games"]:

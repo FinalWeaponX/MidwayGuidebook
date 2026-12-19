@@ -68,7 +68,12 @@ const server=http.createServer((req,res)=>{
  await capture("en-history");
  const notesText=await el("dialog").textContent();
  assert.deepEqual(notesText.match(/.{0,38}(?:[\u3400-\u9fff]|undefined).{0,45}/g),null);
- assert.equal(await el(".event article").count(),250);
+ assert.equal(await el(".event article").count(),256);
+ assert.match(await el("#event-list").innerText(),/7045/);
+ await el("#history-search").fill("Nesting Urn 7041");
+ assert.match(await el("#event-list").innerText(),/85% of combined max health/);
+ const urn=await page.evaluate(()=>relicDetail(catalog.souvenirs.find(s=>s.id.endsWith("_nesting_urn"))));
+ assert.match(urn,/85%/);assert.match(urn,/since 7041/);assert.doesNotMatch(urn,/since 7038|110% of their/);
  await el("#history-search").fill("7038");assert.equal(await el(".event article").count(),151);
  await el("#history-search").fill("7038 Raptor Dance");assert.match(await el("#event-list").innerText(),/60\/80\/100\/120/);
  await el("#history-search").fill("7037");assert.match(await el("#event-list").innerText(),/Ringmaster/);

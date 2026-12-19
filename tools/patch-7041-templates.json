@@ -1,0 +1,154 @@
+[
+  {
+    "id": "replay-serpent_locket",
+    "hero": "venomancer",
+    "branch": false,
+    "title": "蛇吻驱散",
+    "play": "让蛇吻保护即将吃到负面效果的队友，靠连续强驱散保住输出窗口。",
+    "relics": [
+      "item_dark_carnival_relic_serpent_locket"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_serpent_locket_burst_damage_pct",
+      "item_dark_carnival_affix_venomancer_snakekiss_attack_speed_movement_speed",
+      "item_dark_carnival_affix_venomancer_snakekiss_duration"
+    ]
+  },
+  {
+    "id": "replay-deadeye_flintlocks",
+    "hero": "muerta",
+    "branch": false,
+    "title": "双枪跳弹",
+    "play": "先学神枪在手和弹无虚发。神枪在手触发时，每个命中目标都会射出一发伤害为原技能 50% 的弹无虚发。燧发枪冷却 2 秒，冷却结束后还要等神枪在手再次触发。优先拿弹跳威力，升到 3 级才生效，再补神枪在手触发几率。",
+    "relics": [
+      "item_dark_carnival_relic_deadeye_flintlocks"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_deadeye_flintlocks_bounce_strength",
+      "item_dark_carnival_affix_muerta_gunslinger_bonus_damage",
+      "item_dark_carnival_affix_muerta_gunslinger_double_shot_chance"
+    ]
+  },
+  {
+    "id": "replay-berserkers_blood",
+    "hero": "troll_warlord",
+    "branch": false,
+    "title": "耗血飞斧灼烧",
+    "play": "耗血施法不会消除飞斧冷却。交替使用两种飞斧控制怪群，等冷却时普攻叠灼烧，靠力量提供的回复周转。",
+    "relics": [
+      "item_dark_carnival_relic_berserkers_blood"
+    ],
+    "gear": [
+      "item_spell_prism",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_berserkers_blood_regen",
+      "item_dark_carnival_affix_relic_berserkers_blood_burn",
+      "item_dark_carnival_affix_troll_warlord_whirling_axes_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-hypnotic_salts",
+    "hero": "troll_warlord",
+    "branch": false,
+    "title": "战斗专注续时",
+    "play": "开战斗专注后先确保击杀，把延长的持续时间用来继续输出。",
+    "relics": [
+      "item_dark_carnival_relic_hypnotic_salts"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_satanic"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_hypnotic_salts_duration_per_kill",
+      "item_dark_carnival_affix_troll_warlord_battle_trance_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_troll_warlord_battle_trance_attack_speed"
+    ]
+  },
+  {
+    "id": "replay-bloody_stew",
+    "hero": "axe",
+    "branch": false,
+    "title": "战斗饥渴群疗",
+    "play": "维持战斗饥渴，让需要治疗的友军靠近获得治疗与吸血的单位。",
+    "relics": [
+      "item_dark_carnival_relic_bloody_stew"
+    ],
+    "gear": [
+      "item_ristuls_devotion",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_bloody_stew_ally_heal_pct",
+      "item_dark_carnival_affix_axe_battle_hunger_dc_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_axe_battle_hunger_dc_duration"
+    ]
+  },
+  {
+    "id": "replay-gorgons_gem",
+    "hero": "techies",
+    "branch": false,
+    "title": "粘弹魔法盾",
+    "play": "让粘性炸弹和感应地雷覆盖同一批敌人，用技能伤害回蓝，维持承伤的魔法盾。",
+    "relics": [
+      "item_dark_carnival_relic_gorgons_gem"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_wind_waker"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_gorgons_gem_mana_leech",
+      "item_dark_carnival_affix_techies_sticky_bomb_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_techies_sticky_bomb_damage"
+    ]
+  },
+  {
+    "id": "replay-moon_glaive",
+    "hero": "arc_warden",
+    "branch": false,
+    "title": "磁场战刃弹射",
+    "play": "站在磁场里攻击扎堆的敌人，用持续普攻触发战刃弹射，优先打周围还有小怪的目标。",
+    "relics": [
+      "item_dark_carnival_relic_moon_glaive"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_moon_glaive_falloff",
+      "item_dark_carnival_affix_relic_moon_glaive_bounces",
+      "item_dark_carnival_affix_arc_warden_magnetic_field_dc_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-kazurai_katana",
+    "hero": "windrunner",
+    "branch": false,
+    "title": "集火叠流血",
+    "play": "集中火力锁定首领，利用连续攻击叠流血。需要走位时开风行，尽量保持射程。",
+    "relics": [
+      "item_dark_carnival_relic_kazurai_katana"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_kazurai_katana_bleed",
+      "item_dark_carnival_affix_windrunner_focusfire_dc_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_windrunner_focusfire_dc_AbilityDuration"
+    ]
+  }
+]

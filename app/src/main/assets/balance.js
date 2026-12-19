@@ -191,7 +191,7 @@ const changes7038 = [
     [tr("强化","Augments"), tr("电炎绝手 · 甜脆豆","Snapfire · Sugarsnaps"), tr("饼干撞击伤害和治疗新增 50% 力量系数。原移速和持续时间强化还增加 25%/50% 力量系数。修复治疗未受技能增强影响的问题。","Cookie impact damage and healing now scale with 50% of strength. The speed and duration upgrade adds 25%/50% strength scaling. Spell amplification now affects healing correctly."), "电炎绝手 · 甜脆豆 Snapfire · Sugarsnaps 老奶奶", "snapfire", "item_dark_carnival_relic_sugarsnaps"],
     [tr("强化","Augments"), tr("电炎绝手 · 自动火炮","Snapfire · Autocannon"), tr("蜥蜴绝吻期间电光石火间隔 1 → 0.75 秒，距离 450 → 565。间隔缩减强化 20%/30% → 25%/40%。","During Mortimer Kisses, Scatterblast fires every 0.75 s instead of 1 s. Range 450 → 565. Interval reduction 20%/30% → 25%/40%."), "电炎绝手 · 自动火炮 Snapfire · Autocannon 老奶奶", "snapfire", "item_dark_carnival_relic_autocannon"],
     [tr("强化","Augments"), tr("电炎绝手 · 龙焰弹","Snapfire · Dragon Shells"), tr("电光石火的额外充能次数强化 1/2 → 2/3。","Bonus Scatterblast charges 1/2 → 2/3."), "电炎绝手 · 龙焰弹 Snapfire · Dragon Shells 老奶奶", "snapfire", "item_dark_carnival_relic_dragon_shells"],
-    [tr("强化","Augments"), tr("剧毒术士 · 叠巢瓮","Venomancer · Nesting Urn"), tr("合并守卫时，生命和攻击继承比例均从 85% 提高到 110%。","Merged wards now inherit 110% of combined health and damage, up from 85%."), "剧毒术士 · 叠巢瓮 Venomancer · Nesting Urn", "venomancer", "item_dark_carnival_relic_nesting_urn"],
+    [tr("强化","Augments"), tr("剧毒术士 · 叠巢瓮","Venomancer · Nesting Urn"), tr("当时合并守卫的生命与攻击继承从 85% 提高到 110%，同日已回调至 85%。","Ward health and damage inheritance went from 85% to 110%. This was reverted to 85% later that day."), "剧毒术士 · 叠巢瓮 Venomancer · Nesting Urn", "venomancer", "item_dark_carnival_relic_nesting_urn"],
     [tr("强化","Augments"), tr("森海飞霞 · 松鼠瞄准镜","Hoodwink · Squirrel Scope"), tr("一箭穿心魔耗减半。每名队长的永久技能增强 1% → 2%，每关最多计入 5 名。强化每名增加 0.5%/1% → 1%/2%，移除独立上限加成。","Sharpshooter costs half as much mana. Permanent spell amp per captain rises from 1% to 2%, capped at 5 captains per stage. Bonus per kill 0.5%/1% → 1%/2%. The separate cap bonus is gone."), "森海飞霞 · 松鼠瞄准镜 Hoodwink · Squirrel Scope", "hoodwink", "item_dark_carnival_relic_squirrel_scope"],
     [tr("强化","Augments"), tr("水晶室女 · 霜寒挂坠","Crystal Maiden · Frosty Locket"), tr("冰霜新星伤害转为友军护盾的比例 50% → 65%。","Crystal Nova converts 65% of damage into a friendly barrier, up from 50%."), "水晶室女 · 霜寒挂坠 Crystal Maiden · Frosty Locket", "crystal_maiden", "item_dark_carnival_relic_frosty_locket"],
     [tr("强化","Augments"), tr("水晶室女 · 迷你冰屋","Crystal Maiden · Miniature Igloo"), tr("冰封禁制的友军治疗比例 50% → 100%。对敌人使用时，路径上的友军也能受益。","Friendly Frostbite healing rises from 50% to 100% of damage. Allies along the path benefit when targeting an enemy."), "水晶室女 · 迷你冰屋 Crystal Maiden · Miniature Igloo", "crystal_maiden", "item_dark_carnival_relic_miniature_igloo"],
@@ -318,7 +318,13 @@ const changes7038 = [
     [tr("强化","Augments"), tr("风行者 · 束缚击","Windranger · Shackleshot"), tr("伤害 80/120/160/200 → 100/150/200/250。","Damage 80/120/160/200 → 100/150/200/250."), "风行者 · 束缚击 Windranger · Shackleshot", "windrunner", "item_dark_carnival_affix_windrunner_shackleshot_dc_damage_amplification"],
     [tr("强化","Augments"), tr("风行者 · 束缚击","Windranger · Shackleshot"), tr("束缚时间 0.8秒/1.2秒/1.6秒/2秒 → 1秒/1.5秒/2秒/2.5秒。","Shackle duration 0.8 s/1.2 s/1.6 s/2 s → 1 s/1.5 s/2 s/2.5 s."), "风行者 · 束缚击 Windranger · Shackleshot", "windrunner", "item_dark_carnival_affix_windrunner_shackleshot_dc_stun_duration"],
 ];
+const urnRollback = [
+    tr("强化","Augments"), tr("剧毒术士 · 叠巢瓮","Venomancer · Nesting Urn"),
+    tr("合并后继承的最大生命值和攻击力从总和的 110% 回调至 85%。吸收范围仍为 200，合并仍会刷新持续时间。3 级和 4 级专属强化仍分别加 2 和 4 个百分点。","Merged wards now inherit 85% of combined max health and attack damage, down from 110%. The radius stays at 200 and merging still refreshes the duration. The level 3 and 4 augments still add 2 and 4 percentage points respectively."),
+    "合并蛇棒 瘟疫守卫 剧毒术士 叠巢瓮 Venomancer Plague Ward Nesting Urn", "venomancer", "item_dark_carnival_relic_nesting_urn"
+];
 function patchDetail(id) {
+    if (id===urnRollback[5]) return detailSection(tr("12 月 18 日回调 · 7041","Dec 18 rollback · 7041"),paragraphs([urnRollback[2]]));
     const update=changes7038.find(row=>row[5]===id);
     if (update) return detailSection(tr("12 月 18 日更新 · 7038","Dec 18 update · 7038"),paragraphs([update[2]]));
     const recent = changes7035.find(row=>row.target===id);
@@ -328,11 +334,13 @@ function patchDetail(id) {
     return row ? detailSection(tr("12 月 15 日更新 · 7033","Dec 15 update · 7033"),paragraphs([row.text])) : "";
 }
 function heroPatch(hero) {
-    const rows=changes7038.filter(row=>row[4]===hero);
+    const rolledBack=hero===urnRollback[4];
+    const rows=changes7038.filter(row=>row[4]===hero && row[5]!==urnRollback[5]);
+    if (rolledBack) rows.unshift(urnRollback);
     if (rows.length) {
         const labels=[...new Set(rows.map(row=>row[1].split(" · ").slice(1).join(" · ")))];
         const headline=labels.slice(0,3).join(tr("、",", "))+(labels.length>3?tr(" 等"," and more"):"");
-        return `<details class="patch-note"><summary><b>${tr("12 月 18 日更新 · 7038","Dec 18 update · 7038")}</b> ${esc(headline)}</summary>${paragraphs(rows.map(row=>row[1].split(" · ").slice(1).join(" · ")+" · "+row[2]))}</details>`;
+        return `<details class="patch-note"><summary><b>${rolledBack?tr("12 月 18 日 · 7038 / 7041","Dec 18 · 7038 / 7041"):tr("12 月 18 日更新 · 7038","Dec 18 update · 7038")}</b> ${esc(headline)}</summary>${paragraphs(rows.map(row=>row[1].split(" · ").slice(1).join(" · ")+" · "+row[2]))}</details>`;
     }
     const recent=changes7035.find(row=>row.hero===hero);
     if (recent) return `<details class="patch-note"><summary><b>${tr("12 月 16 日更新","Dec 16 update")}</b> ${esc(recent.headline)}</summary>${paragraphs([recent.text])}</details>`;

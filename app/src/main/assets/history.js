@@ -2,6 +2,27 @@
 
 // Local calendar days are UTC+8. Each revision opens its own public diff.
 const eventHistory = [
+    {build: 7045, day: 19, sha: "a8e2e7c15dde7469cdb35a8440b36f402cc32590",
+     title: tr("客户端与服务器更新，叠巢瓮仍为 85%","Client and server update · Nesting Urn stays at 85%"), notes: [
+        [tr("说明","Tooltips"),tr("迷乱奇境 · 平衡数据","Midway of Madness · Balance data"),
+         tr("更新了客户端和服务器程序。未见新的活动平衡改动。剧毒的叠巢瓮仍按总最大生命值和总攻击力的 85% 合并，沿用 7041 起的录像。","Client and server binaries were updated. No further event balance changes were found. Venomancer’s Nesting Urn still inherits 85% of combined max health and attack damage. Its replay window still starts at 7041."),"剧毒术士 合并蛇棒 Venomancer Nesting Urn"]]},
+    {build: 7044, day: 19, sha: "a6846078c37ce3f64bb79f5d2e8cae51a21718f1",
+     title: tr("中立生物技能栏和网络数据处理","Neutral ability slots and network handling"), notes: [
+        [tr("说明","Tooltips"),tr("陈 · 中立生物技能栏","Chen · Neutral ability slots"),
+         tr("七种中立生物的升级被动移至第五格，为陈的技能留出第四格。此项属于基础游戏，未见迷乱奇境的技能数值调整。","Seven neutral units now use slot five for their upgrade passive, freeing slot four for Chen’s abilities. This is a base-game change. No event ability values changed."),"野怪 Chen neutrals"],
+        [tr("说明","Tooltips"),tr("网络与文本","Networking and localization"),
+         tr("引擎增加了网络实体数据异常时的检查，并更新了部分语言的活动剧情文本。","The engine added checks for invalid network entity data. Some translations of the event story were updated."),"network"]]},
+    {build: 7043, day: 19, sha: "0d0e604596ce95e4cad41c9721d94a50e3650a99",
+     title: tr("客户端和服务器维护","Client and server maintenance"), notes: [
+        [tr("说明","Tooltips"),tr("程序文件","Game binaries"),
+         tr("客户端与服务器程序均有更新。公开配置未显示迷乱奇境的英雄、纪念品或强化数值变化。","Client and server binaries changed. The public event files show no new hero, souvenir or augment balance changes."),""]]},
+    {build: 7042, day: 19, sha: "714cb4cc357d966f5885d925b7bd32c47386587c",
+     title: tr("服务器维护","Server maintenance"), notes: [
+        [tr("说明","Tooltips"),tr("服务器文件","Server files"),
+         tr("服务器程序更新，未见活动平衡数据变动。具体修复内容未公布。","Server binaries changed. No event balance changes were found. Specific fixes were not disclosed."),""]]},
+    {build: 7041, day: 18, sha: "6b7e8b19cf7bc6bec917a9c9b6a3adef253d7edc",
+     title: tr("剧毒术士 · 叠巢瓮合并比例回调","Venomancer · Nesting Urn rollback"),
+     notes: [urnRollback.slice(0,4)]},
     {build: 7038, day: 18, sha: "15d26bba686c7c9de9f02a3ead5484dd23653fd7",
      title: tr("隐藏关、净化降价与 38 件纪念品","Hidden stage, cheaper cleansers and 38 souvenir changes"),
      notes: changes7038.map(row=>row.slice(0,4))},
@@ -219,7 +240,7 @@ function showHistory(info) {
                 ${report?sourceLink(tr("社区反馈","Community report"),report):""}
             </article>`).join("");
             const full=rows.length===notes.length;
-            const expand=words[0] || (filtered ? patches===1 : build===7038);
+            const expand=words[0] || (filtered ? patches===1 : build===eventHistory[0].build);
             const sameHero=rows.length>1 && rows.every(row=>row[1].split(" · ")[0]===rows[0][1].split(" · ")[0]);
             const heading=full || (rows.length>1 && !sameHero) ? title : rows[0][1];
             return `<details class="event" data-build="${build}" ${expand?"open":""}>

@@ -3,7 +3,7 @@ import json
 import unittest
 
 from import_replays import ASSETS
-from replay_windows import PATCH_7038, RESET_7038, PATCH_7033, PATCH_7035, RESET_7035, RESET_RELICS, REMOVED_FROM_POOL, PatchWindows
+from replay_windows import PATCH_7041, RESET_7041, PATCH_7038, RESET_7038, PATCH_7033, PATCH_7035, RESET_7035, RESET_RELICS, REMOVED_FROM_POOL, PatchWindows
 
 
 def read(name):
@@ -44,7 +44,7 @@ class Windows(unittest.TestCase):
         self.assertIn("物品被禁用", read("atlas")["souvenirs"]["item_dark_carnival_relic_supernova"]["description"])
 
     def test_7038_boundary(self):
-        fresh = self.replays["latest"]
+        fresh = self.replays["patch7038"]
         self.assertEqual(fresh["build"], 7038)
         self.assertEqual(fresh["start"], PATCH_7038)
         self.assertEqual(len(RESET_7038), 41)
@@ -53,21 +53,50 @@ class Windows(unittest.TestCase):
         for relic in RESET_7038:
             index = self.rules.names.index(relic)
             self.assertFalse(self.rules.eligible("ursa", index, PATCH_7038 - 1))
-            self.assertTrue(self.rules.eligible("ursa", index, PATCH_7038))
+            self.assertEqual(self.rules.eligible("ursa", index, PATCH_7038), relic not in RESET_7041)
             self.assertLessEqual(self.replays["relicPurchases"].get(relic, {}).get("openings", 0), fresh["games"])
             for n in self.replays["relicHeroes"].get(relic, {}).values():
                 self.assertLessEqual(n, fresh["games"])
         for index in self.rules.terms38:
             self.assertFalse(self.rules.term_eligible(index, PATCH_7038 - 1))
-            self.assertTrue(self.rules.term_eligible(index, PATCH_7038))
+            self.assertEqual(self.rules.term_eligible(index, PATCH_7038), index not in self.rules.terms41)
         self.assertIn("item_dark_carnival_affix_kez_raptor_dance_damage", self.replays["augmentIds"])
         self.assertNotIn("item_dark_carnival_affix_ursa_fury_swipes_dc_bonus_reset_time", self.replays["augmentIds"])
+
+    def test_7041_urn_only(self):
+        key = "item_dark_carnival_relic_nesting_urn"
+        index = self.rules.names.index(key)
+        cutoff = self.replays["latest"]
+        self.assertEqual((cutoff["build"], cutoff["start"]), (7041, PATCH_7041))
+        self.assertEqual(cutoff["relics"], [key])
+        self.assertEqual(cutoff["terms"], sorted(self.rules.terms41))
+        self.assertEqual(len(cutoff["terms"]), 1)
+        for start, expected in [(PATCH_7041 - 1, False), (PATCH_7041, True)]:
+            self.assertEqual(self.rules.eligible("venomancer", index, start), expected)
+            for term in self.rules.terms41:
+                self.assertEqual(self.rules.term_eligible(term, start), expected)
+            self.assertTrue(all(self.rules.term_eligible(i, start)
+                                for i in self.rules.terms38 - self.rules.terms41))
+        self.assertLessEqual(cutoff["games"], self.replays["patch7038"]["games"])
+        self.assertLessEqual(self.replays["relicPurchases"].get(key, {}).get("openings", 0), cutoff["games"])
+        for amount in self.replays["relicHeroes"].get(key, {}).values():
+            self.assertLessEqual(amount, cutoff["games"])
+        for group in read("profiles/venomancer")["builds"].values():
+            self.assertEqual(group["community"]["replay-nesting_urn"]["sinceBuild"], 7041)
+            self.assertEqual(group["community"]["player-f7d7a58"]["sinceBuild"], 7038)
+            self.assertNotIn("sinceBuild", group["community"]["replay-serpent_locket"])
+        zh = next(x["effect"] for x in self.catalog["souvenirs"] if x["id"] == key)
+        self.assertEqual(zh, read("atlas")["souvenirs"][key]["description"])
+        for label in (zh, read("en")["relics"][key][1], read("relic-playstyles")[key]["play"],
+                      read("en")["plans"]["合并蛇棒"][1]):
+            self.assertIn("85%", label)
+            self.assertNotIn("110%", label)
 
     def test_published_windows(self):
         snapshot = self.replays
         latest = snapshot["patch7033"]
         patch = snapshot["patch7035"]
-        fresh = snapshot["latest"]
+        fresh = snapshot["patch7038"]
         self.assertEqual(patch["relics"], sorted(RESET_7035))
         self.assertEqual(patch["terms"], sorted(self.rules.terms35))
         self.assertLessEqual(snapshot["patch7037"]["games"], patch["games"])
@@ -98,7 +127,7 @@ class Windows(unittest.TestCase):
                     self.assertEqual(stats.get("sinceBuild"), changed, plan["title"])
                     if changed:
                         self.assertFalse({"prior", "interim", "previous"} & stats.keys())
-                        window = {7033: latest, 7035: patch, 7038: fresh}[changed]
+                        window = {7033: latest, 7035: patch, 7038: fresh, 7041: snapshot["latest"]}[changed]
                         self.assertLessEqual(stats["n"], window["games"])
                         if stats["n"]:
                             self.assertGreaterEqual(stats["sample"]["start"], window["start"], plan["title"])
@@ -118,6 +147,15 @@ class Windows(unittest.TestCase):
                     if not latest["games"]:
                         for kind in ("bought", "early", "mid", "late", "final"):
                             self.assertFalse(set(map(int,stats.get(kind,{}))) & self.rules.terms)
+
+    def test_preserved_build_definitions(self):
+        from pathlib import Path
+        pinned = json.loads(Path(__file__).with_name("patch-7041-templates.json").read_bytes())
+        for expected in pinned:
+            plans = read("profiles/" + expected["hero"])["builds"]["all"]["replayPlans"]
+            actual = next(p for p in plans if p["id"] == expected["id"])
+            for key in ("relics", "gear", "terms"):
+                self.assertEqual(actual[key], expected[key], expected["title"])
 
     def test_hero_specific_coverage(self):
         muerta = read("profiles/muerta")["builds"]["5"]["community"]

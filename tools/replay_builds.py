@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from itertools import combinations
 from statistics import median_low
 from replay_dates import BALANCE_START, SECOND_START, LIVE_START
-from replay_windows import PATCH_7033, PATCH_7035, PATCH_7038, PatchWindows, RESET_PLANS
+from replay_windows import PATCH_7033, PATCH_7035, PATCH_7038, PATCH_7041, PatchWindows, RESET_PLANS
 
 
 # For spell-led variants, require both pieces to support casting. Otherwise a
@@ -107,6 +107,7 @@ class ReplayBuilds:
         self.playstyles = playstyles
         self.community = community
         self.templates = ()
+        self.pinned = ()
         self.windows = PatchWindows(catalog)
         self.terms_by_relic = {
             i: [self.term_ids[k] for k in atlas["souvenirs"][r["id"]]["augmentIds"]]
@@ -241,8 +242,11 @@ class ReplayBuilds:
             # A filtered pre-patch run must never rewrite a reset build into a
             # different pairing simply because its primary sockets disappeared.
             for p in self.templates:
-                if p["hero"] == hero and self.windows.plan_build(p) == 7038:
+                if p["hero"] == hero and self.windows.plan_build(p) in (7038, 7041):
                     candidates[p["id"]] = dict(p, historical=True)
+            for p in self.pinned:
+                if p["hero"] == hero:
+                    candidates[p["id"]] = dict(p, sources=[])
             plans = list(candidates.values())
             for scope in ("all",1,2,3,4,5):
                 by_hero[hero].setdefault(scope, {"games":0, "routes":[]})
@@ -253,7 +257,8 @@ class ReplayBuilds:
                 selected = at_tier(live)
                 periods = {None: selected, 7033: [r for r in selected if r.start >= PATCH_7033],
                            7035: [r for r in selected if r.start >= PATCH_7035],
-                           7038: [r for r in selected if r.start >= PATCH_7038]}
+                           7038: [r for r in selected if r.start >= PATCH_7038],
+                           7041: [r for r in selected if r.start >= PATCH_7041]}
                 data["community"] = {}
                 for p in existing + plans:
                     build = self.windows.plan_build(p)

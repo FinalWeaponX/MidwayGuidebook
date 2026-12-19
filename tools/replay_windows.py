@@ -2,8 +2,9 @@
 import json
 from pathlib import Path
 
-from replay_dates import PATCH_7033, PATCH_7035, PATCH_7038
+from replay_dates import PATCH_7033, PATCH_7035, PATCH_7038, PATCH_7041
 
+RESET_7041 = frozenset({"item_dark_carnival_relic_nesting_urn"})
 RULES_7038 = json.loads(Path(__file__).with_name("patch-7038.json").read_bytes())
 RESET_7038 = frozenset(RULES_7038["direct"] + RULES_7038["linked"])
 CORE_7038 = frozenset(RULES_7038["lockedPlans"])
@@ -50,6 +51,10 @@ class PatchWindows:
         self.focus38 = {(t["hero"], t["ability"]) for i,t in enumerate(catalog["items"])
                         if i in self.terms38 and t.get("ability")}
         assert len(self.changed38) == len(RESET_7038) and SKILLS_7038 <= self.ids38
+        self.changed41 = {self.names.index(name) for name in RESET_7041}
+        self.terms41 = {i for i, t in enumerate(catalog["items"]) if t.get("target") in RESET_7041}
+        self.ids41 = {catalog["items"][i]["id"] for i in self.terms41}
+        assert self.terms41 and self.terms41 <= self.terms38
         self.removed = {hero: self.names.index(name) for hero, name in REMOVED_FROM_POOL.items()}
         self.terms = {i for i, t in enumerate(catalog["items"])
                       if t.get("target") in RESET_RELICS or t["id"].startswith(SKILLS)}
@@ -61,15 +66,20 @@ class PatchWindows:
         return (relic is not None and self.removed.get(hero) != relic
                 and (start >= PATCH_7033 or relic not in self.changed)
                 and (start >= PATCH_7035 or relic not in self.changed35)
-                and (start >= PATCH_7038 or relic not in self.changed38))
+                and (start >= PATCH_7038 or relic not in self.changed38)
+                and (start >= PATCH_7041 or relic not in self.changed41))
 
     def term_eligible(self, index, start):
         return ((start >= PATCH_7033 or index not in self.terms)
                 and (start >= PATCH_7035 or index not in self.terms35)
-                and (start >= PATCH_7038 or index not in self.terms38))
+                and (start >= PATCH_7038 or index not in self.terms38)
+                and (start >= PATCH_7041 or index not in self.terms41))
 
     def plan_build(self, p):
         # Include core skill or gear dependencies even when the souvenir itself is unchanged.
+        # The rollback only affects the urn and its own sockets, not all ward builds.
+        if RESET_7041.intersection(p["relics"]) or self.ids41.intersection(p["terms"]):
+            return 7041
         if (RESET_7038.intersection(p["relics"]) or self.ids38.intersection(p["terms"])
                 or p["hero"] + "/" + p["id"] in CORE_7038
                 or {"item_force_field", "item_kaya_and_sange"}.intersection(p.get("gear", []))):
@@ -83,6 +93,9 @@ class PatchWindows:
 
     def reset_plan(self, p):
         return self.plan_build(p) is not None
+
+    def metadata41(self):
+        return dict(relics=sorted(RESET_7041), terms=sorted(self.terms41))
 
     def metadata38(self):
         return dict(relics=sorted(RESET_7038), terms=sorted(self.terms38))
