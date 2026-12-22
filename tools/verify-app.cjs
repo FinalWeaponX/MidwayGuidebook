@@ -14,13 +14,15 @@ const fs=require("fs"), path=require("path"), http=require("http"), assert=requi
  await el('#hero-search').fill('');
  await el('#about').click();
  const dlg=el('dialog'), search=el('#history-search');
- assert.equal(await el('#event-list .event').count(),28);
- assert.equal(await el('.event article').count(),256);
+ assert.equal(await el('#event-list .event').count(),29);
+ assert.equal(await el('.event article').count(),260);
  assert.equal(await el('.event[open]').count(),1);
- assert.match(await dlg.innerText(),/7045/);
+ assert.match(await dlg.innerText(),/7046/);
+ await search.fill('7046');assert.equal(await el('.event article').count(),4);
+ await search.fill('巢居之瓮 7041');assert.match(await el('#event-list').innerText(),/85%/);
  await search.fill('剧毒 7041');assert.match(await el('#event-list').innerText(),/110% 回调至 85%/);
  const urn=await page.evaluate(()=>relicDetail(catalog.souvenirs.find(s=>s.id.endsWith('_nesting_urn'))));
- assert.match(urn,/85%/);assert.match(urn,/7041 更新后/);assert.doesNotMatch(urn,/7038 更新后|总计的110%/);
+ assert.match(urn,/游戏内名称 · 巢居之瓮/);assert.match(urn,/85%/);assert.match(urn,/7041 更新后/);assert.doesNotMatch(urn,/7038 更新后|总计的110%/);
  await search.fill('7038');assert.match(await dlg.innerText(),/隐藏关/);
  await search.fill('7035');assert.match(await dlg.innerText(),/冷却从 4 秒缩短到 2 秒/);
  await search.fill('7038');assert.equal(await el('.event article').count(),151);
@@ -43,7 +45,7 @@ const fs=require("fs"), path=require("path"), http=require("http"), assert=requi
  await search.fill('奶绿 7031');assert.equal(await el('.event article').count(),1);
  await search.fill('7030');assert.match(await dlg.innerText(),/激怒/);
  assert.match(await dlg.innerText(),/尖牙怪/);await search.fill('');
- assert.equal(await el('.event a[href^="https://github.com/SteamTracking/"]').count(),28);
+ assert.equal(await el('.event a[href^="https://github.com/SteamTracking/"]').count(),29);
  const screenshot=async name=>page.screenshot({path:path.join(require('os').tmpdir(),'midway-'+name+'.png')});
  await search.fill('');await screenshot('1130-history');
  for(const [s,pattern] of [['马尔斯',/55\/50\/45/],['龙翼',/250／500/],['船轮',/单条 3 级共 4 秒/],['飞机 僚机',/最多生成 4 架/],['7001',/20 位英雄/],['尖牙怪',/35%/],['12月8日',/窥命石/],['琼英碧灵',/神枪手燧发枪/]]){
@@ -54,7 +56,7 @@ const fs=require("fs"), path=require("path"), http=require("http"), assert=requi
  await search.fill('');await el('#history-kind').selectOption("修复");
  assert.ok(await el('.event article').count()>4);
  await search.fill('不存在的词条');await el('#reset-history').click();
- assert.equal(await el('.event article').count(),256);
+ assert.equal(await el('.event article').count(),260);
  await el('[aria-controls="record-info"]').click();
  for(const n of [r.windowMatches,r.validMatches,r.tierCounts[5],r.refresh.postGames,r.refresh.postHigh]){
    assert.ok((await dlg.innerText()).includes(n.toLocaleString('en-US')));

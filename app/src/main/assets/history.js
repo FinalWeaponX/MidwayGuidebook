@@ -2,6 +2,17 @@
 
 // Local calendar days are UTC+8. Each revision opens its own public diff.
 const eventHistory = [
+    {build: 7046, day: 22, sha: "5a049b392a440684bc0501452aa01e951963357f",
+     title: tr("简中说明补全，玩法数值未见调整","Updated translations and tooltips · No balance changes found"), notes: [
+        [tr("说明","Tooltips"),tr("选人界面 · 近期改动","Hero selection · Recent Changes"),
+         tr("简中客户端已收录两组共 292 条近期改动，包含此前版本的调整。7046 的公开配置未显示新的英雄、纪念品或强化数值变动，录像继续按各自原来的起点累加。","The Simplified Chinese client now lists 292 notes in two groups, including changes from earlier builds. The public files for 7046 show no new hero, souvenir or augment balance changes. Each build keeps its existing replay window."),"中文 翻译 本地化 简体中文 localization"],
+        [tr("说明","Tooltips"),tr("巨魔战将 · 狂战士器具","Troll Warlord · Berserker’s Kit"),
+         tr("中文说明补上了飞斧的即时攻击。每命中一个敌人，对其进行一次 50% 伤害的攻击。远程飞斧必定残废，近战飞斧必定诱捕。飞斧的神杖基础冷却仍为 4.5 秒。","The Chinese tooltip now mentions the instant attack for 50% damage against each enemy hit. Ranged axes always maim and melee axes always ensnare. With Aghanim’s Scepter, the base cooldown remains 4.5 seconds."),"狂战士套件 旋风飞斧 0CD Whirling Axes"],
+        [tr("说明","Tooltips"),tr("裂魂人 · 沉重骰子","Spirit Breaker · Heavy Dice"),
+         tr("巨力重击按造成伤害的 65% 治疗裂魂人。重击结束时，再次重击同一目标的几率为巨力重击触发几率的 75%，并非固定 75%。本次补全了中文治疗说明。","The Chinese tooltip now includes the heal for 65% of Greater Bash damage. Each bash can trigger another against the same target at 75% of Greater Bash’s proc chance, not a flat 75% chance."),"重铅骰子 吸血 白牛 Greater Bash"],
+        [tr("说明","Tooltips"),tr("长盾与炎阳纹章 · 护盾叠加","Pavise and Solar Crest · Stacking barriers"),
+         tr("不同英雄的长盾和炎阳纹章施加的物理护盾可以叠加。不同英雄施加的日耀效果也可叠加。长盾的中文说明现已明确这一点。","Physical barriers from Pavises and Solar Crests owned by different heroes stack. Shine effects from different heroes also stack. The Chinese Pavise tooltip now explains the interaction."),"日耀 Shine 保护"]],
+    },
     {build: 7045, day: 19, sha: "a8e2e7c15dde7469cdb35a8440b36f402cc32590",
      title: tr("客户端与服务器更新，叠巢瓮仍为 85%","Client and server update · Nesting Urn stays at 85%"), notes: [
         [tr("说明","Tooltips"),tr("迷乱奇境 · 平衡数据","Midway of Madness · Balance data"),
@@ -217,8 +228,11 @@ function showHistory(info) {
     const normalize=text=>isEnglish ? text.toLowerCase().replace(/['’]/g,"").replace(/\bgyro\b/g,"gyrocopter").replace(/\s+/g,"") : text.toLowerCase().replace(/\s+/g,"").replaceAll("马尔斯","玛尔斯")
         .replaceAll("飞机","矮人直升机").replaceAll("船轮","船长舵轮").replaceAll("火女","莉娜")
         .replaceAll("神射手燧发枪","神枪手燧发枪").replaceAll("拍拍熊","熊战士").replaceAll("老奶奶","电炎绝手");
+    const clientNames=new Map(catalog.souvenirs.filter(item=>item.clientZh)
+        .map(item=>[normalize(item.clientZh),normalize(item.name)]));
     function paint() {
-        const words=query.value.toLowerCase().trim().split(/\s+/).map(normalize);
+        const words=query.value.toLowerCase().trim().split(/\s+/).map(normalize)
+            .map(word=>clientNames.get(word)||word);
         const filtered=!!(words[0]||kind.value);
         let count=0, patches=0;
         const result=eventHistory.map(patch=>{

@@ -249,7 +249,8 @@ function relicDetail(item) {
         const prefix=a.hero ? heroes.get(a.hero).name+" · " : "";
         return entryChip("augment",a,`${(isEnglish ? `${prefix}Bought in ${n}/${quantity(purchases.openings,"runs")}${n<lowSample?tr(" · 低样本"," · Small sample"):""}` : `${prefix}${n}/${purchases.openings} 局买入${n<lowSample?tr(" · 低样本"," · Small sample"):""}`)}`);
     }).join("");
-    return detailSection(tr("纪念品效果","Souvenir effects"),paragraphs([extra.description || item.effect,extra.cooldown!=null && !item.id.endsWith("_deadeye_flintlocks")?`${(isEnglish ? `Cooldown · ${extra.cooldown} s` : `冷却时间 · ${extra.cooldown} 秒`)}`:""]))+
+    const clientName = !isEnglish && item.clientZh ? "游戏内名称 · "+item.clientZh : "";
+    return detailSection(tr("纪念品效果","Souvenir effects"),paragraphs([clientName,extra.description || item.effect,extra.cooldown!=null && !item.id.endsWith("_deadeye_flintlocks")?`${(isEnglish ? `Cooldown · ${extra.cooldown} s` : `冷却时间 · ${extra.cooldown} 秒`)}`:""]))+
       patchDetail(item.id)+
       (item.id.endsWith("_colosseum") ? detailSection(tr("12 月 12 日更新","Dec 12 update"),paragraphs(heroChanges.mars.slice(1))) : "")+
       (item.id.endsWith("_aggrons_lucky_tibia") ? detailSection(tr("12 月 12 日更新","Dec 12 update"),paragraphs([refreshChange])) : "")+

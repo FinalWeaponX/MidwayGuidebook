@@ -68,8 +68,9 @@ const server=http.createServer((req,res)=>{
  await capture("en-history");
  const notesText=await el("dialog").textContent();
  assert.deepEqual(notesText.match(/.{0,38}(?:[\u3400-\u9fff]|undefined).{0,45}/g),null);
- assert.equal(await el(".event article").count(),256);
- assert.match(await el("#event-list").innerText(),/7045/);
+ assert.equal(await el(".event article").count(),260);
+ assert.match(await el("#event-list").innerText(),/7046/);
+ await el("#history-search").fill("7046");assert.equal(await el(".event article").count(),4);
  await el("#history-search").fill("Nesting Urn 7041");
  assert.match(await el("#event-list").innerText(),/85% of combined max health/);
  const urn=await page.evaluate(()=>relicDetail(catalog.souvenirs.find(s=>s.id.endsWith("_nesting_urn"))));

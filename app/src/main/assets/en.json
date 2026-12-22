@@ -1089,7 +1089,7 @@
   ],
   "item_pavise": [
    "Pavise",
-   "Active: Protect. When cast on an ally, grants them a physical damage barrier that absorbs 250 damage. Duration: 7s. Multiple instances of the barrier can stack between Pavises and Solar Crests owned by different heroes.",
+   "Protect gives an ally a barrier that absorbs 250 physical damage for 7 seconds. Barriers from Pavises and Solar Crests owned by different heroes can stack.",
    [
     "+3 Armor",
     "+175 Mana",
@@ -1143,7 +1143,7 @@
   ],
   "item_pipe": [
    "Pipe of Insight",
-   "Active: Barrier. Gives a magic damage barrier that absorbs 425 damage to all nearby allies. Lasts 8 seconds. Radius: 1200 Passive: Insight Aura. Gives allied units 8% magic resistance. Radius: 1200",
+   "Barrier shields allies within 1,200 range against 425 magic damage for 8 seconds. Insight Aura gives allies within the same radius 8% magic resistance.",
    [
     "+14 Health regeneration",
     "+20% Magic resistance"
@@ -1423,7 +1423,7 @@
   ],
   "item_solar_crest": [
    "Solar Crest",
-   "Active: Shine. When cast on an ally, grants them 5 armor, 60 attack speed, 15% movement speed and a 350 physical damage barrier. Bonus armor, movement and attack speed have 50% effectiveness when cast on self. Duration: 7 Multiple instances of Shine can stack between Solar Crests owned by different heroes, and the barrier can also stack with barriers from Pavises.",
+   "Shine grants an ally 5 armor, 60 attack speed, 15% movement speed and a barrier that absorbs 350 physical damage for 7 seconds. Casting it on yourself halves the armor and both speed bonuses. Shine effects from different heroes stack, and the barrier stacks with Pavise barriers.",
    [
     "+7 Armor",
     "+25 Movement speed",
@@ -2076,7 +2076,7 @@
   ],
   "item_dark_carnival_relic_froglings": [
    "Frogling Bell",
-   "Casting a spell or applying a buff to an ally summons a Frogling for 10s that plays a song every 2s. Each new Frogling plays the next song in turn: Bullbelly Blitz: deals 30 magical damage to nearby enemies and gives allied heroes 25% of attack damage as bonus magical damage and 8% spell amplification. Hotfeet Hustle: gives allies 12% movement speed and 75% slow resistance. Island Elixir: heals allied heroes for 40."
+   "Casting a spell on an ally or giving them a buff summons a Frogling for 10s that plays a song every 2s. Each new Frogling plays the next song in turn: Bullbelly Blitz: deals 30 magical damage to nearby enemies and gives allied heroes 25% of attack damage as bonus magical damage and 8% spell amplification. Hotfeet Hustle: gives allies 12% movement speed and 75% slow resistance. Island Elixir: heals allied heroes for 40."
   ],
   "item_dark_carnival_relic_frostbite_skull": [
    "Frostburn Skull",
@@ -2548,7 +2548,7 @@
   ],
   "item_dark_carnival_relic_gleaming_hammer": [
    "Gleaming Hammer",
-   "Solar Guardian can be learned at level 1. Celestial Hammer stays on the ground for 10 seconds, or until Dawnbreaker recalls it with Converge. While grounded, it radiates a Solar Guardian aura with 50% of Solar Guardian's radius, pulsing for 40% of Solar Guardian's damage and healing. Starbreaker can be casted while the hammer is on the ground."
+   "Solar Guardian can be learned at level 1. Celestial Hammer stays on the ground for 10 seconds, or until Dawnbreaker recalls it with Converge. While grounded, it radiates a Solar Guardian aura with 50% of Solar Guardian's radius, pulsing for 40% of Solar Guardian's damage and healing. Starbreaker can be cast while the hammer is on the ground."
   ],
   "item_dark_carnival_relic_monkeys_paw": [
    "Monkey's Paw",

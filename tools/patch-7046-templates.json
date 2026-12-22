@@ -1,0 +1,97 @@
+[
+  {
+    "id": "replay-swan_song_score",
+    "hero": "largo",
+    "branch": false,
+    "title": "绝唱连爆",
+    "play": "先用灵呱一闪处理聚集的小怪，让击杀后的溢出伤害波及附近目标。",
+    "relics": [
+      "item_dark_carnival_relic_swan_song_score"
+    ],
+    "gear": [
+      "item_ristuls_devotion",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_swan_song_score_explosion_pct",
+      "item_dark_carnival_affix_largo_croak_of_genius_mana_cost_reduction",
+      "item_dark_carnival_affix_largo_croak_of_genius_damage_portion_pct"
+    ]
+  },
+  {
+    "id": "replay-spiteblood_gland",
+    "hero": "venomancer",
+    "branch": false,
+    "title": "恶性瘟疫减伤",
+    "play": "把恶性瘟疫挂在持续威胁自己的敌人身上，再留在它的攻击范围内输出。",
+    "relics": [
+      "item_dark_carnival_relic_spiteblood_gland"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_spiteblood_gland_plague_damage_pct",
+      "item_dark_carnival_affix_relic_spiteblood_gland_health_loss_pct",
+      "item_dark_carnival_affix_venomancer_noxious_plague_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-gatling_core",
+    "hero": "muerta",
+    "branch": false,
+    "title": "站桩双枪越界",
+    "play": "提前选好能持续射击的位置，普攻叠攻速，首领停下来时开越界。走位后需要重新叠层。",
+    "relics": [
+      "item_dark_carnival_relic_gatling_core"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_gatling_core_attack_speed",
+      "item_dark_carnival_affix_relic_gatling_core_stacks",
+      "item_dark_carnival_affix_muerta_gunslinger_double_shot_chance"
+    ]
+  },
+  {
+    "id": "replay-meteoric_lodestone",
+    "hero": "invoker",
+    "branch": false,
+    "title": "多重陨石",
+    "play": "预判敌群行进路径，集中投下额外陨石覆盖同一片战场。",
+    "relics": [
+      "item_dark_carnival_relic_meteoric_lodestone"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_meteoric_lodestone_bonus_meteors",
+      "item_dark_carnival_affix_invoker_chaos_meteor_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_invoker_chaos_meteor_burn_dps_travel_distance"
+    ]
+  },
+  {
+    "id": "replay-nothl_sigil",
+    "hero": "dazzle",
+    "branch": false,
+    "title": "灵魂攻速回血",
+    "play": "用灵魂持续攻击，把输出转回身体的治疗，注意身体所在位置。",
+    "relics": [
+      "item_dark_carnival_relic_nothl_sigil"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_nothl_sigil_attack_speed_lifesteal",
+      "item_dark_carnival_affix_dazzle_nothl_projection_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_dazzle_nothl_projection_max_duration"
+    ]
+  }
+]

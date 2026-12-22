@@ -69,13 +69,20 @@ def import_catalog(source, release):
 
     souvenirs = {item["id"]: item for item in data["souvenirs"]}
     def relic_search(s):
-        return s.get("name_en", "") + (" 神射手燧发枪" if s["id"].endswith("_deadeye_flintlocks") else "")
+        parts = [s.get("name_en"), s.get("client_zh")]
+        if s["id"].endswith("_deadeye_flintlocks"):
+            parts.append("神射手燧发枪")
+        return " ".join(filter(None, parts))
 
     opening_items = [dict(id=s["id"], name=s["name_zh"], search=relic_search(s),
                           group="纪念品", hero=s.get("only_hero"), icon=s.get("icon_url"),
                           effect=s.get("summary") or s.get("description", ""))
                      for s in souvenirs.values()]
     items = []
+    for entry in opening_items:
+        official = souvenirs[entry["id"]].get("client_zh")
+        if official:
+            entry["clientZh"] = official
     for aug in data["augments"]:
         items.append(dict(id=aug["id"], name=aug["name"], group=aug["category_zh"],
                           kind="augment", hero=aug.get("hero_id"), ability=aug.get("ability_name", ""), effect=aug["description"],

@@ -134,8 +134,11 @@ def build(index, paths, ids, starts, undated):
     builds.replay_builds.templates = list(templates())
     # Keep the published pair and primary socket when discovery changes its
     # favorite. Recompute every count, item timing and example from the rows.
-    builds.replay_builds.pinned = json.loads(
-        Path(__file__).with_name("patch-7041-templates.json").read_bytes())
+    # A newly popular item or third augment must not redefine an existing cohort.
+    builds.replay_builds.pinned = [
+        plan for build_id in (7041, 7046) for plan in
+        json.loads(Path(__file__).with_name(f"patch-{build_id}-templates.json").read_bytes())
+    ]
     # Retain the named guide and core gear when no new run has formed yet.
     # This file contains no performance data or match IDs.
     for p in [plan for number in (7033, 7038) for plan in

@@ -11,7 +11,7 @@ import vpk
 import requests
 
 
-BUILD = 7045
+BUILD = 7046
 POOL_SOURCE = ("https://raw.githubusercontent.com/SteamTracking/GameTracking-Dota2/"
                "0e2fd9c450a5dffe32bbe23662e30345263387fd/game/dota/pak01_dir/scripts/"
                "dark_carnival_game_mode_item_pool.vdata")
@@ -169,6 +169,8 @@ def apply_game_rules(data):
             description = description.replace("冷却时间：%post_swiftslash_invulnerability_duration%", "冷却时间：%AbilityCooldown%")
         elif key.endswith("_dimensional_blade"):
             description = description.replace("下次攻击", "下%cleave_attacks%次攻击")
+        elif key.endswith("_nothl_sigil"):
+            description = "虚无投影可在 1 级学习，最高等级 +1。戴泽的灵魂获得 %soul_attack_speed% 攻击速度，攻击时按造成伤害的 %soul_lifesteal_pct%%% 治疗本体。"
         elif key.endswith("_deadeye_flintlocks"):
             item["name_zh"] = "神枪手燧发枪"
             # Include the cooldown even when a screen only renders the effect.
@@ -200,6 +202,10 @@ def apply_game_rules(data):
         item["description"] = clean(description.replace("%%", "%")).replace("为就正常", "为正常").replace("移动动", "移动")
         item["summary"] = " ".join(item["description"].split())
         item["cooldown"] = values.get("abilitycooldown") or None
+        # Compare against the final guide name after any tooltip corrections.
+        client_name = clean(tooltip(key))
+        if client_name and client_name != item["name_zh"]:
+            item["client_zh"] = client_name
         item["augment_ids"] = []
 
     augments = {}

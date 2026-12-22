@@ -213,6 +213,16 @@ def import_atlas(source, release, cache):
             effects.append(f"迷乱奇境中冷却 10 秒。弹道沿途对 150 范围内的敌人造成 {damage} 点伤害，伤害和范围可受装备主动技能强化。")
         if key == "item_princes_knife":
             effects.append("法师克星持续期间还会降低目标 40% 技能增强。")
+        if key == "item_pavise":
+            effects = ["主动 · 保护。为友军提供可吸收 250 点物理伤害的护盾，持续 7 秒。",
+                       "不同英雄的长盾和炎阳纹章施加的护盾可以叠加。"]
+        if key == "item_solar_crest":
+            effects = ["主动 · 日耀。为友军提供 5 点护甲、60 攻击速度、15% 移动速度和 350 点物理伤害护盾，持续 7 秒。",
+                       "对自己施放时，护甲、移动速度和攻击速度加成减半。",
+                       "不同英雄施加的日耀可以叠加，护盾也能与长盾的护盾叠加。"]
+        if key == "item_pipe":
+            effects = ["主动 · 魔法护盾。为 1200 范围内的友军提供可吸收 425 点魔法伤害的护盾，持续 8 秒。",
+                       "被动 · 洞察光环。为 1200 范围内的友军提供 8% 魔法抗性。"]
         if key == "item_force_field":
             effects.append("7038 已修复护盾异常。")
         if key == "item_kaya_and_sange":
