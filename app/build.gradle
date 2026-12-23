@@ -8,8 +8,8 @@ android {
         applicationId 'cn.midway.pocket'
         minSdk 21
         targetSdk 35
-        versionCode 24
-        versionName '1.17.2'
+        versionCode 25
+        versionName '1.17.3'
     }
     sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/compat'))
 }

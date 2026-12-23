@@ -11,7 +11,7 @@ import vpk
 import requests
 
 
-BUILD = 7046
+BUILD = 7049
 POOL_SOURCE = ("https://raw.githubusercontent.com/SteamTracking/GameTracking-Dota2/"
                "0e2fd9c450a5dffe32bbe23662e30345263387fd/game/dota/pak01_dir/scripts/"
                "dark_carnival_game_mode_item_pool.vdata")

@@ -68,8 +68,15 @@ const server=http.createServer((req,res)=>{
  await capture("en-history");
  const notesText=await el("dialog").textContent();
  assert.deepEqual(notesText.match(/.{0,38}(?:[\u3400-\u9fff]|undefined).{0,45}/g),null);
- assert.equal(await el(".event article").count(),260);
- assert.match(await el("#event-list").innerText(),/7046/);
+ assert.equal(await el(".event article").count(),263);
+ assert.match(await el(".event[open]").innerText(),/7049/);
+ await el("#history-kind").selectOption("Maintenance");assert.equal(await el(".event article").count(),7);
+ assert.match(await el(".event[open]").first().innerText(),/7049/);
+ await el("#history-kind").selectOption("");
+ for(const [build,pattern] of [["7049",/31 heroes/],["7048",/particle cleanup/],["7047",/server binaries/]]){
+   await el("#history-search").fill(build);assert.equal(await el(".event article").count(),1);
+   assert.match(await el("#event-list").innerText(),pattern);
+ }
  await el("#history-search").fill("7046");assert.equal(await el(".event article").count(),4);
  await el("#history-search").fill("Nesting Urn 7041");
  assert.match(await el("#event-list").innerText(),/85% of combined max health/);

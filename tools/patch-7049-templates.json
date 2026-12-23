@@ -1,0 +1,59 @@
+[
+  {
+    "id": "replay-bronze_legion_emblem",
+    "hero": "legion_commander",
+    "branch": false,
+    "title": "军团箭雨",
+    "play": "把压倒性优势放在敌人会停留的区域，让持续触发的攻击覆盖更多敌人。",
+    "relics": [
+      "item_dark_carnival_relic_bronze_legion_emblem"
+    ],
+    "gear": [
+      "item_berserkers_sabatons",
+      "item_greater_crit"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_bronze_legion_emblem_strikes",
+      "item_dark_carnival_affix_legion_commander_overwhelming_odds_dc_bonus_attack_speed",
+      "item_dark_carnival_affix_legion_commander_overwhelming_odds_dc_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-sanctified_shroud",
+    "hero": "keeper_of_the_light",
+    "branch": false,
+    "title": "致盲群盾",
+    "play": "把致盲之光落在受压队友身边，利用其落空几率转化出的全伤害护盾。",
+    "relics": [
+      "item_dark_carnival_relic_sanctified_shroud"
+    ],
+    "gear": [
+      "item_boots_of_bearing",
+      "item_octarine_core"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_sanctified_shroud_evasion_pct",
+      "item_dark_carnival_affix_keeper_of_the_light_blinding_light_duration",
+      "item_dark_carnival_affix_keeper_of_the_light_blinding_light_AbilityCooldown_AbilityManaCost"
+    ]
+  },
+  {
+    "id": "replay-gravediggers_cloak",
+    "hero": "dazzle",
+    "branch": false,
+    "title": "薄葬击杀回血",
+    "play": "把薄葬给即将收掉小怪的队友，用连续击杀恢复生命。",
+    "relics": [
+      "item_dark_carnival_relic_gravediggers_cloak"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_gravediggers_cloak_heal",
+      "item_dark_carnival_affix_dazzle_shallow_grave_duration",
+      "item_dark_carnival_affix_dazzle_shallow_grave_AbilityCooldown_AbilityManaCost"
+    ]
+  }
+]

@@ -2,6 +2,18 @@
 
 // Local calendar days are UTC+8. Each revision opens its own public diff.
 const eventHistory = [
+    {build: 7049, day: 23, sha: "1151a0e9a7b96a5939ef259e7c0b99f480939556",
+     title: tr("物品文件更新，活动装备池不变","Item data updated · Same event item pools"), notes: [
+        [tr("维护","Maintenance"),tr("迷乱奇境 · 装备与纪念品","Midway of Madness · Items and souvenirs"),
+         tr("游戏更新了物品文件和服务器程序。31 位英雄的常规装备、古董和特价装备池均未变化。纪念品与强化数值也未见调整，所有构筑沿用原来的录像统计起点。","The item data file and server binaries changed. All 31 heroes keep the same regular items, antiques and special offers. We found no changes to souvenir or augment values. Each build keeps its existing replay window."),"商店 限时特价 英雄 装备池 items_game shop"]]},
+    {build: 7048, day: 23, sha: "42a295bc4f2764ecb82c8a80c5e9207167c0559a",
+     title: tr("粒子系统更新","Particle system update"), notes: [
+        [tr("维护","Maintenance"),tr("特效 · 粒子模拟","Effects · Particle simulation"),
+         tr("客户端更新了与粒子清理和 GPU 模拟有关的诊断信息。公开记录未说明是否修复了特定技能的特效问题。","The client updated diagnostic messages for particle cleanup and GPU simulation. The public changes do not identify a fix for any specific ability effect."),"特效 粒子 particles"]]},
+    {build: 7047, day: 23, sha: "cc10a90fad3acf670f994feda0ab1b704a9a9ce4",
+     title: tr("服务器程序更新","Server update"), notes: [
+        [tr("维护","Maintenance"),tr("迷乱奇境 · 服务器","Midway of Madness · Server files"),
+         tr("本次更新替换了服务器程序。公开文件中未见迷乱奇境的平衡调整，也没有可确认的具体修复清单。","The server binaries were updated. The public files show no event balance changes and do not specify which bugs, if any, were fixed."),"服务端 server"]]},
     {build: 7046, day: 22, sha: "5a049b392a440684bc0501452aa01e951963357f",
      title: tr("简中说明补全，玩法数值未见调整","Updated translations and tooltips · No balance changes found"), notes: [
         [tr("说明","Tooltips"),tr("选人界面 · 近期改动","Hero selection · Recent Changes"),
@@ -15,21 +27,21 @@ const eventHistory = [
     },
     {build: 7045, day: 19, sha: "a8e2e7c15dde7469cdb35a8440b36f402cc32590",
      title: tr("客户端与服务器更新，叠巢瓮仍为 85%","Client and server update · Nesting Urn stays at 85%"), notes: [
-        [tr("说明","Tooltips"),tr("迷乱奇境 · 平衡数据","Midway of Madness · Balance data"),
+        [tr("维护","Maintenance"),tr("迷乱奇境 · 平衡数据","Midway of Madness · Balance data"),
          tr("更新了客户端和服务器程序。未见新的活动平衡改动。剧毒的叠巢瓮仍按总最大生命值和总攻击力的 85% 合并，沿用 7041 起的录像。","Client and server binaries were updated. No further event balance changes were found. Venomancer’s Nesting Urn still inherits 85% of combined max health and attack damage. Its replay window still starts at 7041."),"剧毒术士 合并蛇棒 Venomancer Nesting Urn"]]},
     {build: 7044, day: 19, sha: "a6846078c37ce3f64bb79f5d2e8cae51a21718f1",
      title: tr("中立生物技能栏和网络数据处理","Neutral ability slots and network handling"), notes: [
         [tr("说明","Tooltips"),tr("陈 · 中立生物技能栏","Chen · Neutral ability slots"),
          tr("七种中立生物的升级被动移至第五格，为陈的技能留出第四格。此项属于基础游戏，未见迷乱奇境的技能数值调整。","Seven neutral units now use slot five for their upgrade passive, freeing slot four for Chen’s abilities. This is a base-game change. No event ability values changed."),"野怪 Chen neutrals"],
-        [tr("说明","Tooltips"),tr("网络与文本","Networking and localization"),
+        [tr("维护","Maintenance"),tr("网络与文本","Networking and localization"),
          tr("引擎增加了网络实体数据异常时的检查，并更新了部分语言的活动剧情文本。","The engine added checks for invalid network entity data. Some translations of the event story were updated."),"network"]]},
     {build: 7043, day: 19, sha: "0d0e604596ce95e4cad41c9721d94a50e3650a99",
      title: tr("客户端和服务器维护","Client and server maintenance"), notes: [
-        [tr("说明","Tooltips"),tr("程序文件","Game binaries"),
+        [tr("维护","Maintenance"),tr("程序文件","Game binaries"),
          tr("客户端与服务器程序均有更新。公开配置未显示迷乱奇境的英雄、纪念品或强化数值变化。","Client and server binaries changed. The public event files show no new hero, souvenir or augment balance changes."),""]]},
     {build: 7042, day: 19, sha: "714cb4cc357d966f5885d925b7bd32c47386587c",
      title: tr("服务器维护","Server maintenance"), notes: [
-        [tr("说明","Tooltips"),tr("服务器文件","Server files"),
+        [tr("维护","Maintenance"),tr("服务器文件","Server files"),
          tr("服务器程序更新，未见活动平衡数据变动。具体修复内容未公布。","Server binaries changed. No event balance changes were found. Specific fixes were not disclosed."),""]]},
     {build: 7041, day: 18, sha: "6b7e8b19cf7bc6bec917a9c9b6a3adef253d7edc",
      title: tr("剧毒术士 · 叠巢瓮合并比例回调","Venomancer · Nesting Urn rollback"),
@@ -206,7 +218,7 @@ function showHistory(info) {
           <input type="search" id="history-search" aria-label="${(isEnglish ? `Search patch notes` : `搜索活动改动`)}" placeholder="${(isEnglish ? `Hero, souvenir or build` : `搜英雄、纪念品、版本号`)}" maxlength="60">
           <select id="history-kind" aria-label="${(isEnglish ? `Filter by type` : `筛选类型`)}">
             <option value="">${(isEnglish ? `All` : `全部`)}</option><option>${(isEnglish ? `Heroes` : `英雄`)}</option><option value="强化">${(isEnglish ? `Souvenirs & augments` : `纪念品与强化`)}</option>
-            <option>${(isEnglish ? `Items` : `装备`)}</option><option>${(isEnglish ? `Encounters` : `关卡`)}</option><option>${(isEnglish ? `Fixes` : `修复`)}</option><option>${(isEnglish ? `Tooltips` : `说明`)}</option>
+            <option>${(isEnglish ? `Items` : `装备`)}</option><option>${(isEnglish ? `Encounters` : `关卡`)}</option><option>${(isEnglish ? `Fixes` : `修复`)}</option><option>${(isEnglish ? `Tooltips` : `说明`)}</option><option>${tr("维护","Maintenance")}</option>
           </select>
         </div>
         <p id="history-count" role="status"></p>

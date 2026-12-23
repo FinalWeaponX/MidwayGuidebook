@@ -16,20 +16,24 @@ An offline Android companion for **Dota 2 · Midway of Madness**. Pick a hero to
 
 Install this full APK manually once if you use v1.14.0 or earlier. Starting with v1.15.0, the guide checks Gitee and GitHub on launch and every 15 minutes while open. Returning within two minutes avoids a duplicate check. Snoozing a release for 24 hours still allows a prompt for a later version. Starting with v1.16.0, Update now downloads the full APK in the app. Both languages prefer Gitee, with GitHub as a fallback for the same version. The guide checks the SHA-256 digest, package name, version and signing certificate before Android asks you to confirm installation. Android may first prompt you to allow installs from this app.
 
-Under **Updates → App updates**, check manually, disable foreground checks or turn on background notifications. Android schedules optional background checks roughly every six hours when online. Battery restrictions may delay them. Disable both switches to stop automatic checks. Checks read public release metadata without sending your picks or saves. See the [bilingual release notes](docs/release-1.17.2.md).
+Under **Updates → App updates**, check manually, disable foreground checks or turn on background notifications. Android schedules optional background checks roughly every six hours when online. Battery restrictions may delay them. Disable both switches to stop automatic checks. Checks read public release metadata without sending your picks or saves. See the [bilingual release notes](docs/release-1.17.3.md).
 
 ## Use it during a run
 
-1. Install an APK from [Releases](https://github.com/FinalWeaponX/MidwayGuidebook/releases) or build version **1.17.2** from this source. Requires Android 5.0 or later and a working system WebView. The signed APK includes v1, v2 and v3 signatures.
+1. Install an APK from [Releases](https://github.com/FinalWeaponX/MidwayGuidebook/releases) or build version **1.17.3** from this source. Requires Android 5.0 or later and a working system WebView. The signed APK includes v1, v2 and v3 signatures.
 2. Find your hero by English or Chinese name. Each hero remembers its difficulty. The default groups difficulties 5 and higher.
 3. Jump to a player build. For example, Lina’s **Long-range Dragon Wings** starts with the augment that raises both cast range and Light Strike Array potency. Tap an icon to check its effect, ranks, components or cost.
 4. Open **First picks and augment comparison** to compare opening clear rates and sample sizes. Pick the souvenir you actually got, then compare the augments offered during that part of the run.
 
-**Item pools** on each hero page separate regular items, antiques and shared special offers. Tap an item to see the eligible heroes, then tap a portrait to open that hero’s pool. Hero-specific special offer upgrades appear separately. The lists come directly from the Dota 2 build 7046 game files. Neither purchases nor recipe components determine who can roll an item.
+**Item pools** on each hero page separate regular items, antiques and shared special offers. Tap an item to see the eligible heroes, then tap a portrait to open that hero’s pool. Hero-specific special offer upgrades appear separately. The lists come directly from the Dota 2 build 7049 game files. Neither purchases nor recipe components determine who can roll an item.
 
-**Atlas** covers 219 items, 186 souvenirs, 846 augments and 8 upgrade paths. **Updates** includes 260 entries across 29 game builds from December 3–22, 2026. The APK works offline. External source links open in your browser. Language and picks stay on the device.
+**Atlas** covers 219 items, 186 souvenirs, 846 augments and 8 upgrade paths. **Updates** includes 263 entries across 32 game builds from December 3–23, 2026. The APK works offline. External source links open in your browser. Language and picks stay on the device.
 
 ## Reading the numbers
+
+**December 23 · [7047](https://github.com/SteamTracking/GameTracking-Dota2/commit/cc10a90fad3acf670f994feda0ab1b704a9a9ce4) · [7048](https://github.com/SteamTracking/GameTracking-Dota2/commit/42a295bc4f2764ecb82c8a80c5e9207167c0559a) · [7049](https://github.com/SteamTracking/GameTracking-Dota2/commit/1151a0e9a7b96a5939ef259e7c0b99f480939556)**
+
+The updates affected server files, the particle system and item data. We compared all 31 hero item pools, 186 souvenirs and 846 augments with build 7046 and found no balance changes. The new Maintenance filter groups these entries. Of 4,325 new unique runs, 4,309 qualified, including 3,281 at difficulty 5+. All 185 builds keep their original windows and matching criteria.
 
 **December 22 · [7046](https://github.com/SteamTracking/GameTracking-Dota2/commit/5a049b392a440684bc0501452aa01e951963357f)**
 
@@ -37,29 +41,29 @@ The client update fills in missing translations. No new event balance changes we
 
 **December 18–19 · [7041](https://github.com/SteamTracking/GameTracking-Dota2/commit/6b7e8b19cf7bc6bec917a9c9b6a3adef253d7edc) – [7045](https://github.com/SteamTracking/GameTracking-Dota2/commit/a8e2e7c15dde7469cdb35a8440b36f402cc32590)**
 
-Nesting Urn once again inherits 85% of combined max health and attack damage. Only the urn, its augment and Merged Plague Wards were reset at 10:40:05 on Dec 18 (UTC+8). Of 13,364 eligible runs since then, 9,841 were at difficulty 5+. The other 184 builds keep their cutoffs and matching criteria. The [729-shard snapshot](tools/replay-snapshot.json) contains 358,555 unique matches. The latest eligible run started at 18:24:15 on Dec 22.
+Nesting Urn once again inherits 85% of combined max health and attack damage. Only the urn, its augment and Merged Plague Wards were reset at 10:40:05 on Dec 18 (UTC+8). Of 17,673 eligible runs since then, 13,122 were at difficulty 5+. The other 184 builds keep their cutoffs and matching criteria. The [794-shard snapshot](tools/replay-snapshot.json) contains 362,880 unique matches. The latest eligible run started at 17:22:30 on Dec 23.
 
 **December 18 · [7038](https://github.com/SteamTracking/GameTracking-Dota2/commit/15d26bba686c7c9de9f02a3ead5484dd23653fd7)**
 
-This patch changed 38 souvenirs directly and affected 3 more through related abilities. We reset 70 builds at 07:02:52 (UTC+8). Except for Nesting Urn, these windows remain in use. There are 13,644 eligible games since 7038, including 10,024 on difficulty 5+. See the [reset rules](tools/patch-7038.json).
+This patch changed 38 souvenirs directly and affected 3 more through related abilities. We reset 70 builds at 07:02:52 (UTC+8). Except for Nesting Urn, these windows remain in use. There are 17,953 eligible games since 7038, including 13,305 on difficulty 5+. See the [reset rules](tools/patch-7038.json).
 
 **December 16–17 · [7035](https://github.com/SteamTracking/GameTracking-Dota2/commit/397eee03046d14317770b141a0281f5f0800d9a1) and [7037](https://github.com/SteamTracking/GameTracking-Dota2/commit/ba87ffd5ee59a7e744ad700e259c3902a7032c6b).** Deadeye Flintlocks now has a 2-second cooldown, down from 4. It still triggers on Gunslinger procs and deals 50% of Dead Shot’s damage. Phoenix Ash can trigger while items are muted. Respawn now works while silenced. Build 7037 changed Ringmaster’s armor model. The public files show no further balance changes.
 
-Flintlocks still counts runs from December 16 at 08:57:15 (UTC+8). Of the 17,730 qualifying games since 7035, 12,835 were on difficulty 5+. Phoenix Ash reset again at 7038.
+Flintlocks still counts runs from December 16 at 08:57:15 (UTC+8). Of the 22,039 qualifying games since 7035, 16,116 were on difficulty 5+. Phoenix Ash reset again at 7038.
 
 **December 15 · [7033](https://github.com/SteamTracking/GameTracking-Dota2/commit/0e2fd9c450a5dffe32bbe23662e30345263387fd) and [7034](https://github.com/SteamTracking/GameTracking-Dota2/commit/515b8c96e5fa643afa442ce969f49e7e892f7a8e)**. Both versions of Troll Warlord’s Whirling Axes have a 9-second cooldown. Scepter now halves it instead of subtracting 5 seconds, so Scepter alone gives 4.5 seconds instead of 4. [Players report](https://www.reddit.com/r/DotA2/comments/1yl4ar6/i_think_troll_warlord_0_cooldown_axes_got_nerfed/) that the old zero-cooldown loop no longer works. The Dragon Wings augment now adds 60% to Light Strike Array radius and damage at level 3 and 70% at level 4. Aviator’s Radio reaches 90%/100% power. Kez’s extra strikes now come from Resonant Uchigatana.
 
-We reset 15 affected souvenirs and 17 related builds at 07:53:57 (UTC+8). Opening picks, follow-up augments, complete builds, item order, clear rates and examples use their own windows. Unchanged entries keep accumulating runs. The latest shard was uploaded at 20:46:24. The latest game started at 18:24:15. Since 7033 we have 62,208 qualifying games, including 41,400 on difficulty 5+. Guides without a new sample show suggested core items and augments without a historical win rate.
+We reset 15 affected souvenirs and 17 related builds at 07:53:57 (UTC+8). Opening picks, follow-up augments, complete builds, item order, clear rates and examples use their own windows. Unchanged entries keep accumulating runs. The latest shard was uploaded at 18:06:03. The latest game started at 17:22:30. Since 7033 we have 66,517 qualifying games, including 44,681 on difficulty 5+. Guides without a new sample show suggested core items and augments without a historical win rate.
 
 **Build 7031 · Muerta.** The December 14 update doubles Deadeye Flintlocks’ Dead Shot damage from 25% to 50%. Build 7035 later reduced the cooldown from 4 seconds to 2. Reports about fixes to Invoker’s stats and Dagon resale gold are labeled as community reports. Muerta’s builds, first picks, augments and four exclusive souvenirs still use the 7031 cutoff unless a later change applies.
 
-The December 22 snapshot includes 120,852 runs since build 7031, including 77,218 at difficulty 5+. Muerta appears in 17,313 runs, including 11,425 at difficulty 5+.
+The December 23 snapshot includes 125,161 runs since build 7031, including 80,499 at difficulty 5+. Muerta appears in 17,893 runs, including 11,876 at difficulty 5+.
 
-Muerta uses matches starting from December 14 at 15:02:06 (UTC+8). We screened round and final records for 212,782 runs since 7030 and checked [74 original demos](tools/replay-audit-7031.json). Five runs reached 100,000 gold or net worth. We set aside 816 runs with repeated switches of Invoker’s orb-boosting equipment pending verification. Summaries omit health and mana caps and can miss events within a round. See [the screening rules](tools/replay_screen.py). Run `python tools/import_replays.py <cache>` to repeat the import and `python tools/test_muerta.py` for offline checks.
+Muerta uses matches starting from December 14 at 15:02:06 (UTC+8). We screened round and final records for 217,091 runs since 7030 and checked [74 original demos](tools/replay-audit-7031.json). Five runs reached 100,000 gold or net worth. We set aside 816 runs with repeated switches of Invoker’s orb-boosting equipment pending verification. Summaries omit health and mana caps and can miss events within a round. See [the screening rules](tools/replay_screen.py). Run `python tools/import_replays.py <cache>` to repeat the import and `python tools/test_muerta.py` for offline checks.
 
-**Other 30 heroes and shared souvenirs · Since 7030 except where reset.** The December 22 snapshot contains 310,704 qualifying runs starting on or after December 11, 2026 (UTC+8). The 7030 window starts on December 13 at 07:19:59. It includes 211,961 runs, of which 127,003 are difficulty 5+. These counts already include the 7031 runs. Public client changes approximate patch boundaries.
+**Other 30 heroes and shared souvenirs · Since 7030 except where reset.** The December 23 snapshot contains 315,013 qualifying runs starting on or after December 11, 2026 (UTC+8). The 7030 window starts on December 13 at 07:19:59. It includes 216,270 runs, of which 130,284 are difficulty 5+. These counts already include the 7031 runs. Public client changes approximate patch boundaries.
 
-The guide covers **185 builds across 31 heroes**. All have at least one recorded clear at difficulty 5+, and 42 have fewer than 30 runs. Counts can overlap. An observed build requires one player to finish with the listed core gear, required souvenirs and an active priority augment. These rates favor players who reached later rounds. Use the opening rankings to compare first picks.
+The guide covers **185 builds across 31 heroes**. All have at least one recorded clear at difficulty 5+, and 30 have fewer than 30 runs. Counts can overlap. An observed build requires one player to finish with the listed core gear, required souvenirs and an active priority augment. These rates favor players who reached later rounds. Use the opening rankings to compare first picks.
 
 The app shows raw clear rates and flags samples of 1–29. Opening picks with at least 30 runs come first, ordered by the lower bound of the 95% Wilson interval. A common purchase order requires at least five runs with known order, coverage of at least half the build sample and 65% agreement. Earlier windows provide context. See the [full methodology in Chinese](README.zh-CN.md#实战统计).
 
@@ -74,7 +78,7 @@ npm ci
 ./gradlew :app:assembleDebug
 ```
 
-The Gradle build compiles a second entry page for older WebViews. To regenerate item pools, set `DOTA_GAME_ROOT` to the 7046 game directory, install Python packages `vpk` and `lz4`, and run `python tools/gear_pools.py`. The importer verifies both Valve resource hashes.
+The Gradle build compiles a second entry page for older WebViews. To regenerate item pools, set `DOTA_GAME_ROOT` to the 7049 game directory, install Python packages `vpk` and `lz4`, and run `python tools/gear_pools.py`. The importer verifies both Valve resource hashes.
 
 On Windows use `.\gradlew.bat :app:assembleDebug`. The APK is in `app/build/outputs/apk/debug/`. To sign a personal release on Windows, run `.\tools\build-apk.ps1 -PersonalBuild` in PowerShell. This creates a local signing identity. Android requires the same signing key for in-place upgrades.
 

@@ -136,7 +136,7 @@ def build(index, paths, ids, starts, undated):
     # favorite. Recompute every count, item timing and example from the rows.
     # A newly popular item or third augment must not redefine an existing cohort.
     builds.replay_builds.pinned = [
-        plan for build_id in (7041, 7046) for plan in
+        plan for build_id in (7041, 7046, 7049) for plan in
         json.loads(Path(__file__).with_name(f"patch-{build_id}-templates.json").read_bytes())
     ]
     # Retain the named guide and core gear when no new run has formed yet.
