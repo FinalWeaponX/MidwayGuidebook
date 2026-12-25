@@ -1,7 +1,7 @@
 """Regression checks for the isolated 7031 import. No network required."""
 import unittest
 
-from import_replays import ASSETS
+from import_replays import ASSETS, eligible_result
 from replay_screen import HERE, HERO, INVOKER, START, Screening, filter_game, load
 
 NORMAL = [7031, 3150, 2900, 7100, 41600]
@@ -14,6 +14,21 @@ def game():
 
 
 class TestReplayScreen(unittest.TestCase):
+    def test_high_tiers_need_no_index_entry(self):
+        checks = Screening()
+        for tier in (4, 5, 21, 25, 26, 50, 75):
+            row = dict(game(), difficulty=tier, match_id=str(tier))
+            self.assertTrue(eligible_result(tier, row["winner"]))
+            self.assertFalse(checks.omit(row, START + 1))
+        self.assertEqual(checks.tiers, {4: 1, 5: 6})
+
+    def test_invalid_tiers_and_undecided_runs_are_skipped(self):
+        for tier in (None, "5", -1, 0, 5.5, True):
+            self.assertFalse(eligible_result(tier, 2))
+        for winner in (None, 0, 1, 4):
+            self.assertFalse(eligible_result(21, winner))
+        self.assertTrue(eligible_result(26, 3))
+
     def test_regular_hero_and_item_are_allowed(self):
         self.assertIsNone(filter_game(game(), NORMAL))
 
@@ -79,6 +94,11 @@ class TestReplayScreen(unittest.TestCase):
 
     def test_published_totals(self):
         data = load(ASSETS/"replays.json")
+        raw = data["rawTierCounts"]
+        self.assertIn("21", raw)
+        self.assertGreater(max(map(int, raw)), 25)
+        self.assertEqual(sum(raw.values()), data["validMatches"])
+        self.assertEqual(sum(n for tier, n in raw.items() if int(tier) >= 5), data["tierCounts"]["5"])
         stats = data["heroUpdates"]["muerta"]
         builds = load(ASSETS/"profiles/muerta.json")["builds"]
         refresh = data["refresh"]

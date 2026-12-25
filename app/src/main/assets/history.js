@@ -2,6 +2,10 @@
 
 // Local calendar days are UTC+8. Each revision opens its own public diff.
 const eventHistory = [
+    {build: 7052, day: 24, sha: "e191b762894441f1742a056d0c7ea36ea74cc3f0",
+     title: tr("客户端和服务器维护，玩法数值未见变化","Client and server maintenance · No balance changes found"), notes: [
+        [tr("维护","Maintenance"),tr("迷乱奇境 · 装备池、纪念品与强化","Midway of Madness · Item pools, souvenirs and augments"),
+         tr("此次更新替换了客户端和服务器程序。31 位英雄的装备池、186 件纪念品与 846 条强化均未见调整。公开记录未列出具体修复，所有构筑沿用原来的录像统计起点。","The client and server binaries were updated. We found no changes to the item pools for all 31 heroes, the 186 souvenirs or the 846 augments. The public record lists no specific fixes. All builds keep their existing replay windows."),"特价装备 古董 程序更新 server maintenance"]]},
     {build: 7049, day: 23, sha: "1151a0e9a7b96a5939ef259e7c0b99f480939556",
      title: tr("物品文件更新，活动装备池不变","Item data updated · Same event item pools"), notes: [
         [tr("维护","Maintenance"),tr("迷乱奇境 · 装备与纪念品","Midway of Madness · Items and souvenirs"),

@@ -1,0 +1,78 @@
+[
+  {
+    "id": "replay-dimensional_blade",
+    "hero": "void_spirit",
+    "branch": false,
+    "title": "太虚分裂斩",
+    "play": "施放太虚之径后立刻对着怪群普攻，把带标记的分裂攻击打完。",
+    "relics": [
+      "item_dark_carnival_relic_dimensional_blade"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_trident"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_dimensional_blade_cleave_size",
+      "item_dark_carnival_affix_void_spirit_astral_step_AbilityChargeRestoreTime_AbilityManaCost",
+      "item_dark_carnival_affix_void_spirit_astral_step_pop_damage_movement_slow"
+    ]
+  },
+  {
+    "id": "replay-nishai_totem",
+    "hero": "void_spirit",
+    "branch": false,
+    "title": "突进震晕连控",
+    "play": "太虚之径贴近后接共鸣脉冲，在敌群内连续施法触发图腾，利用小怪阵亡后的击飞继续控制。",
+    "relics": [
+      "item_dark_carnival_relic_nishai_totem"
+    ],
+    "gear": [
+      "item_trident",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_nishai_totem_launch_damage",
+      "item_dark_carnival_affix_relic_nishai_totem_stun_damage",
+      "item_dark_carnival_affix_void_spirit_resonant_pulse_dc_damage"
+    ]
+  },
+  {
+    "id": "replay-moon_glaive",
+    "hero": "snapfire",
+    "branch": false,
+    "title": "战刃弹射清群",
+    "play": "瞄准怪群中央的敌人普攻，让弹射战刃有足够的邻近目标，配合霹雳铁手清场。",
+    "relics": [
+      "item_dark_carnival_relic_moon_glaive"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_moon_glaive_falloff",
+      "item_dark_carnival_affix_relic_moon_glaive_bounces",
+      "item_dark_carnival_affix_snapfire_lil_shredder_buffed_attacks"
+    ]
+  },
+  {
+    "id": "replay-flux_repulsor",
+    "hero": "arc_warden",
+    "branch": false,
+    "title": "乱流推撞",
+    "play": "把乱流目标推向怪群，击退区伤害已提高到 2 倍。专属词条 2 级就开始增加伤害系数和击退范围。",
+    "relics": [
+      "item_dark_carnival_relic_flux_repulsor"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_flux_repulsor_push_damage_multiplier",
+      "item_dark_carnival_affix_arc_warden_flux_dc_damage_per_second",
+      "item_dark_carnival_affix_arc_warden_flux_dc_AbilityCooldown_AbilityManaCost"
+    ]
+  }
+]

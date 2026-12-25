@@ -20,7 +20,6 @@ from replay_dates import SINCE, resolve_starts, BALANCE_START, SECOND_START, LIV
 
 ASSETS = Path(__file__).resolve().parents[1] / "app/src/main/assets"
 PROJECT = "madonchik123/dc-build-brain"
-SNAPSHOT = "1c3efa4e8071d77a4ccf718f88bc8e805b6f39b7"
 IDS_REV = "7f8cdabbcc272f13d8dd0ec505c29e906d0b9455"
 RAW = f"https://raw.githubusercontent.com/{PROJECT}"
 RELEASE = f"https://api.github.com/repos/{PROJECT}/releases/tags/dc-brain-rows"
@@ -39,13 +38,11 @@ def fetch(url):
 
 
 def prepare(cache):
-    index = json.loads(fetch(f"{RAW}/{SNAPSHOT}/game/index.json"))
     # Rows are published ahead of the aggregated index. Pin the extra shards
     # by upload time and check the deduplicated total in build().
     pin = json.loads(Path(__file__).with_name("replay-snapshot.json").read_bytes())
-    index.update(generated=pin["generated"], matches=pin["matches"])
     rows = [a for a in json.loads(fetch(RELEASE))["assets"]
-            if a["name"].endswith(".jsonl.gz") and a["created_at"] <= index["generated"]]
+            if a["name"].endswith(".jsonl.gz") and a["created_at"] <= pin["generated"]]
     if len(rows) != pin["shards"]:
         raise ValueError("Incomplete replay release for the pinned snapshot")
 
@@ -66,7 +63,13 @@ def prepare(cache):
     starts, undated = resolve_starts(cache, rows)
     if undated:
         raise ValueError(f"Missing {undated} match start times")
-    return index, paths, ids, starts, undated
+    return pin, paths, ids, starts, undated
+
+
+def eligible_result(difficulty, winner):
+    # The original index lists only difficulties seen when it was built.
+    # Later runs include 21 and tiers above 25. Keep all positive tiers and group 5+ downstream.
+    return type(difficulty) is int and difficulty > 0 and winner in (2, 3)
 
 
 def first_pick(player, relic_ids):
@@ -136,7 +139,7 @@ def build(index, paths, ids, starts, undated):
     # favorite. Recompute every count, item timing and example from the rows.
     # A newly popular item or third augment must not redefine an existing cohort.
     builds.replay_builds.pinned = [
-        plan for build_id in (7041, 7046, 7049) for plan in
+        plan for build_id in (7041, 7046, 7049, 7052) for plan in
         json.loads(Path(__file__).with_name(f"patch-{build_id}-templates.json").read_bytes())
     ]
     # Retain the named guide and core gear when no new run has formed yet.
@@ -165,7 +168,7 @@ def build(index, paths, ids, starts, undated):
                     continue
                 seen.add(match)
                 diff, winner = row.get("difficulty"), row.get("winner")
-                if str(diff) not in index["difficulties"] or winner not in (2, 3):
+                if not eligible_result(diff, winner):
                     continue
                 players = row.get("players") or []
                 if starts.get(match, 0) >= LIVE_START and checks.omit(row, starts[match]):
