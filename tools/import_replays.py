@@ -116,6 +116,18 @@ def save(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
 
 
+def release_change(index, windows):
+    """Compare the same Dec 11 cohort across releases, including all difficulty 5+ tiers."""
+    previous = index.get("compareTo")
+    if not previous:
+        return None
+    games = sum(sum(group.values()) for group in windows.values()) - previous["windowMatches"]
+    high = sum(group.get(5, 0) for group in windows.values()) - previous["high"]
+    if not 0 <= high <= games:
+        raise ValueError("Replay comparison requires compatible cumulative windows")
+    return dict(version=previous["version"], games=games, high=high)
+
+
 def build(index, paths, ids, starts, undated):
     from refresh_muerta import templates
     checks = Screening()
@@ -270,7 +282,8 @@ def build(index, paths, ids, starts, undated):
          relicHeroes={k:dict(sorted(v.items(),key=lambda pair:(-pair[1],pair[0]))) for k,v in sorted(relic_heroes.items())},
          relicPurchases={relic_names[i]:dict(openings=n,terms=sorted(relic_terms.get(i,{}).items(),
                          key=lambda pair:(-pair[1],pair[0]))[:3]) for i,n in sorted(relic_openings.items())},
-         souvenirIds=relic_names, augmentIds=augment_names, equipmentSeen=sorted(equipment_seen)))
+         souvenirIds=relic_names, augmentIds=augment_names, equipmentSeen=sorted(equipment_seen),
+         releaseChange=release_change(index, windows)))
 
 
 if __name__ == "__main__":

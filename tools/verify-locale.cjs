@@ -104,6 +104,8 @@ const server=http.createServer((req,res)=>{
  await el('[aria-controls="record-info"]').click();
  const mu=read("replays").heroUpdates.muerta;
  const panel=el("#record-info");
+ const delta=read("replays").releaseChange;
+ assert.ok((await panel.innerText()).includes(`${delta.games.toLocaleString("en-US")} qualifying runs added since v${delta.version}, including ${delta.high.toLocaleString("en-US")} at difficulty 5+`));
  assert.match(await panel.innerText(),/Muerta · 7031/);
  assert.ok((await panel.innerText()).includes(`We kept ${mu.games}, including ${mu.high} at difficulty 5+`));
  assert.match(await panel.innerText(),/Other 30 heroes and shared souvenirs · 7030/);

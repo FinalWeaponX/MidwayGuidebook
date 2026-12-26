@@ -74,5 +74,81 @@
       "item_dark_carnival_affix_arc_warden_flux_dc_damage_per_second",
       "item_dark_carnival_affix_arc_warden_flux_dc_AbilityCooldown_AbilityManaCost"
     ]
+  },
+  {
+    "id": "replay-napalm_array",
+    "hero": "gyrocopter",
+    "branch": false,
+    "title": "高射火路",
+    "play": "开启高射火炮前先对准长队列，让头几轮齐射铺出的火路覆盖敌人的移动路线。",
+    "relics": [
+      "item_dark_carnival_relic_napalm_array"
+    ],
+    "gear": [
+      "item_greater_crit",
+      "item_hydras_breath"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_napalm_array_damage",
+      "item_dark_carnival_affix_gyrocopter_flak_cannon_additional_targets",
+      "item_dark_carnival_affix_gyrocopter_flak_cannon_max_attacks"
+    ]
+  },
+  {
+    "id": "replay-fatal_bonds",
+    "hero": "bex",
+    "branch": false,
+    "title": "尖啸连锁分伤",
+    "play": "先用舒格斯尖啸给怪群挂减益，靠狱链把输出分给已连接的敌人，集中处理高血量目标。",
+    "relics": [
+      "item_dark_carnival_relic_fatal_bonds"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_fatal_bonds_share",
+      "item_dark_carnival_affix_relic_fatal_bonds_duration",
+      "item_dark_carnival_affix_bex_shriek_damage_instances"
+    ]
+  },
+  {
+    "id": "replay-frenzied_whistle",
+    "hero": "spirit_breaker",
+    "branch": false,
+    "title": "连环冲刺",
+    "play": "保持足够魔法并让敌人分布在不同位置，暗影冲刺到达后会自动寻找下一目标。",
+    "relics": [
+      "item_dark_carnival_relic_frenzied_whistle"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_frenzied_whistle_charges",
+      "item_dark_carnival_affix_spirit_breaker_charge_of_darkness_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_spirit_breaker_charge_of_darkness_movement_speed"
+    ]
+  },
+  {
+    "id": "replay-purification",
+    "hero": "dazzle",
+    "branch": false,
+    "title": "暗影波治疗转伤",
+    "play": "让前排靠近怪群再放暗影波，让队友得到治疗的同时触发头环的范围伤害。",
+    "relics": [
+      "item_dark_carnival_relic_purification"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_purification_damage",
+      "item_dark_carnival_affix_relic_purification_radius",
+      "item_dark_carnival_affix_dazzle_shadow_wave_max_targets"
+    ]
   }
 ]

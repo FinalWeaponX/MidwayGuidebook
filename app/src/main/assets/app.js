@@ -549,7 +549,9 @@ function about() {
     const flagged=(stats.rejected.invoker||0)+(stats.rejected.economy||0);
     const held=stats.checked-replays.validMatches-flagged;
     const latest=replays.patch7035, current=replays.patch7038, rollback=replays.latest;
+    const change=replays.releaseChange;
     const info=`<h3>${tr("实战数据","Replay data")}</h3>
+      ${change ? `<p>${tr(`相比 v${esc(change.version)} 新增 ${fmt(change.games)} 局有效录像，其中难度 5 及以上 ${fmt(change.high)} 局。`,`${fmt(change.games)} qualifying runs added since v${esc(change.version)}, including ${fmt(change.high)} at difficulty 5+.`)}</p>` : ""}
       <p>${tr(`31 位英雄已更新。录像库更新于 ${esc(snapshot)}，最后一局开局于 ${esc(localTime(replays.lastStart))}。`,`All 31 heroes updated. Snapshot from ${esc(snapshot)}. The latest run started at ${esc(localTime(replays.lastStart))}.`)}</p>
       <h3>${tr("12 月 18 至 24 日 · 7041 至 7052","Dec 18–24 · Builds 7041–7052")}</h3>
       <p>${tr(`从 ${esc(localTime(rollback.start))} 起纳入 ${fmt(rollback.games)} 局，难度 5 及以上 ${fmt(rollback.high)} 局。只有叠巢瓮、它的专属强化和「合并蛇棒」从 7041 重算。7042 至 7052 沿用原统计起点。`,`Since ${esc(localTime(rollback.start))}, ${quantity(rollback.games,"runs")} qualified, including ${fmt(rollback.high)} at difficulty 5+. Only Nesting Urn, its augment and Merged Plague Wards reset at 7041. Builds 7042–7052 kept the same windows.`)}</p>

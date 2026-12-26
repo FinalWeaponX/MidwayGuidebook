@@ -1,7 +1,7 @@
 """Regression checks for the isolated 7031 import. No network required."""
 import unittest
 
-from import_replays import ASSETS, eligible_result
+from import_replays import ASSETS, eligible_result, release_change
 from replay_screen import HERE, HERO, INVOKER, START, Screening, filter_game, load
 
 NORMAL = [7031, 3150, 2900, 7100, 41600]
@@ -14,6 +14,15 @@ def game():
 
 
 class TestReplayScreen(unittest.TestCase):
+    def test_cumulative_release_change(self):
+        windows = {"prior": {1: 3, 5: 5}, "current": {4: 2, 5: 7}}
+        baseline = dict(version="1.0.0", windowMatches=11, high=8)
+        self.assertEqual(release_change(dict(compareTo=baseline), windows),
+                         dict(version="1.0.0", games=6, high=4))
+        self.assertIsNone(release_change({}, windows))
+        with self.assertRaises(ValueError):
+            release_change(dict(compareTo=dict(baseline, high=15)), windows)
+
     def test_high_tiers_need_no_index_entry(self):
         checks = Screening()
         for tier in (4, 5, 21, 25, 26, 50, 75):
