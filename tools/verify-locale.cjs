@@ -105,6 +105,8 @@ const server=http.createServer((req,res)=>{
  const mu=read("replays").heroUpdates.muerta;
  const panel=el("#record-info");
  const delta=read("replays").releaseChange;
+ const latestTime=new Date(read("replays").lastStart*1000).toLocaleString("en-GB",{timeZone:"Asia/Kuala_Lumpur",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+ assert.ok((await el("#record-info").innerText()).includes("The latest run started at "+latestTime+" (UTC+8)"));
  assert.ok((await panel.innerText()).includes(`${delta.games.toLocaleString("en-US")} qualifying runs added since v${delta.version}, including ${delta.high.toLocaleString("en-US")} at difficulty 5+`));
  assert.match(await panel.innerText(),/Muerta · 7031/);
  assert.ok((await panel.innerText()).includes(`We kept ${mu.games}, including ${mu.high} at difficulty 5+`));

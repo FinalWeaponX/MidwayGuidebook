@@ -69,6 +69,8 @@ const fs=require("fs"), path=require("path"), http=require("http"), assert=requi
    assert.ok((await dlg.innerText()).includes(n.toLocaleString('en-US')));
  }
  const delta=r.releaseChange;
+ const latestTime=new Date(r.lastStart*1000).toLocaleString("zh-CN",{timeZone:"Asia/Kuala_Lumpur",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+ assert.ok((await el("#record-info").innerText()).includes("最新一局开局于 "+latestTime+"（UTC+8）"));
  assert.ok((await el('#record-info').innerText()).includes(`相比 v${delta.version} 新增 ${delta.games.toLocaleString('en-US')} 局有效录像，其中难度 5 及以上 ${delta.high.toLocaleString('en-US')} 局`));
  const mu=r.heroUpdates.muerta;
  assert.ok((await dlg.innerText()).includes(`纳入 ${mu.games} 局，其中难度 5 及以上 ${mu.high} 局`));

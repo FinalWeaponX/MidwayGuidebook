@@ -150,5 +150,24 @@
       "item_dark_carnival_affix_relic_purification_radius",
       "item_dark_carnival_affix_dazzle_shadow_wave_max_targets"
     ]
+  },
+  {
+    "id": "replay-aggrons_lucky_tibia",
+    "hero": "kunkka",
+    "branch": false,
+    "title": "刷新连船",
+    "play": "先用洪流限制走位，再让幽灵船撞进怪群。幽灵船刷新后沿敌人的移动方向接第二艘。",
+    "relics": [
+      "item_dark_carnival_relic_aggrons_lucky_tibia"
+    ],
+    "gear": [
+      "item_octarine_core",
+      "item_ultimate_scepter"
+    ],
+    "terms": [
+      "item_dark_carnival_affix_relic_aggrons_lucky_tibia_chance",
+      "item_dark_carnival_affix_kunkka_ghostship_AbilityCooldown_AbilityManaCost",
+      "item_dark_carnival_affix_kunkka_ghostship_cannon_ball_damage_pct"
+    ]
   }
 ]

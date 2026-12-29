@@ -1,10 +1,10 @@
 {
-  "matches": 374637,
-  "generated": "2026-12-26T02:57:14Z",
-  "shards": 978,
+  "matches": 375677,
+  "generated": "2026-12-26T17:25:15Z",
+  "shards": 999,
   "compareTo": {
-    "version": "1.17.4",
-    "windowMatches": 322350,
-    "high": 179529
+    "version": "1.17.5",
+    "windowMatches": 326805,
+    "high": 182895
   }
 }
